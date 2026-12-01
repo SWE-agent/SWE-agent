@@ -3,8 +3,8 @@
 !!! abstract "Inspecting trajectories"
     * Trajectories are the main output of SWE-agent. They are the best way to understand what SWE-agent does, especially when running on many problem instances.
     * We provide two tools for visualizing the [`.traj` files](trajectories.md) from the `trajectories` folder more easily.
-    * Use `swe-agent inspect` (or `sweagent i`) to open the command line inspector.
-    * Use `swe-agent inspector` (or `sweagent I`) to open the web inspector.
+    * Use `sweagent inspect` (or `sweagent i`) to open the command line inspector.
+    * Use `sweagent inspector` (or `sweagent I`) to start the web inspector.
     * Please complete the [hello world](hello_world.md) tutorial before proceeding.
 
 You should see a folder called `trajectories` in your working directory. Let's go to one of the *experiment directories*:
@@ -50,7 +50,9 @@ sweagent inspector
 # or
 sweagent I
 ```
-The inspector will then be launched in the browser:
+
+Open [http://127.0.0.1:8000](http://127.0.0.1:8000) in a browser on the machine running the inspector.
+If you set `--port`, use that port in the browser address.
 
 ![trajectory inspector](../assets/inspector_1.png){: style="width: 49%;"}
 ![trajectory inspector](../assets/inspector_2.png){: style="width: 49%;"}
@@ -59,6 +61,8 @@ The inspector will then be launched in the browser:
 
 - `--directory`: Directory of trajectories to inspect (Defaults to current directory)
 - `--port`: Port to host web app (Defaults to `8000`).
+- `--host` sets the interface to listen on. The default `127.0.0.1` limits access to the machine running the inspector.
+  The inspector serves trajectory files without authentication.
 
 ## Benchmark results
 
