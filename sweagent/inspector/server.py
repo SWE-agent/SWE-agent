@@ -253,7 +253,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         if "test_patches" in kwargs:
             self.test_patches = kwargs.pop("test_patches")
         self.traj_dir = kwargs.pop("directory", ".")  # Extract directory
-        super().__init__(*args, **kwargs)
+        super().__init__(*args, directory=Path(__file__).parent, **kwargs)
 
     def serve_directory_info(self):
         self.send_response(200)
@@ -331,7 +331,7 @@ def main(data_path, directory, port, host="127.0.0.1"):
             args = yaml.safe_load(file)
         if "environment" in args and "data_path" in args["environment"]:
             data_path = Path(__file__).parent.parent / args["environment"]["data_path"]
-            if data_path.exists:
+            if data_path.is_file():
                 with open(data_path) as f:
                     data = json.load(f)
 
@@ -375,11 +375,8 @@ def get_parser():
 
 
 def run_from_cli(args: list[str] | None = None):
-    # Hack to make sure all the templates and all are found
     parsed_args = get_parser().parse_args(args)
-    # convert directory, relative to the absolute path
-    parsed_args.directory = str(Path(parsed_args.directory).resolve().absolute())
-    os.chdir(Path(__file__).parent)
+    parsed_args.directory = str(Path(parsed_args.directory).resolve())
     main(**vars(parsed_args))
 
 

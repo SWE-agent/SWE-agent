@@ -20,10 +20,12 @@ import socket
 import socketserver
 import threading
 from functools import partial
+from pathlib import Path
+from unittest.mock import patch
 
 import pytest
 
-from sweagent.inspector.server import Handler, get_parser, main, resolve_traj_path
+from sweagent.inspector.server import Handler, get_parser, main, resolve_traj_path, run_from_cli
 
 
 def _traj_json(marker: str) -> dict:
@@ -76,6 +78,13 @@ def test_in_directory_trajectory_served(live_server):
     status, headers, body = _get(live_server, "/trajectory/ok.traj")
     assert status == 200
     assert b"MARKER-INSIDE-TRAJ" in body
+
+
+def test_inspector_serves_its_bundled_page(live_server, tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    status, _, body = _get(live_server, "/")
+    assert status == 200
+    assert b"fileViewer.js" in body
 
 
 def test_parent_traversal_rejected(live_server):
@@ -177,3 +186,22 @@ def test_main_binds_loopback_by_default(tmp_path, monkeypatch):
     with pytest.raises(_StopServer):
         main(None, str(tmp_path), 8231)
     assert _CaptureTCPServer.captured_address == ("127.0.0.1", 8231)
+
+
+def test_cli_loads_dataset_relative_to_caller(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / "runs").mkdir()
+    (tmp_path / "dataset.json").write_text(json.dumps([{"instance_id": "sample", "patch": "example patch"}]))
+    with patch.object(socketserver, "TCPServer", autospec=True) as server:
+        run_from_cli(["--directory", "runs", "--data_path", "dataset.json"])
+    handler = server.call_args.args[1]
+    assert handler.keywords["directory"] == str(tmp_path / "runs")
+    assert handler.keywords["gold_patches"] == {"sample": "example patch"}
+    assert Path.cwd() == tmp_path
+
+
+def test_inspector_starts_without_a_previously_saved_dataset(tmp_path, monkeypatch):
+    (tmp_path / "args.yaml").write_text(json.dumps({"environment": {"data_path": str(tmp_path / "missing.json")}}))
+    monkeypatch.setattr(socketserver, "TCPServer", _CaptureTCPServer)
+    with pytest.raises(_StopServer):
+        main(None, str(tmp_path), 8231)
