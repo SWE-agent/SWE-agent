@@ -9,6 +9,7 @@ import asyncio
 import json
 import os
 import re
+import secrets
 from functools import cached_property
 from pathlib import Path
 from typing import Any
@@ -241,6 +242,8 @@ class ToolHandler:
         self.logger = get_logger("swea-tools", emoji="🧰")
         # For testing: Return this state instead of querying the environment
         self.mock_state: dict[str, str] | None = None
+        # Per-session random submission sentinel so agents cannot spoof submission via stdout
+        self._submission_marker: str = f"<<SWE_AGENT_SUBMISSION_{secrets.token_hex(16)}>>"
 
     @classmethod
     def from_config(cls, config: ToolConfig) -> Self:
@@ -255,9 +258,11 @@ class ToolHandler:
 
     def reset(self, env: SWEEnv) -> None:
         self.logger.info("Resetting tools")
-        env_variables = self.config.env_variables.copy() | {
-            var: os.getenv(var) for var in self.config.propagate_env_variables
-        }
+        env_variables = (
+            self.config.env_variables.copy()
+            | {var: os.getenv(var) for var in self.config.propagate_env_variables}
+            | {"SWE_AGENT_SUBMISSION_MARKER": self._submission_marker}
+        )
         env.set_env_variables(env_variables)
         env.write_file("/root/.swe-agent-env", json.dumps(self.config.registry_variables))
         env.write_file("/root/state.json", "{}")
@@ -350,20 +355,206 @@ class ToolHandler:
     # Blocking
     # --------
 
+    _SHELL_WRAPPERS = frozenset({"env", "command", "exec", "nohup", "sudo", "time", "nice", "strace", "ltrace"})
+    _SHELL_BINARIES = frozenset({"bash", "sh", "zsh", "dash", "ksh", "ash"})
+
+    @staticmethod
+    def _split_shell_segments(command: str) -> list[str]:
+        """Split a shell command string into individual command segments on unquoted
+        control operators (`;`, `&&`, `||`, `|`, `&`, newlines), while also extracting
+        nested subshell commands inside `$(...)` and backticks.
+        """
+        segments: list[str] = []
+        nested: list[str] = []
+        buf: list[str] = []
+        in_single = False
+        in_double = False
+        escape = False
+        i = 0
+        n = len(command)
+
+        while i < n:
+            ch = command[i]
+            if escape:
+                buf.append(ch)
+                escape = False
+                i += 1
+                continue
+
+            if ch == "\\" and not in_single:
+                buf.append(ch)
+                escape = True
+                i += 1
+                continue
+
+            if ch == "'" and not in_double:
+                in_single = not in_single
+                buf.append(ch)
+                i += 1
+                continue
+
+            if ch == '"' and not in_single:
+                in_double = not in_double
+                buf.append(ch)
+                i += 1
+                continue
+
+            if not in_single:
+                # Extract $(...) command substitution
+                if ch == "$" and i + 1 < n and command[i + 1] == "(":
+                    depth = 1
+                    j = i + 2
+                    sub_single = False
+                    sub_double = False
+                    sub_esc = False
+                    while j < n and depth > 0:
+                        c = command[j]
+                        if sub_esc:
+                            sub_esc = False
+                        elif c == "\\" and not sub_single:
+                            sub_esc = True
+                        elif c == "'" and not sub_double:
+                            sub_single = not sub_single
+                        elif c == '"' and not sub_single:
+                            sub_double = not sub_double
+                        elif not sub_single and not sub_double:
+                            if c == "(":
+                                depth += 1
+                            elif c == ")":
+                                depth -= 1
+                        j += 1
+                    if depth == 0:
+                        inner = command[i + 2 : j - 1]
+                        nested.extend(ToolHandler._split_shell_segments(inner))
+                        buf.append(" ")
+                        i = j
+                        continue
+
+                # Extract `...` backtick command substitution
+                if ch == "`":
+                    j = i + 1
+                    sub_esc = False
+                    while j < n:
+                        c = command[j]
+                        if sub_esc:
+                            sub_esc = False
+                        elif c == "\\":
+                            sub_esc = True
+                        elif c == "`":
+                            break
+                        j += 1
+                    if j < n and command[j] == "`":
+                        inner = command[i + 1 : j]
+                        nested.extend(ToolHandler._split_shell_segments(inner))
+                        buf.append(" ")
+                        i = j + 1
+                        continue
+
+            if not in_single and not in_double:
+                if ch in ";\n":
+                    seg = "".join(buf).strip()
+                    if seg:
+                        segments.append(seg)
+                    buf = []
+                    i += 1
+                    continue
+                if ch in "|&":
+                    seg = "".join(buf).strip()
+                    if seg:
+                        segments.append(seg)
+                    buf = []
+                    if i + 1 < n and command[i + 1] == ch:
+                        i += 2
+                    else:
+                        i += 1
+                    continue
+
+            buf.append(ch)
+            i += 1
+
+        seg = "".join(buf).strip()
+        if seg:
+            segments.append(seg)
+        return segments + nested
+
+    @classmethod
+    def _unwrap_command(cls, segment: str) -> list[str]:
+        """Normalize a single shell command segment by stripping leading env assignments,
+        parentheses/braces, wrapper commands (`env`, `command`, `exec`, `sudo`, etc.),
+        and extracting inline `sh -c "..."` / `bash -c "..."` payloads.
+        """
+        seg = segment.strip().lstrip("({").rstrip(")}").strip()
+        if not seg:
+            return []
+
+        tokens = seg.split()
+        # Strip leading VAR=val assignments
+        while tokens and re.match(r"^[A-Za-z_][A-Za-z0-9_]*=", tokens[0]):
+            tokens.pop(0)
+        if not tokens:
+            return []
+
+        # Strip command wrappers (e.g. `env VAR=1 vim`, `command vim`, `exec vim`, `sudo -u root vim`)
+        while tokens:
+            base = os.path.basename(tokens[0])
+            if base not in cls._SHELL_WRAPPERS:
+                break
+            tokens.pop(0)
+            while tokens and (tokens[0].startswith("-") or re.match(r"^[A-Za-z_][A-Za-z0-9_]*=", tokens[0])):
+                tokens.pop(0)
+
+        if not tokens:
+            return []
+
+        normalized = " ".join(tokens)
+        results = [normalized]
+
+        # Also normalize basename for path-qualified binaries (e.g. `/usr/bin/vim file.py` -> `vim file.py`)
+        base_cmd = os.path.basename(tokens[0])
+        if base_cmd != tokens[0]:
+            results.append(" ".join([base_cmd, *tokens[1:]]))
+
+        # Extract `bash -c "..."` / `sh -c '...'` inline commands
+        if base_cmd in cls._SHELL_BINARIES and len(tokens) >= 3:
+            for idx in range(1, len(tokens) - 1):
+                if tokens[idx] in ("-c", "-lc", "-ic"):
+                    raw_payload = " ".join(tokens[idx + 1 :]).strip()
+                    if (raw_payload.startswith('"') and raw_payload.endswith('"')) or (
+                        raw_payload.startswith("'") and raw_payload.endswith("'")
+                    ):
+                        raw_payload = raw_payload[1:-1]
+                    for sub_seg in cls._split_shell_segments(raw_payload):
+                        results.extend(cls._unwrap_command(sub_seg))
+                    break
+
+        return results
+
+    def _is_single_command_blocked(self, cmd: str) -> bool:
+        cmd = cmd.strip()
+        if not cmd:
+            return False
+        if any(cmd.startswith(f) for f in self.config.filter.blocklist):
+            return True
+        if cmd in self.config.filter.blocklist_standalone:
+            return True
+        name = cmd.split()[0]
+        if name in self.config.filter.block_unless_regex and not re.search(
+            self.config.filter.block_unless_regex[name], cmd
+        ):
+            return True
+        return False
+
     def should_block_action(self, action: str) -> bool:
-        """Check if the command should be blocked."""
+        """Check if the command should be blocked, including across shell composition."""
         action = action.strip()
         if not action:
             return False
-        if any(action.startswith(f) for f in self.config.filter.blocklist):
+        if self._is_single_command_blocked(action):
             return True
-        if action in self.config.filter.blocklist_standalone:
-            return True
-        name = action.split()[0]
-        if name in self.config.filter.block_unless_regex and not re.search(
-            self.config.filter.block_unless_regex[name], action
-        ):
-            return True
+        for segment in self._split_shell_segments(action):
+            for candidate in self._unwrap_command(segment):
+                if self._is_single_command_blocked(candidate):
+                    return True
         return False
 
     # Parsing & multiline commands
@@ -371,7 +562,7 @@ class ToolHandler:
 
     def check_for_submission_cmd(self, output: str) -> bool:
         """Function for checking submission request."""
-        if r"<<SWE_AGENT_SUBMISSION>>" in output:
+        if self._submission_marker in output or r"<<SWE_AGENT_SUBMISSION>>" in output:
             return True
         return False
 

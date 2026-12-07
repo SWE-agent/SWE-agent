@@ -3,13 +3,17 @@ main() {
 
     # Check if the patch file exists and is non-empty
     if [ -s "/root/test.patch" ]; then
-        # Apply the patch in reverse
-        git apply -R < "/root/test.patch"
+        # Apply the patch in reverse; fail closed so gold test hunks cannot leak into model.patch
+        if ! git apply -R < "/root/test.patch"; then
+            rm -f "/root/test.patch"
+            exit 1
+        fi
+        rm -f "/root/test.patch"
     fi
 
     git add -A
     git diff --cached > /root/model.patch
-    echo "<<SWE_AGENT_SUBMISSION>>"
+    echo "${SWE_AGENT_SUBMISSION_MARKER:-<<SWE_AGENT_SUBMISSION>>}"
 }
 
 main "$@"
