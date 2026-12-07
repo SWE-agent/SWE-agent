@@ -22,8 +22,8 @@ Display usage instructions for a specific command:
 [bold][green]inspector[/green][/bold] or [bold][green]I[/green][/bold]: Open trajectories in a web-based viewer.
 [bold][green]run-replay[/green][/bold]: Replay a trajectory file or a demo file.
     This can be useful to fill in environment output when creating demonstrations.
-[bold][green]traj-to-demo[/bold][/bold]: Convert a trajectory file to an easy to edit demo file.
-[bold][green]remove-unfinished[/bold][/bold] or [bold][green]ru[/bold][/bold]: Remove unfinished trajectories
+[bold][green]traj-to-demo[/green][/bold]: Convert a trajectory file to an easy to edit demo file.
+[bold][green]remove-unfinished[/green][/bold] or [bold][green]ru[/green][/bold]: Remove unfinished trajectories
 [bold][green]quick-stats[/green][/bold] or [bold][green]qs[/green][/bold]: Calculate quick stats from a directory of trajectories
 """
 
