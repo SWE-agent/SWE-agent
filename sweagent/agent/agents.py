@@ -882,7 +882,7 @@ class DefaultAgent(AbstractAgent):
         assert self.tools is not None
         raw_output = observation or step.observation
         action_tokens = step.action.strip().split()
-        invoked_submit = bool(action_tokens) and os.path.basename(action_tokens[0]) == self.tools.config.submit_command
+        invoked_submit = bool(action_tokens) and Path(action_tokens[0]).name == self.tools.config.submit_command
         has_dynamic_marker = self.tools._submission_marker in raw_output
         has_legacy_marker = r"<<SWE_AGENT_SUBMISSION>>" in raw_output and invoked_submit
         is_submission = has_dynamic_marker or has_legacy_marker

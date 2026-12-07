@@ -496,7 +496,7 @@ class ToolHandler:
 
         # Strip command wrappers (e.g. `env VAR=1 vim`, `command vim`, `exec vim`, `sudo -u root vim`)
         while tokens:
-            base = os.path.basename(tokens[0])
+            base = Path(tokens[0]).name
             if base not in cls._SHELL_WRAPPERS:
                 break
             tokens.pop(0)
@@ -510,7 +510,7 @@ class ToolHandler:
         results = [normalized]
 
         # Also normalize basename for path-qualified binaries (e.g. `/usr/bin/vim file.py` -> `vim file.py`)
-        base_cmd = os.path.basename(tokens[0])
+        base_cmd = Path(tokens[0]).name
         if base_cmd != tokens[0]:
             results.append(" ".join([base_cmd, *tokens[1:]]))
 

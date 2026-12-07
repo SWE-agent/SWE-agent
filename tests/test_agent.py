@@ -161,7 +161,7 @@ def test_exit_blocklist(dummy_env: SWEEnv, test_agent: DefaultAgent, tmp_path):
 ],
 )
 def test_should_block_action_shell_composition(test_agent: DefaultAgent, command: str, expected_blocked: bool):
-assert test_agent.tools.should_block_action(command) is expected_blocked
+    assert test_agent.tools.should_block_action(command) is expected_blocked
 
 
 class RuntimeRaisesFirst(DummyRuntime):
