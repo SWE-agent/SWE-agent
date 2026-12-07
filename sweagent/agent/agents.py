@@ -880,7 +880,12 @@ class DefaultAgent(AbstractAgent):
         """
         step = step.model_copy(deep=True)
         assert self.tools is not None
-        is_submission = self.tools.check_for_submission_cmd(observation or step.observation)
+        raw_output = observation or step.observation
+        action_tokens = step.action.strip().split()
+        invoked_submit = bool(action_tokens) and Path(action_tokens[0]).name == self.tools.config.submit_command
+        has_dynamic_marker = self.tools._submission_marker in raw_output
+        has_legacy_marker = r"<<SWE_AGENT_SUBMISSION>>" in raw_output and invoked_submit
+        is_submission = has_dynamic_marker or has_legacy_marker
         if is_submission or force_submission:
             assert self._env is not None
             try:
@@ -891,9 +896,15 @@ class DefaultAgent(AbstractAgent):
             except Exception as e:
                 self.logger.exception("Failed to read submission file, got %s", e)
                 return step
-            if submission.strip() != "":
+            stripped = submission.strip()
+            is_valid_diff = stripped.startswith("diff --git ") or (
+                "--- " in stripped and "+++ " in stripped and "@@ " in stripped
+            )
+            if stripped != "" and (is_valid_diff or force_submission):
                 step.submission = submission
             else:
+                if stripped != "":
+                    self.logger.warning("Ignoring invalid non-diff submission payload")
                 step.submission = None
             step.observation = submission
             if not step.exit_status:

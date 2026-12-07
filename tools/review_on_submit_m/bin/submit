@@ -41,9 +41,10 @@ def main() -> None:
         print(message)
         sys.exit(0)
 
-    print("<<SWE_AGENT_SUBMISSION>>")
+    marker = os.getenv("SWE_AGENT_SUBMISSION_MARKER", "<<SWE_AGENT_SUBMISSION>>")
+    print(marker)
     print(patch)
-    print("<<SWE_AGENT_SUBMISSION>>")
+    print(marker)
 
 
 if __name__ == "__main__":
