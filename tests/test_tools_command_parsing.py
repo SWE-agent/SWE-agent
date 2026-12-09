@@ -1,6 +1,9 @@
+import re
+
 import pytest
 
 from sweagent.tools.commands import Argument, Command
+from sweagent.tools.utils import _guard_multiline_input
 
 
 def test_command_parsing_formats():
@@ -171,6 +174,43 @@ def test_multiline_command():
 
     assert command.invoke_format == "edit {filename}"
     assert command.end_name == "EOF"
+
+
+def test_guard_multiline_input():
+    """Test _guard_multiline_input with normal, leading-text, and leading-newline actions."""
+    pattern = re.compile(r"^\s*(edit)\s*(.*?)^(EOF)\s*$", re.DOTALL | re.MULTILINE)
+
+    # Normal case (start == 0)
+    action = "edit file.txt\ncontent\nEOF"
+    assert _guard_multiline_input(action, pattern.search) == "edit file.txt << 'EOF'\ncontent\nEOF"
+
+    # Already guarded (start == 0) should not double-append
+    already_guarded = "edit file.txt << 'EOF'\ncontent\nEOF"
+    assert _guard_multiline_input(already_guarded, pattern.search) == already_guarded
+
+    # Leading text before multiline command (start > 0)
+    action_with_leading_text = "some thought\nedit file.txt\ncontent\nEOF"
+    assert (
+        _guard_multiline_input(action_with_leading_text, pattern.search)
+        == "some thought\n\nedit file.txt << 'EOF'\ncontent\nEOF"
+    )
+
+    # Leading text longer than the matched command itself (start > len(match_action))
+    action_with_long_prefix = "a very long thought before command that exceeds match len\nedit file.txt\ncontent\nEOF"
+    assert (
+        _guard_multiline_input(action_with_long_prefix, pattern.search)
+        == "a very long thought before command that exceeds match len\n\nedit file.txt << 'EOF'\ncontent\nEOF"
+    )
+
+    # Leading newline consumed into match_action by ^\s*
+    action_with_leading_newline = "\nedit file.txt\ncontent\nEOF"
+    assert (
+        _guard_multiline_input(action_with_leading_newline, pattern.search) == "\nedit file.txt << 'EOF'\ncontent\nEOF"
+    )
+
+    # Already guarded with leading newline should not append a stray guard on the empty line
+    guarded_with_leading_newline = "\nedit file.txt << 'EOF'\ncontent\nEOF"
+    assert _guard_multiline_input(guarded_with_leading_newline, pattern.search) == guarded_with_leading_newline
 
 
 def test_custom_argument_format():
