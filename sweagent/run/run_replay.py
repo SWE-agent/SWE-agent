@@ -136,12 +136,13 @@ class RunReplay:
         )
 
     def _create_actions_file(self) -> None:
-        # Verify config compatibility with tool calls
-        has_tool_calls = any(
-            "tool_calls" in item and item["tool_calls"] is not None
-            for item in self._traj_data["history"]
-            if item["role"] == "assistant"
-        )
+        assistant_actions = [
+            (ix, item)
+            for ix, item in enumerate(self._traj_data["history"])
+            if item["role"] == "assistant" and not item.get("is_demo")
+        ]
+        # Verify config compatibility with replayed tool calls
+        has_tool_calls = any(item.get("tool_calls") is not None for _, item in assistant_actions)
 
         agent_config = self.config.agent
         parse_function = agent_config.tools.parse_function.type
@@ -154,9 +155,7 @@ class RunReplay:
             )
             raise ValueError(msg)
         actions = []
-        for ix, item in enumerate(self._traj_data["history"]):
-            if item["role"] != "assistant":
-                continue
+        for ix, item in assistant_actions:
             action = {"message": item["content"]}
             if use_function_calling:
                 assert "tool_calls" in item and item["tool_calls"] is not None, (
