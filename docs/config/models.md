@@ -39,7 +39,7 @@ agent:
     Other history processors might interfere with the prompt caching
     if you are not careful.
     However, if your history processor is only modifying the last observation,
-    you can combine as done [here](https://github.com/SWE-agent/SWE-agent/blob/main/config/sweagent_heavy.yaml).
+    you can combine as done [here](https://github.com/SWE-agent/SWE-agent/blob/main/config/benchmarks/250212_sweagent_heavy_sbl.yaml).
 
 Anthropic Claude gives you 4 cache break points per key.
 You need two of them for a single agent run (because the break points are both used to retrieve and set the cache).
