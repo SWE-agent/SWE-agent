@@ -1,8 +1,50 @@
+import json
 from pathlib import Path
+from threading import Barrier
+from unittest.mock import Mock
 
 import pytest
+import yaml
 
+from sweagent.agent.agents import DefaultAgentConfig
+from sweagent.agent.models import InstantEmptySubmitModelConfig
+from sweagent.run.batch_instances import InstancesFromFile
+from sweagent.run.hooks.abstract import RunHook
 from sweagent.run.run import main
+from sweagent.run.run_batch import RunBatch
+from sweagent.types import AgentRunResult
+
+
+def test_parallel_workers_save_their_own_replay_config(test_data_sources_path, tmp_path, monkeypatch):
+    instances = InstancesFromFile(path=test_data_sources_path / "simple_instances_long.yaml", slice=":2")
+    config = DefaultAgentConfig(model=InstantEmptySubmitModelConfig())
+    ready = Barrier(2)
+
+    def make_agent(_config):
+        # Both workers have chosen their agent name before either writes a replay config.
+        ready.wait(timeout=10)
+        result = AgentRunResult(info={"exit_status": "submitted", "submission": "patch"}, trajectory=[])
+        return Mock(run=Mock(return_value=result))
+
+    monkeypatch.setattr("sweagent.run.run_batch.get_agent_from_config", make_agent)
+    monkeypatch.setattr("sweagent.run.run_batch.SWEEnv.from_config", Mock(side_effect=lambda _: Mock()))
+
+    batch = RunBatch(
+        instances.get_instance_configs(),
+        config,
+        output_dir=tmp_path,
+        hooks=[RunHook()],
+        num_workers=2,
+        random_delay_multiplier=0,
+        raise_exceptions=True,
+    )
+    batch.main()
+
+    for instance_id in ("1", "2"):
+        replay_path = tmp_path / instance_id / f"{instance_id}.config.yaml"
+        replay = json.loads(yaml.safe_load(replay_path.read_text()))
+        assert replay["agent"]["name"] == instance_id
+    assert config.name == "main"
 
 
 @pytest.mark.slow
