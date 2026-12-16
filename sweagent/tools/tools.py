@@ -371,9 +371,7 @@ class ToolHandler:
 
     def check_for_submission_cmd(self, output: str) -> bool:
         """Function for checking submission request."""
-        if r"<<SWE_AGENT_SUBMISSION>>" in output:
-            return True
-        return False
+        return any(line.strip() == r"<<SWE_AGENT_SUBMISSION>>" for line in output.splitlines())
 
     def parse_actions(self, output: dict) -> tuple[str, str]:
         """Parse the model output into a thought and action."""
