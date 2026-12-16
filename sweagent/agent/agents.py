@@ -4,6 +4,7 @@ import asyncio
 import copy
 import json
 import logging
+import re
 import time
 from pathlib import Path, PurePosixPath
 from typing import Annotated, Any, Literal
@@ -219,6 +220,39 @@ class _TotalExecutionTimeExceeded(Exception):
 RETRY_WITH_OUTPUT_TOKEN = "###SWE-AGENT-RETRY-WITH-OUTPUT###"
 RETRY_WITHOUT_OUTPUT_TOKEN = "###SWE-AGENT-RETRY-WITHOUT-OUTPUT###"
 EXIT_FORFEIT_TOKEN = "###SWE-AGENT-EXIT-FORFEIT###"
+
+_UNTRUSTED_TEMPLATE_KEYS = ("observation", "problem_statement")
+_TEMPLATE_DELIMITER_PATTERN = re.compile(
+    r"<(\s*/?\s*(?:NOTE|pr_description|uploaded_files|response\s+clipped)(?:\s[^>]*)?\s*/?\s*)>",
+    re.IGNORECASE,
+)
+
+
+def _escape_template_delimiters(text: str) -> str:
+    """Escape prompt-framing tags in untrusted template values while preserving normal code."""
+    if not text:
+        return text
+    return _TEMPLATE_DELIMITER_PATTERN.sub(r"&lt;\1&gt;", text)
+
+
+def _sanitize_format_dict(format_dict: dict[str, Any]) -> dict[str, Any]:
+    """Return a copy of *format_dict* with prompt-framing tags escaped in untrusted fields."""
+    sanitized = dict(format_dict)
+    for key in _UNTRUSTED_TEMPLATE_KEYS:
+        value = sanitized.get(key)
+        if isinstance(value, str):
+            sanitized[key] = _escape_template_delimiters(value)
+    return sanitized
+
+
+def _has_standalone_sentinel(text: str, token: str) -> bool:
+    """Return True only when *token* appears on its own line (ignoring surrounding whitespace)."""
+    return any(line.strip() == token for line in text.splitlines())
+
+
+def _strip_standalone_sentinel(text: str, token: str) -> str:
+    """Remove standalone lines equal to *token* while preserving surrounding output."""
+    return "".join(line for line in text.splitlines(keepends=True) if line.strip() != token)
 
 
 class AbstractAgent:
@@ -686,7 +720,7 @@ class DefaultAgent(AbstractAgent):
         """
         messages = []
 
-        format_dict = self._get_format_dict(**kwargs)
+        format_dict = _sanitize_format_dict(self._get_format_dict(**kwargs))
         for template in templates:
             try:
                 messages.append(Template(template).render(**format_dict))
@@ -810,7 +844,7 @@ class DefaultAgent(AbstractAgent):
         Returns:
             model output after requery
         """
-        format_dict = {**kwargs, **self._get_format_dict()}
+        format_dict = _sanitize_format_dict({**kwargs, **self._get_format_dict()})
         error_template = Template(error_template).render(**format_dict)
 
         self.logger.warning(f"{error_template}")
@@ -992,13 +1026,13 @@ class DefaultAgent(AbstractAgent):
         self._chook.on_action_executed(step=step)
         step.state = self.tools.get_state(env=self._env)
 
-        if RETRY_WITH_OUTPUT_TOKEN in step.observation:
-            step.observation = step.observation.replace(RETRY_WITH_OUTPUT_TOKEN, "")
+        if _has_standalone_sentinel(step.observation, RETRY_WITH_OUTPUT_TOKEN):
+            step.observation = _strip_standalone_sentinel(step.observation, RETRY_WITH_OUTPUT_TOKEN)
             raise _RetryWithOutput()
-        elif RETRY_WITHOUT_OUTPUT_TOKEN in step.observation:
-            step.observation = step.observation.replace(RETRY_WITHOUT_OUTPUT_TOKEN, "")
+        elif _has_standalone_sentinel(step.observation, RETRY_WITHOUT_OUTPUT_TOKEN):
+            step.observation = _strip_standalone_sentinel(step.observation, RETRY_WITHOUT_OUTPUT_TOKEN)
             raise _RetryWithoutOutput()
-        elif EXIT_FORFEIT_TOKEN in step.observation:
+        elif step.observation.strip() == EXIT_FORFEIT_TOKEN:
             raise _ExitForfeit()
 
         return self.handle_submission(step)
@@ -1140,13 +1174,15 @@ class DefaultAgent(AbstractAgent):
                     n_requeries=n_format_fails,
                 )
             except _RetryWithOutput as e:
+                n_format_fails += 1
                 history = handle_error_with_retry(
                     exception=e,
                     template=self.templates.next_step_template,
                     n_requeries=n_format_fails,
                 )
             except _RetryWithoutOutput:
-                pass
+                n_format_fails += 1
+                self.logger.warning("Requerying model without output (%dth requery)", n_format_fails)
                 # Requery with the same template as the last step
 
             # Errors that cause exit
