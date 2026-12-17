@@ -243,17 +243,15 @@ class ClosedWindowHistoryProcessor(BaseModel):
                 file_match = self._file_pattern.search(entry["content"])
                 if file_match:
                     file = file_match.group(1)
-                else:
-                    continue
-                if file in windows:
-                    start = matches[0].start()
-                    end = matches[-1].end()
-                    data["content"] = (
-                        entry["content"][:start]
-                        + f"Outdated window with {len(matches)} lines omitted...\n"
-                        + entry["content"][end:]
-                    )
-                windows.add(file)
+                    if file in windows:
+                        start = matches[0].start()
+                        end = matches[-1].end()
+                        data["content"] = (
+                            entry["content"][:start]
+                            + f"Outdated window with {len(matches)} lines omitted...\n"
+                            + entry["content"][end:]
+                        )
+                    windows.add(file)
             new_history.append(data)
         return list(reversed(new_history))
 
