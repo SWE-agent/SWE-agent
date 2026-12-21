@@ -191,3 +191,34 @@ def test_custom_argument_format():
 
     assert command.arguments[0].argument_format == "--{value}"
     assert command.invoke_format == "custom_format {arg1} "
+
+
+def test_guard_multiline_input_with_leading_text():
+    """Regression test for #1686: leading text must not corrupt the command."""
+    import re
+
+    from sweagent.tools.utils import _guard_multiline_input
+
+    def match_fct(action):
+        pattern = re.compile(r"^\s*(edit)\s*(.*?)^(EOF)\s*$", re.DOTALL | re.MULTILINE)
+        return pattern.search(action)
+
+    # Command at the very start of the action
+    assert _guard_multiline_input("edit file.txt\ncontent\nEOF", match_fct) == "edit file.txt << 'EOF'\ncontent\nEOF"
+    # Leading text before the command (match does not start at offset 0)
+    assert (
+        _guard_multiline_input("echo hello\nedit\nline1\nline2\nEOF", match_fct)
+        == "echo hello\nedit << 'EOF'\nline1\nline2\nEOF"
+    )
+    # Leading newline consumed by the command pattern
+    assert _guard_multiline_input("\nedit file.txt\ncontent\nEOF", match_fct) == "\nedit file.txt << 'EOF'\ncontent\nEOF"
+    # Already guarded: no double append, with and without leading text/newline
+    assert _guard_multiline_input("edit file.txt << 'EOF'\ncontent\nEOF", match_fct) == "edit file.txt << 'EOF'\ncontent\nEOF"
+    assert (
+        _guard_multiline_input("\nedit file.txt << 'EOF'\ncontent\nEOF", match_fct)
+        == "\nedit file.txt << 'EOF'\ncontent\nEOF"
+    )
+    assert (
+        _guard_multiline_input("echo hello\nedit a << 'EOF'\nx\nEOF", match_fct)
+        == "echo hello\nedit a << 'EOF'\nx\nEOF"
+    )
