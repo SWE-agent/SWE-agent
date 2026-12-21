@@ -211,9 +211,14 @@ def test_guard_multiline_input_with_leading_text():
         == "echo hello\nedit << 'EOF'\nline1\nline2\nEOF"
     )
     # Leading newline consumed by the command pattern
-    assert _guard_multiline_input("\nedit file.txt\ncontent\nEOF", match_fct) == "\nedit file.txt << 'EOF'\ncontent\nEOF"
+    assert (
+        _guard_multiline_input("\nedit file.txt\ncontent\nEOF", match_fct) == "\nedit file.txt << 'EOF'\ncontent\nEOF"
+    )
     # Already guarded: no double append, with and without leading text/newline
-    assert _guard_multiline_input("edit file.txt << 'EOF'\ncontent\nEOF", match_fct) == "edit file.txt << 'EOF'\ncontent\nEOF"
+    assert (
+        _guard_multiline_input("edit file.txt << 'EOF'\ncontent\nEOF", match_fct)
+        == "edit file.txt << 'EOF'\ncontent\nEOF"
+    )
     assert (
         _guard_multiline_input("\nedit file.txt << 'EOF'\ncontent\nEOF", match_fct)
         == "\nedit file.txt << 'EOF'\ncontent\nEOF"

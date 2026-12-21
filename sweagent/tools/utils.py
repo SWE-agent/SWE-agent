@@ -20,7 +20,7 @@ def _guard_multiline_input(action: str, match_fct: Callable[[str], re.Match | No
             match_action = rem_action[first_match.start() : first_match.end()]
             rem_action = rem_action[first_match.end() :]
             if pre_action.strip():
-                parsed_action.append(pre_action.rstrip('\n'))
+                parsed_action.append(pre_action.rstrip("\n"))
             if match_action.strip():
                 eof = first_match.group(3).strip()
                 if pre_action.strip():
