@@ -125,6 +125,18 @@ def test_function_calling_parser():
         parser(invalid_json, [command])
 
 
+@pytest.mark.parametrize("arguments", ["[]", "null", "1", '"text"'])
+def test_function_calling_parser_rejects_non_object_json(arguments):
+    parser = FunctionCallingParser()
+    command = Command(name="ls", docstring="List files")
+    response = {
+        "message": "Non-object arguments",
+        "tool_calls": [{"function": {"name": "ls", "arguments": arguments}}],
+    }
+    with pytest.raises(FunctionCallingFormatError):
+        parser(response, [command])
+
+
 def test_function_calling_parser_error_message():
     template = Template(FunctionCallingParser().error_message)
     exc1 = FunctionCallingFormatError("test", "missing")
