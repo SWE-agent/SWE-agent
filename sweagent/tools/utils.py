@@ -20,14 +20,18 @@ def _guard_multiline_input(action: str, match_fct: Callable[[str], re.Match | No
             match_action = rem_action[first_match.start() : first_match.end()]
             rem_action = rem_action[first_match.end() :]
             if pre_action.strip():
-                parsed_action.append(pre_action)
+                parsed_action.append(pre_action.rstrip("\n"))
             if match_action.strip():
                 eof = first_match.group(3).strip()
-                if not match_action.split("\n")[0].strip().endswith(f"<< '{eof}'"):
-                    guarded_command = match_action[first_match.start() :]
-                    first_line = guarded_command.split("\n")[0]
-                    guarded_command = guarded_command.replace(first_line, first_line + f" << '{eof}'", 1)
-                    parsed_action.append(guarded_command)
+                if pre_action.strip():
+                    # The match may start with the newline after pre_action;
+                    # parsed_action is joined with "\n", so drop it here.
+                    match_action = match_action.lstrip("\n")
+                lines = match_action.split("\n")
+                first_idx = next(i for i, line in enumerate(lines) if line.strip())
+                if not lines[first_idx].strip().endswith(f"<< '{eof}'"):
+                    lines[first_idx] += f" << '{eof}'"
+                    parsed_action.append("\n".join(lines))
                 else:
                     parsed_action.append(match_action)
         else:
