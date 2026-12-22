@@ -65,7 +65,7 @@ class SweBenchEvaluate(RunHook):
 
     def check_running_calls(self) -> None:
         """Warn if one of the running calls failed."""
-        for call in self._running_calls:
+        for call in list(self._running_calls):
             if call.poll() is not None:
                 if call.returncode != 0:
                     self.logger.error("Failed to submit results to SweBench eval: %s", call.stderr.read())
