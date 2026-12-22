@@ -561,7 +561,7 @@ class BashCodeBlockParser(AbstractParseFunction, BaseModel):
         """Parses the action from the output of the API call.
         We assume that model output is a JSON object with the following fields:
         """
-        pattern = re.compile(r"```bash\n(.*?)\n```", re.DOTALL)
+        pattern = re.compile(r"```bash\r?\n(.*?)\r?\n```", re.DOTALL)
         matches = pattern.findall(model_response["message"])
         if not matches:
             msg = "No bash code blocks were detected in your output."
@@ -590,7 +590,7 @@ class SingleBashCodeBlockParser(AbstractParseFunction, BaseModel):
         """Parses the action from the output of the API call.
         We assume that model output is a JSON object with the following fields:
         """
-        pattern = re.compile(r"```bash\n(.*?)\n```", re.DOTALL)
+        pattern = re.compile(r"```bash\r?\n(.*?)\r?\n```", re.DOTALL)
         matches = pattern.findall(model_response["message"])
         if not matches:
             msg = "No bash code blocks were detected in your output."

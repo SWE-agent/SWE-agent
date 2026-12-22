@@ -7,10 +7,12 @@ from sweagent.exceptions import FormatError, FunctionCallingFormatError
 from sweagent.tools.commands import Command
 from sweagent.tools.parsing import (
     ActionParser,
+    BashCodeBlockParser,
     EditFormat,
     FunctionCallingParser,
     Identity,
     JsonParser,
+    SingleBashCodeBlockParser,
     ThoughtActionParser,
     XMLThoughtActionParser,
 )
@@ -129,3 +131,11 @@ def test_function_calling_parser_error_message():
     template = Template(FunctionCallingParser().error_message)
     exc1 = FunctionCallingFormatError("test", "missing")
     assert "did not use any tool calls" in template.render(**exc1.extra_info, exception_message=exc1.message)
+
+
+def test_bash_code_block_parser_accepts_crlf():
+    message = {"message": "```bash\r\nls\r\n```"}
+    thought, action = BashCodeBlockParser()(message, [])
+    assert action == "ls"
+    thought, action = SingleBashCodeBlockParser()(message, [])
+    assert action == "ls"
