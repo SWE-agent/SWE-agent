@@ -395,19 +395,24 @@ class FunctionCallingParser(AbstractParseFunction, BaseModel):
     """Type for (de)serialization. Do not change."""
 
     def _parse_tool_call(self, tool_call: dict, commands: list[Command]):
-        name = tool_call["function"]["name"]
+        function = tool_call.get("function")
+        if not isinstance(function, dict) or "name" not in function:
+            msg = "Tool call is missing a function name."
+            raise FunctionCallingFormatError(msg, "invalid_command")
+        name = function["name"]
         command = {c.name: c for c in commands}.get(name)
         if not command:
             msg = f"Command '{name}' not found in list of available commands."
             raise FunctionCallingFormatError(msg, "invalid_command")
-        if not isinstance(tool_call["function"]["arguments"], dict):
+        arguments = function.get("arguments", {})
+        if not isinstance(arguments, dict):
             try:
-                values = json.loads(tool_call["function"]["arguments"])
+                values = json.loads(arguments)
             except json.JSONDecodeError:
                 msg = "Tool call arguments are not valid JSON."
                 raise FunctionCallingFormatError(msg, "invalid_json")
         else:
-            values = tool_call["function"]["arguments"]
+            values = arguments
         required_args = {arg.name for arg in command.arguments if arg.required}
         missing_args = required_args - values.keys()
         if missing_args:

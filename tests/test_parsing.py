@@ -124,6 +124,9 @@ def test_function_calling_parser():
     with pytest.raises(FormatError):
         parser(invalid_json, [command])
 
+    with pytest.raises(FormatError):
+        parser({"message": "missing function", "tool_calls": [{}]}, [command])
+
 
 def test_function_calling_parser_error_message():
     template = Template(FunctionCallingParser().error_message)
