@@ -55,6 +55,9 @@ def _slice_spec_to_slice(slice_spec: str) -> slice:
     if len(parts) == 2:
         return slice(values[0], values[1])
     if len(parts) == 3:
+        if values[2] == 0:
+            msg = f"Invalid slice specification: {slice_spec!r}. Slice step cannot be zero."
+            raise ValueError(msg)
         return slice(values[0], values[1], values[2])
     msg = (
         f"Invalid slice specification: {slice_spec!r}. "
