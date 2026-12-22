@@ -37,11 +37,12 @@ def quick_stats(directory: Path | str = ".") -> str:
     for file_path in traj_files:
         try:
             data = json.loads(file_path.read_text())
+            info = data.get("info") or {}
             # Extract the api_calls value using dictionary path
-            if "info" in data and "model_stats" in data["info"] and "api_calls" in data["info"]["model_stats"]:
-                api_calls.append(data["info"]["model_stats"]["api_calls"])
-            if "info" in data and "exit_status" in data["info"]:
-                status = data["info"]["exit_status"]
+            if "model_stats" in info and "api_calls" in info["model_stats"]:
+                api_calls.append(info["model_stats"]["api_calls"])
+            if "exit_status" in info:
+                status = info["exit_status"]
                 files_by_exit_status[status].append(file_path)
         except Exception as e:
             logger.error("Error processing %s: %s", file_path, e)
