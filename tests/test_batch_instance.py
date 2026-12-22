@@ -53,6 +53,8 @@ def test_slice_spec_to_slice():
     assert _slice_spec_to_slice("10:20:3") == slice(10, 20, 3)
     with pytest.raises(ValueError):
         _slice_spec_to_slice("10:20:3:4")
+    with pytest.raises(ValueError, match="Slice step cannot be zero"):
+        _slice_spec_to_slice("::0")
 
 
 @pytest.mark.slow
