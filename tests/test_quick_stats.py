@@ -40,3 +40,11 @@ def test_quick_stats_test_data(test_trajectories_path: Path):
 
         # The result should contain some exit status sections
         assert "## `" in result
+
+
+def test_quick_stats_null_info():
+    with tempfile.TemporaryDirectory() as tmp_dir:
+        traj_file = Path(tmp_dir) / "test.traj"
+        traj_file.write_text(json.dumps({"info": None}))
+        result = quick_stats(tmp_dir)
+        assert result == "No valid api_calls data found in the .traj files."
