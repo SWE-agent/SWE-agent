@@ -32,6 +32,9 @@ def merge_predictions(directories: list[Path], output: Path | None = None) -> No
     data = {}
     for pred in preds:
         _data = json.loads(pred.read_text())
+        if "instance_id" not in _data:
+            msg = f"Prediction {pred} does not contain an instance_id"
+            raise ValueError(msg)
         instance_id = _data["instance_id"]
         if "model_patch" not in _data:
             logger.warning("Prediction %s does not contain a model patch. SKIPPING", pred)
