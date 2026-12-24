@@ -219,6 +219,28 @@ def test_show_no_output_template(dummy_env: SWEEnv, default_agent: DefaultAgent,
     # todo: actually test that the template is used
 
 
+@pytest.mark.parametrize(
+    "exit_code,expected,unexpected",
+    [
+        (4, "exited with code 4", "ran successfully"),
+        (0, "ran successfully", "exited with code"),
+    ],
+)
+def test_no_output_template_reports_exit_code(
+    dummy_env: SWEEnv, default_agent: DefaultAgent, exit_code, expected, unexpected
+):
+    a = default_agent
+    a.setup(dummy_env, EmptyProblemStatement())
+    a.model = PredeterminedTestModel(["```\nls\n```", "```\ntest\n```"])  # type: ignore
+    dummy_env.deployment.runtime.run_in_session_outputs = [  # type: ignore
+        BashObservation(output="", exit_code=exit_code)
+    ]
+    a.step()
+    contents = [str(item.get("content", "")) for item in a.history]
+    assert any(expected in content for content in contents)
+    assert not any(unexpected in content for content in contents)
+
+
 # todo: fixme; Needs real environment or mocking of read_file
 @pytest.mark.xfail
 def test_successful_submission(dummy_env: SWEEnv, default_agent: DefaultAgent, tmp_path):
