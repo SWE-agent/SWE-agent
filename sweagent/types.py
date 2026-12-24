@@ -19,6 +19,8 @@ class StepOutput(BaseModel):
     output: str = ""
     observation: str = ""
     execution_time: float = 0.0
+    exit_code: int | None = None
+    """Exit code of the executed action, if it could be determined"""
     done: bool = False
     exit_status: int | str | None = None
     submission: str | None = None
