@@ -88,10 +88,10 @@ class PatchFormatter:
             else:
                 out.append("\n".join(these_lines))
             last_stop = stop
-        if last_stop < len(lines):
-            # Stop is not inclusive
-            omitted = len(lines) - last_stop
-            assert omitted > 0
+        # Stop is not inclusive, so the last line shown is last_stop - 1 and
+        # every line from last_stop onwards is omitted.
+        omitted = len(lines) - last_stop + 1
+        if omitted > 0:
             out.append(f"[{omitted} lines below omitted]")
         return "\n".join(out)
 
