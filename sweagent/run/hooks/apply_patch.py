@@ -83,6 +83,7 @@ class SaveApplyPatchHook(RunHook):
         patch_output_dir.mkdir(exist_ok=True, parents=True)
         patch_output_file = patch_output_dir / f"{instance_id}.patch"
         if info.get("submission") is None:
+            patch_output_file.unlink(missing_ok=True)
             self.logger.info("No patch to save.")
             return None
         model_patch = info["submission"]

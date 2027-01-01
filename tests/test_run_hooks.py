@@ -80,6 +80,25 @@ def test_should_open_pr_success_has_pr_override(open_pr_hook_init_for_sop, agent
     assert hook.should_open_pr(agent_run_result)
 
 
+@pytest.mark.parametrize("submission", [None, "", "new patch\n"])
+def test_save_apply_patch_hook_rerun(tmp_path, agent_run_result, submission):
+    hook = SaveApplyPatchHook(show_success_message=False)
+    hook.on_init(run=MagicMock(output_dir=tmp_path))
+    problem = TextProblemStatement(text="Test issue", id="issue")
+    hook.on_instance_start(index=0, env=MagicMock(), problem_statement=problem)
+    patch = tmp_path / "issue" / "issue.patch"
+    patch.parent.mkdir()
+    patch.write_text("previous patch")
+
+    agent_run_result.info["submission"] = submission
+    hook.on_instance_completed(result=agent_run_result)
+
+    if submission is None:
+        assert not patch.exists()
+    else:
+        assert patch.read_text() == submission
+
+
 def test_save_apply_patch_hook_concurrent_workers_save_to_correct_dirs(tmp_path):
     """Regression test for #1284: concurrent workers must not overwrite each
     other's per-instance state (_problem_statement, _env) in SaveApplyPatchHook.
