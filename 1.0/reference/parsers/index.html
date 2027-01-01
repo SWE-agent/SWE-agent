@@ -18,7 +18,7 @@
       
       
       <link rel="icon" href="../../assets/favicon.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -26,10 +26,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -68,7 +68,7 @@
     
       <link rel="stylesheet" href="../../assets/bubbles.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
   
@@ -77,7 +77,7 @@
   
   
 
-<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-SG2NC1GDRD"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-SG2NC1GDRD",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-SG2NC1GDRD",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-SG2NC1GDRD"),document.addEventListener("DOMContentLoaded",function(){document.forms.search&&document.forms.search.query.addEventListener("blur",function(){this.value&&e("event","search",{search_term:this.value})});document$.subscribe(function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)}),t.hidden=!1}),location$.subscribe(function(t){e("config","G-SG2NC1GDRD",{page_path:t.pathname})})});var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-SG2NC1GDRD",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
   
     <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
   
@@ -3939,29 +3939,57 @@ We use get to generate the right parser based on the name of the parser.</p>
         <p>Expects the model response to be a single command.
 Example: "ls -l"</p>
 
-    
 
-        <p>Fields:</p>
-        <ul>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            error_message
+
+
+
+
+
+
+    <p><span class="doc-section-title">Fields:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            error_message
 
 
   
       pydantic-field
    (sweagent.tools.parsing.ActionParser.error_message)" href="#sweagent.tools.parsing.ActionParser.error_message">error_message</a></code>
-                (<code><span title="str">str</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            type
+</td>
+            <td>      <code><span title="str">str</span></code>
+</td>
+            <td></td>
+            <td>      <code>'    The command you provided was not recognized. Please specify one of the commands (+ any necessary arguments) from the following list in your response. Do not include any other text.\n\n    COMMANDS:\n    {command_docs}\n    '</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            type
 
 
   
       pydantic-field
    (sweagent.tools.parsing.ActionParser.type)" href="#sweagent.tools.parsing.ActionParser.type">type</a></code>
-                (<code><span title="typing.Literal">Literal</span>['action']</code>)
-            </li>
-        </ul>
+</td>
+            <td>      <code><span title="typing.Literal">Literal</span>['action']</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Type for (de)serialization. Do not change.</p>
+    </div>
+</td>
+            <td>      <code>'action'</code>
+</td>
+          </tr>
+      </tbody>
+    </table>
 
 
 
@@ -3991,6 +4019,7 @@ Example: "ls -l"</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
+  
 
     </div>
 
@@ -4013,8 +4042,9 @@ Example: "ls -l"</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Type for (de)serialization. Do not change.</p>
+
 
     </div>
 
@@ -4052,29 +4082,57 @@ Example: "ls -l"</p>
 
         <p>Expects the model response to be a single command.</p>
 
-    
 
-        <p>Fields:</p>
-        <ul>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            error_message
+
+
+
+
+
+
+    <p><span class="doc-section-title">Fields:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            error_message
 
 
   
       pydantic-field
    (sweagent.tools.parsing.ActionOnlyParser.error_message)" href="#sweagent.tools.parsing.ActionOnlyParser.error_message">error_message</a></code>
-                (<code><span title="str">str</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            type
+</td>
+            <td>      <code><span title="str">str</span></code>
+</td>
+            <td></td>
+            <td>      <code>'No message found in model response.'</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            type
 
 
   
       pydantic-field
    (sweagent.tools.parsing.ActionOnlyParser.type)" href="#sweagent.tools.parsing.ActionOnlyParser.type">type</a></code>
-                (<code><span title="typing.Literal">Literal</span>['action_only']</code>)
-            </li>
-        </ul>
+</td>
+            <td>      <code><span title="typing.Literal">Literal</span>['action_only']</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Type for (de)serialization. Do not change.</p>
+    </div>
+</td>
+            <td>      <code>'action_only'</code>
+</td>
+          </tr>
+      </tbody>
+    </table>
 
 
 
@@ -4104,6 +4162,7 @@ Example: "ls -l"</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
+  
 
     </div>
 
@@ -4126,8 +4185,9 @@ Example: "ls -l"</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Type for (de)serialization. Do not change.</p>
+
 
     </div>
 
@@ -4169,29 +4229,57 @@ Let's look at the files in the current directory.
 </p><div class="highlight"><pre><span></span><code>ls -l
 </code></pre></div><p></p>
 
-    
 
-        <p>Fields:</p>
-        <ul>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            error_message
+
+
+
+
+
+
+    <p><span class="doc-section-title">Fields:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            error_message
 
 
   
       pydantic-field
    (sweagent.tools.parsing.ThoughtActionParser.error_message)" href="#sweagent.tools.parsing.ThoughtActionParser.error_message">error_message</a></code>
-                (<code><span title="str">str</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            type
+</td>
+            <td>      <code><span title="str">str</span></code>
+</td>
+            <td></td>
+            <td>    <em>required</em>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            type
 
 
   
       pydantic-field
    (sweagent.tools.parsing.ThoughtActionParser.type)" href="#sweagent.tools.parsing.ThoughtActionParser.type">type</a></code>
-                (<code><span title="typing.Literal">Literal</span>['thought_action']</code>)
-            </li>
-        </ul>
+</td>
+            <td>      <code><span title="typing.Literal">Literal</span>['thought_action']</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Type for (de)serialization. Do not change.</p>
+    </div>
+</td>
+            <td>      <code>'thought_action'</code>
+</td>
+          </tr>
+      </tbody>
+    </table>
 
 
 
@@ -4221,6 +4309,7 @@ Let's look at the files in the current directory.
 </code></pre></div>
 
     <div class="doc doc-contents ">
+  
 
     </div>
 
@@ -4243,8 +4332,9 @@ Let's look at the files in the current directory.
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Type for (de)serialization. Do not change.</p>
+
 
     </div>
 
@@ -4287,29 +4377,57 @@ Let's look at the files in the current directory.
 ls -l
 </command></p>
 
-    
 
-        <p>Fields:</p>
-        <ul>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            error_message
+
+
+
+
+
+
+    <p><span class="doc-section-title">Fields:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            error_message
 
 
   
       pydantic-field
    (sweagent.tools.parsing.XMLThoughtActionParser.error_message)" href="#sweagent.tools.parsing.XMLThoughtActionParser.error_message">error_message</a></code>
-                (<code><span title="str">str</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            type
+</td>
+            <td>      <code><span title="str">str</span></code>
+</td>
+            <td></td>
+            <td>    <em>required</em>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            type
 
 
   
       pydantic-field
    (sweagent.tools.parsing.XMLThoughtActionParser.type)" href="#sweagent.tools.parsing.XMLThoughtActionParser.type">type</a></code>
-                (<code><span title="typing.Literal">Literal</span>['xml_thought_action']</code>)
-            </li>
-        </ul>
+</td>
+            <td>      <code><span title="typing.Literal">Literal</span>['xml_thought_action']</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Type for (de)serialization. Do not change.</p>
+    </div>
+</td>
+            <td>      <code>'xml_thought_action'</code>
+</td>
+          </tr>
+      </tbody>
+    </table>
 
 
 
@@ -4339,6 +4457,7 @@ ls -l
 </code></pre></div>
 
     <div class="doc doc-contents ">
+  
 
     </div>
 
@@ -4361,8 +4480,9 @@ ls -l
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Type for (de)serialization. Do not change.</p>
+
 
     </div>
 
@@ -4406,29 +4526,54 @@ Let's look at the files in the current directory.
 <parameter=command>find /testbed -type f -name "_discovery.py"
 </parameter=command></function=bash></p>
 
-    
 
-        <p>Fields:</p>
-        <ul>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            error_message
+
+
+
+
+
+
+    <p><span class="doc-section-title">Fields:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            error_message
 
 
   
       pydantic-field
    (sweagent.tools.parsing.XMLFunctionCallingParser.error_message)" href="#sweagent.tools.parsing.XMLFunctionCallingParser.error_message">error_message</a></code>
-                (<code><span title="str">str</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            type
+</td>
+            <td>      <code><span title="str">str</span></code>
+</td>
+            <td></td>
+            <td>    <em>required</em>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            type
 
 
   
       pydantic-field
    (sweagent.tools.parsing.XMLFunctionCallingParser.type)" href="#sweagent.tools.parsing.XMLFunctionCallingParser.type">type</a></code>
-                (<code><span title="typing.Literal">Literal</span>['xml_function_calling']</code>)
-            </li>
-        </ul>
+</td>
+            <td>      <code><span title="typing.Literal">Literal</span>['xml_function_calling']</code>
+</td>
+            <td></td>
+            <td>      <code>'xml_function_calling'</code>
+</td>
+          </tr>
+      </tbody>
+    </table>
 
 
 
@@ -4458,6 +4603,7 @@ Let's look at the files in the current directory.
 </code></pre></div>
 
     <div class="doc doc-contents ">
+  
 
     </div>
 
@@ -4480,6 +4626,7 @@ Let's look at the files in the current directory.
 </code></pre></div>
 
     <div class="doc doc-contents ">
+  
 
     </div>
 
@@ -4527,29 +4674,57 @@ We'll replace the contents of the current window with the following:
 os.listdir()
 </code></pre></div><p></p>
 
-    
 
-        <p>Fields:</p>
-        <ul>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            error_message
+
+
+
+
+
+
+    <p><span class="doc-section-title">Fields:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            error_message
 
 
   
       pydantic-field
    (sweagent.tools.parsing.EditFormat.error_message)" href="#sweagent.tools.parsing.EditFormat.error_message">error_message</a></code>
-                (<code><span title="str">str</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            type
+</td>
+            <td>      <code><span title="str">str</span></code>
+</td>
+            <td></td>
+            <td>    <em>required</em>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            type
 
 
   
       pydantic-field
    (sweagent.tools.parsing.EditFormat.type)" href="#sweagent.tools.parsing.EditFormat.type">type</a></code>
-                (<code><span title="typing.Literal">Literal</span>['edit_format']</code>)
-            </li>
-        </ul>
+</td>
+            <td>      <code><span title="typing.Literal">Literal</span>['edit_format']</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Type for (de)serialization. Do not change.</p>
+    </div>
+</td>
+            <td>      <code>'edit_format'</code>
+</td>
+          </tr>
+      </tbody>
+    </table>
 
 
 
@@ -4579,6 +4754,7 @@ os.listdir()
 </code></pre></div>
 
     <div class="doc doc-contents ">
+  
 
     </div>
 
@@ -4601,8 +4777,9 @@ os.listdir()
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Type for (de)serialization. Do not change.</p>
+
 
     </div>
 
@@ -4640,29 +4817,57 @@ os.listdir()
 
         <p>This parser does not do any parsing. It just returns the model response as both the thought and action.</p>
 
-    
 
-        <p>Fields:</p>
-        <ul>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            error_message
+
+
+
+
+
+
+    <p><span class="doc-section-title">Fields:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            error_message
 
 
   
       pydantic-field
    (sweagent.tools.parsing.Identity.error_message)" href="#sweagent.tools.parsing.Identity.error_message">error_message</a></code>
-                (<code><span title="str">str</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            type
+</td>
+            <td>      <code><span title="str">str</span></code>
+</td>
+            <td></td>
+            <td>      <code>'    It seems like something went wrong with your output. Please try again.\n    '</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            type
 
 
   
       pydantic-field
    (sweagent.tools.parsing.Identity.type)" href="#sweagent.tools.parsing.Identity.type">type</a></code>
-                (<code><span title="typing.Literal">Literal</span>['identity']</code>)
-            </li>
-        </ul>
+</td>
+            <td>      <code><span title="typing.Literal">Literal</span>['identity']</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Type for (de)serialization. Do not change.</p>
+    </div>
+</td>
+            <td>      <code>'identity'</code>
+</td>
+          </tr>
+      </tbody>
+    </table>
 
 
 
@@ -4692,6 +4897,7 @@ os.listdir()
 </code></pre></div>
 
     <div class="doc doc-contents ">
+  
 
     </div>
 
@@ -4714,8 +4920,9 @@ os.listdir()
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Type for (de)serialization. Do not change.</p>
+
 
     </div>
 
@@ -4753,29 +4960,57 @@ os.listdir()
 
         <p>Expects the model response to be a LiteLLM tool call.</p>
 
-    
 
-        <p>Fields:</p>
-        <ul>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            error_message
+
+
+
+
+
+
+    <p><span class="doc-section-title">Fields:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            error_message
 
 
   
       pydantic-field
    (sweagent.tools.parsing.FunctionCallingParser.error_message)" href="#sweagent.tools.parsing.FunctionCallingParser.error_message">error_message</a></code>
-                (<code><span title="str">str</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            type
+</td>
+            <td>      <code><span title="str">str</span></code>
+</td>
+            <td></td>
+            <td>    <em>required</em>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            type
 
 
   
       pydantic-field
    (sweagent.tools.parsing.FunctionCallingParser.type)" href="#sweagent.tools.parsing.FunctionCallingParser.type">type</a></code>
-                (<code><span title="typing.Literal">Literal</span>['function_calling']</code>)
-            </li>
-        </ul>
+</td>
+            <td>      <code><span title="typing.Literal">Literal</span>['function_calling']</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Type for (de)serialization. Do not change.</p>
+    </div>
+</td>
+            <td>      <code>'function_calling'</code>
+</td>
+          </tr>
+      </tbody>
+    </table>
 
 
 
@@ -4805,6 +5040,7 @@ os.listdir()
 </code></pre></div>
 
     <div class="doc doc-contents ">
+  
 
     </div>
 
@@ -4827,8 +5063,9 @@ os.listdir()
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Type for (de)serialization. Do not change.</p>
+
 
     </div>
 
@@ -4866,29 +5103,57 @@ os.listdir()
 
         <p>Expects the model response to be a JSON object.</p>
 
-    
 
-        <p>Fields:</p>
-        <ul>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            error_message
+
+
+
+
+
+
+    <p><span class="doc-section-title">Fields:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            error_message
 
 
   
       pydantic-field
    (sweagent.tools.parsing.JsonParser.error_message)" href="#sweagent.tools.parsing.JsonParser.error_message">error_message</a></code>
-                (<code><span title="str">str</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            type
+</td>
+            <td>      <code><span title="str">str</span></code>
+</td>
+            <td></td>
+            <td>    <em>required</em>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            type
 
 
   
       pydantic-field
    (sweagent.tools.parsing.JsonParser.type)" href="#sweagent.tools.parsing.JsonParser.type">type</a></code>
-                (<code><span title="typing.Literal">Literal</span>['json']</code>)
-            </li>
-        </ul>
+</td>
+            <td>      <code><span title="typing.Literal">Literal</span>['json']</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Type for (de)serialization. Do not change.</p>
+    </div>
+</td>
+            <td>      <code>'json'</code>
+</td>
+          </tr>
+      </tbody>
+    </table>
 
 
 
@@ -4918,6 +5183,7 @@ os.listdir()
 </code></pre></div>
 
     <div class="doc doc-contents ">
+  
 
     </div>
 
@@ -4940,8 +5206,9 @@ os.listdir()
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Type for (de)serialization. Do not change.</p>
+
 
     </div>
 
@@ -4979,29 +5246,54 @@ os.listdir()
 
         <p>Executes all commands in ```bash code blocks.</p>
 
-    
 
-        <p>Fields:</p>
-        <ul>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            error_message
+
+
+
+
+
+
+    <p><span class="doc-section-title">Fields:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            error_message
 
 
   
       pydantic-field
    (sweagent.tools.parsing.BashCodeBlockParser.error_message)" href="#sweagent.tools.parsing.BashCodeBlockParser.error_message">error_message</a></code>
-                (<code><span title="str">str</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            type
+</td>
+            <td>      <code><span title="str">str</span></code>
+</td>
+            <td></td>
+            <td>    <em>required</em>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            type
 
 
   
       pydantic-field
    (sweagent.tools.parsing.BashCodeBlockParser.type)" href="#sweagent.tools.parsing.BashCodeBlockParser.type">type</a></code>
-                (<code><span title="typing.Literal">Literal</span>['all_bash_code_blocks']</code>)
-            </li>
-        </ul>
+</td>
+            <td>      <code><span title="typing.Literal">Literal</span>['all_bash_code_blocks']</code>
+</td>
+            <td></td>
+            <td>      <code>'all_bash_code_blocks'</code>
+</td>
+          </tr>
+      </tbody>
+    </table>
 
 
 
@@ -5031,6 +5323,7 @@ os.listdir()
 </code></pre></div>
 
     <div class="doc doc-contents ">
+  
 
     </div>
 
@@ -5053,6 +5346,7 @@ os.listdir()
 </code></pre></div>
 
     <div class="doc doc-contents ">
+  
 
     </div>
 
@@ -5090,29 +5384,54 @@ os.listdir()
 
         <p>Executes all commands in ```bash code blocks.</p>
 
-    
 
-        <p>Fields:</p>
-        <ul>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            error_message
+
+
+
+
+
+
+    <p><span class="doc-section-title">Fields:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            error_message
 
 
   
       pydantic-field
    (sweagent.tools.parsing.SingleBashCodeBlockParser.error_message)" href="#sweagent.tools.parsing.SingleBashCodeBlockParser.error_message">error_message</a></code>
-                (<code><span title="str">str</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            type
+</td>
+            <td>      <code><span title="str">str</span></code>
+</td>
+            <td></td>
+            <td>    <em>required</em>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            type
 
 
   
       pydantic-field
    (sweagent.tools.parsing.SingleBashCodeBlockParser.type)" href="#sweagent.tools.parsing.SingleBashCodeBlockParser.type">type</a></code>
-                (<code><span title="typing.Literal">Literal</span>['single_bash_code_block']</code>)
-            </li>
-        </ul>
+</td>
+            <td>      <code><span title="typing.Literal">Literal</span>['single_bash_code_block']</code>
+</td>
+            <td></td>
+            <td>      <code>'single_bash_code_block'</code>
+</td>
+          </tr>
+      </tbody>
+    </table>
 
 
 
@@ -5142,6 +5461,7 @@ os.listdir()
 </code></pre></div>
 
     <div class="doc doc-contents ">
+  
 
     </div>
 
@@ -5164,6 +5484,7 @@ os.listdir()
 </code></pre></div>
 
     <div class="doc doc-contents ">
+  
 
     </div>
 
@@ -5386,10 +5707,10 @@ function dismissMaintenancePopup() {
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.indexes", "navigation.top", "content.action.edit", "navigation.footer", "content.code.copy", "content.footnote.tooltips", "header.autohide", "announce.dismiss", "content.code.annotate", "navigation.tabs", "navigation.tabs.sticky"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.indexes", "navigation.top", "content.action.edit", "navigation.footer", "content.code.copy", "content.footnote.tooltips", "header.autohide", "announce.dismiss", "content.code.annotate", "navigation.tabs", "navigation.tabs.sticky"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../assets/js/sh-annotation.js"></script>
       

@@ -18,7 +18,7 @@
       
       
       <link rel="icon" href="../../assets/favicon.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -26,10 +26,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -68,7 +68,7 @@
     
       <link rel="stylesheet" href="../../assets/bubbles.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
   
@@ -77,7 +77,7 @@
   
   
 
-<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-SG2NC1GDRD"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-SG2NC1GDRD",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-SG2NC1GDRD",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-SG2NC1GDRD"),document.addEventListener("DOMContentLoaded",function(){document.forms.search&&document.forms.search.query.addEventListener("blur",function(){this.value&&e("event","search",{search_term:this.value})});document$.subscribe(function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)}),t.hidden=!1}),location$.subscribe(function(t){e("config","G-SG2NC1GDRD",{page_path:t.pathname})})});var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-SG2NC1GDRD",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
   
     <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
   
@@ -4255,200 +4255,391 @@
         <p>This configuration object specifies a LM like GPT4 or similar.
 The model will be served with the help of the <code>litellm</code> library.</p>
 
-    
+
       <p>Config:</p>
       <ul>
           <li><code>extra</code>: <code class="highlight language-python"><span class="n">forbid</span></code></li>
       </ul>
 
-        <p>Fields:</p>
-        <ul>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            name
+
+
+
+
+
+    <p><span class="doc-section-title">Fields:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            name
 
 
   
       pydantic-field
    (sweagent.agent.models.GenericAPIModelConfig.name)" href="#sweagent.agent.models.GenericAPIModelConfig.name">name</a></code>
-                (<code><span title="str">str</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            per_instance_cost_limit
+</td>
+            <td>      <code><span title="str">str</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Name of the model.</p>
+    </div>
+</td>
+            <td>    <em>required</em>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            per_instance_cost_limit
 
 
   
       pydantic-field
    (sweagent.agent.models.GenericAPIModelConfig.per_instance_cost_limit)" href="#sweagent.agent.models.GenericAPIModelConfig.per_instance_cost_limit">per_instance_cost_limit</a></code>
-                (<code><span title="float">float</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            total_cost_limit
+</td>
+            <td>      <code><span title="float">float</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Cost limit for every instance (task).</p>
+    </div>
+</td>
+            <td>      <code>3.0</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            total_cost_limit
 
 
   
       pydantic-field
    (sweagent.agent.models.GenericAPIModelConfig.total_cost_limit)" href="#sweagent.agent.models.GenericAPIModelConfig.total_cost_limit">total_cost_limit</a></code>
-                (<code><span title="float">float</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            per_instance_call_limit
+</td>
+            <td>      <code><span title="float">float</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Total cost limit.</p>
+    </div>
+</td>
+            <td>      <code>0.0</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            per_instance_call_limit
 
 
   
       pydantic-field
    (sweagent.agent.models.GenericAPIModelConfig.per_instance_call_limit)" href="#sweagent.agent.models.GenericAPIModelConfig.per_instance_call_limit">per_instance_call_limit</a></code>
-                (<code><span title="int">int</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            temperature
+</td>
+            <td>      <code><span title="int">int</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Per instance call limit.</p>
+    </div>
+</td>
+            <td>      <code>0</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            temperature
 
 
   
       pydantic-field
    (sweagent.agent.models.GenericAPIModelConfig.temperature)" href="#sweagent.agent.models.GenericAPIModelConfig.temperature">temperature</a></code>
-                (<code><span title="float">float</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            top_p
+</td>
+            <td>      <code><span title="float">float</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Sampling temperature</p>
+    </div>
+</td>
+            <td>      <code>0.0</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            top_p
 
 
   
       pydantic-field
    (sweagent.agent.models.GenericAPIModelConfig.top_p)" href="#sweagent.agent.models.GenericAPIModelConfig.top_p">top_p</a></code>
-                (<code><span title="float">float</span> | None</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            api_base
+</td>
+            <td>      <code><span title="float">float</span> | None</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Sampling top-p</p>
+    </div>
+</td>
+            <td>      <code>1.0</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            api_base
 
 
   
       pydantic-field
    (sweagent.agent.models.GenericAPIModelConfig.api_base)" href="#sweagent.agent.models.GenericAPIModelConfig.api_base">api_base</a></code>
-                (<code><span title="str">str</span> | None</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            api_version
+</td>
+            <td>      <code><span title="str">str</span> | None</code>
+</td>
+            <td></td>
+            <td>      <code>None</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            api_version
 
 
   
       pydantic-field
    (sweagent.agent.models.GenericAPIModelConfig.api_version)" href="#sweagent.agent.models.GenericAPIModelConfig.api_version">api_version</a></code>
-                (<code><span title="str">str</span> | None</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            api_key
+</td>
+            <td>      <code><span title="str">str</span> | None</code>
+</td>
+            <td></td>
+            <td>      <code>None</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            api_key
 
 
   
       pydantic-field
    (sweagent.agent.models.GenericAPIModelConfig.api_key)" href="#sweagent.agent.models.GenericAPIModelConfig.api_key">api_key</a></code>
-                (<code><span title="pydantic.SecretStr">SecretStr</span> | None</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            stop
+</td>
+            <td>      <code><span title="pydantic.SecretStr">SecretStr</span> | None</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>API key to the model. We recommend using environment variables to set this instead
+or putting your environment variables in a <code>.env</code> file.
+You can concatenate more than one key by separating them with <code>:::</code>, e.g.,
+<code>key1:::key2</code>.
+If field starts with <code>$</code>, it will be interpreted as an environment variable.</p>
+    </div>
+</td>
+            <td>      <code>None</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            stop
 
 
   
       pydantic-field
    (sweagent.agent.models.GenericAPIModelConfig.stop)" href="#sweagent.agent.models.GenericAPIModelConfig.stop">stop</a></code>
-                (<code><span title="list">list</span>[<span title="str">str</span>]</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            completion_kwargs
+</td>
+            <td>      <code><span title="list">list</span>[<span title="str">str</span>]</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Custom stop sequences</p>
+    </div>
+</td>
+            <td>      <code>[]</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            completion_kwargs
 
 
   
       pydantic-field
    (sweagent.agent.models.GenericAPIModelConfig.completion_kwargs)" href="#sweagent.agent.models.GenericAPIModelConfig.completion_kwargs">completion_kwargs</a></code>
-                (<code><span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>]</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            convert_system_to_user
+</td>
+            <td>      <code><span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>]</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Additional kwargs to pass to <code>litellm.completion</code></p>
+    </div>
+</td>
+            <td>      <code>{}</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            convert_system_to_user
 
 
   
       pydantic-field
    (sweagent.agent.models.GenericAPIModelConfig.convert_system_to_user)" href="#sweagent.agent.models.GenericAPIModelConfig.convert_system_to_user">convert_system_to_user</a></code>
-                (<code><span title="bool">bool</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            retry
+</td>
+            <td>      <code><span title="bool">bool</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Whether to convert system messages to user messages. This is useful for
+models that do not support system messages like o1.</p>
+    </div>
+</td>
+            <td>      <code>False</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            retry
 
 
   
       pydantic-field
    (sweagent.agent.models.GenericAPIModelConfig.retry)" href="#sweagent.agent.models.GenericAPIModelConfig.retry">retry</a></code>
-                (<code><a class="autorefs autorefs-internal" title="            sweagent.agent.models.RetryConfig
+</td>
+            <td>      <code><a class="autorefs autorefs-internal" title="            sweagent.agent.models.RetryConfig
 
 
   
       pydantic-model
-  " href="#sweagent.agent.models.RetryConfig">RetryConfig</a></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            delay
+  " href="#sweagent.agent.models.RetryConfig">RetryConfig</a></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Retry configuration: How often to retry after a failure (e.g., from a rate limit)
+etc.</p>
+    </div>
+</td>
+            <td>    <em>required</em>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            delay
 
 
   
       pydantic-field
    (sweagent.agent.models.GenericAPIModelConfig.delay)" href="#sweagent.agent.models.GenericAPIModelConfig.delay">delay</a></code>
-                (<code><span title="float">float</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            fallbacks
+</td>
+            <td>      <code><span title="float">float</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Minimum delay before querying (this can help to avoid overusing the API if sharing
+it with other people).</p>
+    </div>
+</td>
+            <td>      <code>0.0</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            fallbacks
 
 
   
       pydantic-field
    (sweagent.agent.models.GenericAPIModelConfig.fallbacks)" href="#sweagent.agent.models.GenericAPIModelConfig.fallbacks">fallbacks</a></code>
-                (<code><span title="list">list</span>[<span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>]]</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            choose_api_key_by_thread
+</td>
+            <td>      <code><span title="list">list</span>[<span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>]]</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>List of fallbacks to try if the main model fails
+See <a href="https://docs.litellm.ai/docs/completion/reliable_completions#fallbacks-sdk">https://docs.litellm.ai/docs/completion/reliable_completions#fallbacks-sdk</a>
+for more information.</p>
+    </div>
+</td>
+            <td>      <code>[]</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            choose_api_key_by_thread
 
 
   
       pydantic-field
    (sweagent.agent.models.GenericAPIModelConfig.choose_api_key_by_thread)" href="#sweagent.agent.models.GenericAPIModelConfig.choose_api_key_by_thread">choose_api_key_by_thread</a></code>
-                (<code><span title="bool">bool</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            max_input_tokens
+</td>
+            <td>      <code><span title="bool">bool</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Whether to choose the API key based on the thread name (if multiple are configured).
+This ensures that with
+run-batch, we use the same API key within a single-thread so that prompt caching still works.</p>
+    </div>
+</td>
+            <td>      <code>True</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            max_input_tokens
 
 
   
       pydantic-field
    (sweagent.agent.models.GenericAPIModelConfig.max_input_tokens)" href="#sweagent.agent.models.GenericAPIModelConfig.max_input_tokens">max_input_tokens</a></code>
-                (<code><span title="int">int</span> | None</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            max_output_tokens
+</td>
+            <td>      <code><span title="int">int</span> | None</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>If set, this will override the max input tokens for the model that we usually look
+up from <code>litellm.model_cost</code>.
+Use this for local models or if you want to set a custom max input token limit.
+If this value is exceeded, a <code>ContextWindowExceededError</code> will be raised.
+Set this to 0 to disable this check.</p>
+    </div>
+</td>
+            <td>      <code>None</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            max_output_tokens
 
 
   
       pydantic-field
    (sweagent.agent.models.GenericAPIModelConfig.max_output_tokens)" href="#sweagent.agent.models.GenericAPIModelConfig.max_output_tokens">max_output_tokens</a></code>
-                (<code><span title="int">int</span> | None</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            litellm_model_registry
+</td>
+            <td>      <code><span title="int">int</span> | None</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>If set, this will override the max output tokens for the model that we usually look
+up from <code>litellm.model_cost</code>.
+Use this for local models or if you want to set a custom max output token limit.
+If this value is exceeded, a <code>ContextWindowExceededError</code> will be raised.
+Set this to 0 to disable this check.</p>
+    </div>
+</td>
+            <td>      <code>None</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            litellm_model_registry
 
 
   
       pydantic-field
    (sweagent.agent.models.GenericAPIModelConfig.litellm_model_registry)" href="#sweagent.agent.models.GenericAPIModelConfig.litellm_model_registry">litellm_model_registry</a></code>
-                (<code><span title="str">str</span> | None</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            custom_tokenizer
+</td>
+            <td>      <code><span title="str">str</span> | None</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>If set, this will override the default model registry for litellm.
+Use this for local models or models not (yet) in the default litellm model registry for tracking costs.</p>
+    </div>
+</td>
+            <td>      <code>None</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            custom_tokenizer
 
 
   
       pydantic-field
    (sweagent.agent.models.GenericAPIModelConfig.custom_tokenizer)" href="#sweagent.agent.models.GenericAPIModelConfig.custom_tokenizer">custom_tokenizer</a></code>
-                (<code><span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>] | None</code>)
-            </li>
-        </ul>
+</td>
+            <td>      <code><span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>] | None</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Override the default tokenizer for the model.
+Use the arguments of <code>litellm.create_pretrained_tokenizer</code>.
+Basic example: <code>{"identifier": "hf-internal-testing/llama-tokenizer"}</code></p>
+    </div>
+</td>
+            <td>      <code>None</code>
+</td>
+          </tr>
+      </tbody>
+    </table>
 
 
 
@@ -4478,8 +4669,9 @@ The model will be served with the help of the <code>litellm</code> library.</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Name of the model.</p>
+
 
     </div>
 
@@ -4502,8 +4694,9 @@ The model will be served with the help of the <code>litellm</code> library.</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Cost limit for every instance (task).</p>
+
 
     </div>
 
@@ -4526,8 +4719,9 @@ The model will be served with the help of the <code>litellm</code> library.</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Total cost limit.</p>
+
 
     </div>
 
@@ -4550,8 +4744,9 @@ The model will be served with the help of the <code>litellm</code> library.</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Per instance call limit.</p>
+
 
     </div>
 
@@ -4574,8 +4769,9 @@ The model will be served with the help of the <code>litellm</code> library.</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Sampling temperature</p>
+
 
     </div>
 
@@ -4598,8 +4794,9 @@ The model will be served with the help of the <code>litellm</code> library.</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Sampling top-p</p>
+
 
     </div>
 
@@ -4622,6 +4819,7 @@ The model will be served with the help of the <code>litellm</code> library.</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
+  
 
     </div>
 
@@ -4644,6 +4842,7 @@ The model will be served with the help of the <code>litellm</code> library.</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
+  
 
     </div>
 
@@ -4666,12 +4865,13 @@ The model will be served with the help of the <code>litellm</code> library.</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>API key to the model. We recommend using environment variables to set this instead
 or putting your environment variables in a <code>.env</code> file.
 You can concatenate more than one key by separating them with <code>:::</code>, e.g.,
 <code>key1:::key2</code>.
 If field starts with <code>$</code>, it will be interpreted as an environment variable.</p>
+
 
     </div>
 
@@ -4694,8 +4894,9 @@ If field starts with <code>$</code>, it will be interpreted as an environment va
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Custom stop sequences</p>
+
 
     </div>
 
@@ -4718,8 +4919,9 @@ If field starts with <code>$</code>, it will be interpreted as an environment va
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Additional kwargs to pass to <code>litellm.completion</code></p>
+
 
     </div>
 
@@ -4742,9 +4944,10 @@ If field starts with <code>$</code>, it will be interpreted as an environment va
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Whether to convert system messages to user messages. This is useful for
 models that do not support system messages like o1.</p>
+
 
     </div>
 
@@ -4772,9 +4975,10 @@ models that do not support system messages like o1.</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Retry configuration: How often to retry after a failure (e.g., from a rate limit)
 etc.</p>
+
 
     </div>
 
@@ -4797,9 +5001,10 @@ etc.</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Minimum delay before querying (this can help to avoid overusing the API if sharing
 it with other people).</p>
+
 
     </div>
 
@@ -4822,10 +5027,11 @@ it with other people).</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>List of fallbacks to try if the main model fails
 See <a href="https://docs.litellm.ai/docs/completion/reliable_completions#fallbacks-sdk">https://docs.litellm.ai/docs/completion/reliable_completions#fallbacks-sdk</a>
 for more information.</p>
+
 
     </div>
 
@@ -4848,10 +5054,11 @@ for more information.</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Whether to choose the API key based on the thread name (if multiple are configured).
 This ensures that with
 run-batch, we use the same API key within a single-thread so that prompt caching still works.</p>
+
 
     </div>
 
@@ -4874,12 +5081,13 @@ run-batch, we use the same API key within a single-thread so that prompt caching
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>If set, this will override the max input tokens for the model that we usually look
 up from <code>litellm.model_cost</code>.
 Use this for local models or if you want to set a custom max input token limit.
 If this value is exceeded, a <code>ContextWindowExceededError</code> will be raised.
 Set this to 0 to disable this check.</p>
+
 
     </div>
 
@@ -4902,12 +5110,13 @@ Set this to 0 to disable this check.</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>If set, this will override the max output tokens for the model that we usually look
 up from <code>litellm.model_cost</code>.
 Use this for local models or if you want to set a custom max output token limit.
 If this value is exceeded, a <code>ContextWindowExceededError</code> will be raised.
 Set this to 0 to disable this check.</p>
+
 
     </div>
 
@@ -4930,9 +5139,10 @@ Set this to 0 to disable this check.</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>If set, this will override the default model registry for litellm.
 Use this for local models or models not (yet) in the default litellm model registry for tracking costs.</p>
+
 
     </div>
 
@@ -4955,10 +5165,11 @@ Use this for local models or models not (yet) in the default litellm model regis
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Override the default tokenizer for the model.
 Use the arguments of <code>litellm.create_pretrained_tokenizer</code>.
 Basic example: <code>{"identifier": "hf-internal-testing/llama-tokenizer"}</code></p>
+
 
     </div>
 
@@ -5137,38 +5348,77 @@ taken from the environment variables/.env file).</p>
 
         <p>This configuration object specifies how many times to retry a failed LM API call.</p>
 
-    
 
-        <p>Fields:</p>
-        <ul>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            retries
+
+
+
+
+
+
+    <p><span class="doc-section-title">Fields:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            retries
 
 
   
       pydantic-field
    (sweagent.agent.models.RetryConfig.retries)" href="#sweagent.agent.models.RetryConfig.retries">retries</a></code>
-                (<code><span title="int">int</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            min_wait
+</td>
+            <td>      <code><span title="int">int</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Number of retries</p>
+    </div>
+</td>
+            <td>      <code>20</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            min_wait
 
 
   
       pydantic-field
    (sweagent.agent.models.RetryConfig.min_wait)" href="#sweagent.agent.models.RetryConfig.min_wait">min_wait</a></code>
-                (<code><span title="float">float</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            max_wait
+</td>
+            <td>      <code><span title="float">float</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Minimum wait time between retries (random exponential wait)</p>
+    </div>
+</td>
+            <td>      <code>10</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            max_wait
 
 
   
       pydantic-field
    (sweagent.agent.models.RetryConfig.max_wait)" href="#sweagent.agent.models.RetryConfig.max_wait">max_wait</a></code>
-                (<code><span title="float">float</span></code>)
-            </li>
-        </ul>
+</td>
+            <td>      <code><span title="float">float</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Maximum wait time between retries (random exponential wait)</p>
+    </div>
+</td>
+            <td>      <code>120</code>
+</td>
+          </tr>
+      </tbody>
+    </table>
 
 
 
@@ -5198,8 +5448,9 @@ taken from the environment variables/.env file).</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Number of retries</p>
+
 
     </div>
 
@@ -5222,8 +5473,9 @@ taken from the environment variables/.env file).</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Minimum wait time between retries (random exponential wait)</p>
+
 
     </div>
 
@@ -5246,8 +5498,9 @@ taken from the environment variables/.env file).</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Maximum wait time between retries (random exponential wait)</p>
+
 
     </div>
 
@@ -5426,7 +5679,7 @@ This can also be very useful to create your first <a href="../../config/demonstr
   </span>
 
 </h4>
-<div class="doc-signature highlight"><pre><span></span><code><span class="n">multi_line_command_endings</span> <span class="o">=</span> <span class="p">{(</span><span class="n"><span title="command">command</span></span><span class="o">.</span><span class="n"><span title="command.name">name</span></span><span class="p">):</span> <span class="p">(</span><span class="n"><span title="command">command</span></span><span class="o">.</span><span class="n"><span title="command.end_name">end_name</span></span><span class="p">)</span> <span class="k">for</span> <span class="n"><span title="command">command</span></span> <span class="ow">in</span> <span class="p">(</span><span class="n"><span title="sweagent.agent.models.HumanModel(tools)">tools</span></span><span class="o">.</span><span class="n"><span title="sweagent.agent.models.HumanModel(tools).commands">commands</span></span><span class="p">)</span> <span class="k">if</span> <span class="n"><span title="command">command</span></span><span class="o">.</span><span class="n"><span title="command.end_name">end_name</span></span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">}</span>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">multi_line_command_endings</span> <span class="o">=</span> <span class="p">{</span><span class="n">command</span><span class="o">.</span><span class="n">name</span><span class="p">:</span> <span class="n">command</span><span class="o">.</span><span class="n">end_name</span> <span class="k">for</span> <span class="n">command</span> <span class="ow">in</span> <span class="n"><span title="sweagent.agent.models.HumanModel(tools)">tools</span></span><span class="o">.</span><span class="n"><span title="sweagent.agent.models.HumanModel(tools).commands">commands</span></span> <span class="k">if</span> <span class="n">command</span><span class="o">.</span><span class="n">end_name</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">}</span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
@@ -5533,218 +5786,422 @@ This can also be very useful to create your first <a href="../../config/demonstr
       pydantic-model
   " href="#sweagent.agent.models.GenericAPIModelConfig">GenericAPIModelConfig</a></code></p>
 
-    
+
       <p>Config:</p>
       <ul>
           <li><code>extra</code>: <code class="highlight language-python"><span class="n">forbid</span></code></li>
       </ul>
 
-        <p>Fields:</p>
-        <ul>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            per_instance_call_limit
+
+
+
+
+
+    <p><span class="doc-section-title">Fields:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            per_instance_call_limit
 
 
   
       pydantic-field
    (sweagent.agent.models.HumanModelConfig.per_instance_call_limit)" href="#sweagent.agent.models.GenericAPIModelConfig.per_instance_call_limit">per_instance_call_limit</a></code>
-                (<code><span title="int">int</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            temperature
+</td>
+            <td>      <code><span title="int">int</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Per instance call limit.</p>
+    </div>
+</td>
+            <td>      <code>0</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            temperature
 
 
   
       pydantic-field
    (sweagent.agent.models.HumanModelConfig.temperature)" href="#sweagent.agent.models.GenericAPIModelConfig.temperature">temperature</a></code>
-                (<code><span title="float">float</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            top_p
+</td>
+            <td>      <code><span title="float">float</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Sampling temperature</p>
+    </div>
+</td>
+            <td>      <code>0.0</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            top_p
 
 
   
       pydantic-field
    (sweagent.agent.models.HumanModelConfig.top_p)" href="#sweagent.agent.models.GenericAPIModelConfig.top_p">top_p</a></code>
-                (<code><span title="float">float</span> | None</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            api_base
+</td>
+            <td>      <code><span title="float">float</span> | None</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Sampling top-p</p>
+    </div>
+</td>
+            <td>      <code>1.0</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            api_base
 
 
   
       pydantic-field
    (sweagent.agent.models.HumanModelConfig.api_base)" href="#sweagent.agent.models.GenericAPIModelConfig.api_base">api_base</a></code>
-                (<code><span title="str">str</span> | None</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            api_version
+</td>
+            <td>      <code><span title="str">str</span> | None</code>
+</td>
+            <td></td>
+            <td>      <code>None</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            api_version
 
 
   
       pydantic-field
    (sweagent.agent.models.HumanModelConfig.api_version)" href="#sweagent.agent.models.GenericAPIModelConfig.api_version">api_version</a></code>
-                (<code><span title="str">str</span> | None</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            api_key
+</td>
+            <td>      <code><span title="str">str</span> | None</code>
+</td>
+            <td></td>
+            <td>      <code>None</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            api_key
 
 
   
       pydantic-field
    (sweagent.agent.models.HumanModelConfig.api_key)" href="#sweagent.agent.models.GenericAPIModelConfig.api_key">api_key</a></code>
-                (<code><span title="pydantic.SecretStr">SecretStr</span> | None</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            stop
+</td>
+            <td>      <code><span title="pydantic.SecretStr">SecretStr</span> | None</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>API key to the model. We recommend using environment variables to set this instead
+or putting your environment variables in a <code>.env</code> file.
+You can concatenate more than one key by separating them with <code>:::</code>, e.g.,
+<code>key1:::key2</code>.
+If field starts with <code>$</code>, it will be interpreted as an environment variable.</p>
+    </div>
+</td>
+            <td>      <code>None</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            stop
 
 
   
       pydantic-field
    (sweagent.agent.models.HumanModelConfig.stop)" href="#sweagent.agent.models.GenericAPIModelConfig.stop">stop</a></code>
-                (<code><span title="list">list</span>[<span title="str">str</span>]</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            completion_kwargs
+</td>
+            <td>      <code><span title="list">list</span>[<span title="str">str</span>]</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Custom stop sequences</p>
+    </div>
+</td>
+            <td>      <code>[]</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            completion_kwargs
 
 
   
       pydantic-field
    (sweagent.agent.models.HumanModelConfig.completion_kwargs)" href="#sweagent.agent.models.GenericAPIModelConfig.completion_kwargs">completion_kwargs</a></code>
-                (<code><span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>]</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            convert_system_to_user
+</td>
+            <td>      <code><span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>]</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Additional kwargs to pass to <code>litellm.completion</code></p>
+    </div>
+</td>
+            <td>      <code>{}</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            convert_system_to_user
 
 
   
       pydantic-field
    (sweagent.agent.models.HumanModelConfig.convert_system_to_user)" href="#sweagent.agent.models.GenericAPIModelConfig.convert_system_to_user">convert_system_to_user</a></code>
-                (<code><span title="bool">bool</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            retry
+</td>
+            <td>      <code><span title="bool">bool</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Whether to convert system messages to user messages. This is useful for
+models that do not support system messages like o1.</p>
+    </div>
+</td>
+            <td>      <code>False</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            retry
 
 
   
       pydantic-field
    (sweagent.agent.models.HumanModelConfig.retry)" href="#sweagent.agent.models.GenericAPIModelConfig.retry">retry</a></code>
-                (<code><a class="autorefs autorefs-internal" title="            sweagent.agent.models.RetryConfig
+</td>
+            <td>      <code><a class="autorefs autorefs-internal" title="            sweagent.agent.models.RetryConfig
 
 
   
       pydantic-model
-  " href="#sweagent.agent.models.RetryConfig">RetryConfig</a></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            delay
+  " href="#sweagent.agent.models.RetryConfig">RetryConfig</a></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Retry configuration: How often to retry after a failure (e.g., from a rate limit)
+etc.</p>
+    </div>
+</td>
+            <td>    <em>required</em>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            delay
 
 
   
       pydantic-field
    (sweagent.agent.models.HumanModelConfig.delay)" href="#sweagent.agent.models.GenericAPIModelConfig.delay">delay</a></code>
-                (<code><span title="float">float</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            fallbacks
+</td>
+            <td>      <code><span title="float">float</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Minimum delay before querying (this can help to avoid overusing the API if sharing
+it with other people).</p>
+    </div>
+</td>
+            <td>      <code>0.0</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            fallbacks
 
 
   
       pydantic-field
    (sweagent.agent.models.HumanModelConfig.fallbacks)" href="#sweagent.agent.models.GenericAPIModelConfig.fallbacks">fallbacks</a></code>
-                (<code><span title="list">list</span>[<span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>]]</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            choose_api_key_by_thread
+</td>
+            <td>      <code><span title="list">list</span>[<span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>]]</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>List of fallbacks to try if the main model fails
+See <a href="https://docs.litellm.ai/docs/completion/reliable_completions#fallbacks-sdk">https://docs.litellm.ai/docs/completion/reliable_completions#fallbacks-sdk</a>
+for more information.</p>
+    </div>
+</td>
+            <td>      <code>[]</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            choose_api_key_by_thread
 
 
   
       pydantic-field
    (sweagent.agent.models.HumanModelConfig.choose_api_key_by_thread)" href="#sweagent.agent.models.GenericAPIModelConfig.choose_api_key_by_thread">choose_api_key_by_thread</a></code>
-                (<code><span title="bool">bool</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            max_input_tokens
+</td>
+            <td>      <code><span title="bool">bool</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Whether to choose the API key based on the thread name (if multiple are configured).
+This ensures that with
+run-batch, we use the same API key within a single-thread so that prompt caching still works.</p>
+    </div>
+</td>
+            <td>      <code>True</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            max_input_tokens
 
 
   
       pydantic-field
    (sweagent.agent.models.HumanModelConfig.max_input_tokens)" href="#sweagent.agent.models.GenericAPIModelConfig.max_input_tokens">max_input_tokens</a></code>
-                (<code><span title="int">int</span> | None</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            max_output_tokens
+</td>
+            <td>      <code><span title="int">int</span> | None</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>If set, this will override the max input tokens for the model that we usually look
+up from <code>litellm.model_cost</code>.
+Use this for local models or if you want to set a custom max input token limit.
+If this value is exceeded, a <code>ContextWindowExceededError</code> will be raised.
+Set this to 0 to disable this check.</p>
+    </div>
+</td>
+            <td>      <code>None</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            max_output_tokens
 
 
   
       pydantic-field
    (sweagent.agent.models.HumanModelConfig.max_output_tokens)" href="#sweagent.agent.models.GenericAPIModelConfig.max_output_tokens">max_output_tokens</a></code>
-                (<code><span title="int">int</span> | None</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            litellm_model_registry
+</td>
+            <td>      <code><span title="int">int</span> | None</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>If set, this will override the max output tokens for the model that we usually look
+up from <code>litellm.model_cost</code>.
+Use this for local models or if you want to set a custom max output token limit.
+If this value is exceeded, a <code>ContextWindowExceededError</code> will be raised.
+Set this to 0 to disable this check.</p>
+    </div>
+</td>
+            <td>      <code>None</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            litellm_model_registry
 
 
   
       pydantic-field
    (sweagent.agent.models.HumanModelConfig.litellm_model_registry)" href="#sweagent.agent.models.GenericAPIModelConfig.litellm_model_registry">litellm_model_registry</a></code>
-                (<code><span title="str">str</span> | None</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            custom_tokenizer
+</td>
+            <td>      <code><span title="str">str</span> | None</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>If set, this will override the default model registry for litellm.
+Use this for local models or models not (yet) in the default litellm model registry for tracking costs.</p>
+    </div>
+</td>
+            <td>      <code>None</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            custom_tokenizer
 
 
   
       pydantic-field
    (sweagent.agent.models.HumanModelConfig.custom_tokenizer)" href="#sweagent.agent.models.GenericAPIModelConfig.custom_tokenizer">custom_tokenizer</a></code>
-                (<code><span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>] | None</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            name
+</td>
+            <td>      <code><span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>] | None</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Override the default tokenizer for the model.
+Use the arguments of <code>litellm.create_pretrained_tokenizer</code>.
+Basic example: <code>{"identifier": "hf-internal-testing/llama-tokenizer"}</code></p>
+    </div>
+</td>
+            <td>      <code>None</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            name
 
 
   
       pydantic-field
    (sweagent.agent.models.HumanModelConfig.name)" href="#sweagent.agent.models.HumanModelConfig.name">name</a></code>
-                (<code><span title="typing.Literal">Literal</span>['human']</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            per_instance_cost_limit
+</td>
+            <td>      <code><span title="typing.Literal">Literal</span>['human']</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Model name.</p>
+    </div>
+</td>
+            <td>      <code>'human'</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            per_instance_cost_limit
 
 
   
       pydantic-field
    (sweagent.agent.models.HumanModelConfig.per_instance_cost_limit)" href="#sweagent.agent.models.HumanModelConfig.per_instance_cost_limit">per_instance_cost_limit</a></code>
-                (<code><span title="float">float</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            total_cost_limit
+</td>
+            <td>      <code><span title="float">float</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Cost limit for every instance (task). This is a dummy value here.</p>
+    </div>
+</td>
+            <td>      <code>0.0</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            total_cost_limit
 
 
   
       pydantic-field
    (sweagent.agent.models.HumanModelConfig.total_cost_limit)" href="#sweagent.agent.models.HumanModelConfig.total_cost_limit">total_cost_limit</a></code>
-                (<code><span title="float">float</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            cost_per_call
+</td>
+            <td>      <code><span title="float">float</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Cost limit for all instances (tasks).</p>
+    </div>
+</td>
+            <td>      <code>0.0</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            cost_per_call
 
 
   
       pydantic-field
    (sweagent.agent.models.HumanModelConfig.cost_per_call)" href="#sweagent.agent.models.HumanModelConfig.cost_per_call">cost_per_call</a></code>
-                (<code><span title="float">float</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            catch_eof
+</td>
+            <td>      <code><span title="float">float</span></code>
+</td>
+            <td></td>
+            <td>      <code>0.0</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            catch_eof
 
 
   
       pydantic-field
    (sweagent.agent.models.HumanModelConfig.catch_eof)" href="#sweagent.agent.models.HumanModelConfig.catch_eof">catch_eof</a></code>
-                (<code><span title="bool">bool</span></code>)
-            </li>
-        </ul>
+</td>
+            <td>      <code><span title="bool">bool</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Whether to catch EOF and return 'exit' when ^D is pressed. Set to False when used in human_step_in mode.</p>
+    </div>
+</td>
+            <td>      <code>True</code>
+</td>
+          </tr>
+      </tbody>
+    </table>
 
 
 
@@ -5774,8 +6231,9 @@ This can also be very useful to create your first <a href="../../config/demonstr
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Model name.</p>
+
 
     </div>
 
@@ -5798,8 +6256,9 @@ This can also be very useful to create your first <a href="../../config/demonstr
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Cost limit for every instance (task). This is a dummy value here.</p>
+
 
     </div>
 
@@ -5822,8 +6281,9 @@ This can also be very useful to create your first <a href="../../config/demonstr
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Cost limit for all instances (tasks).</p>
+
 
     </div>
 
@@ -5846,6 +6306,7 @@ This can also be very useful to create your first <a href="../../config/demonstr
 </code></pre></div>
 
     <div class="doc doc-contents ">
+  
 
     </div>
 
@@ -5868,8 +6329,9 @@ This can also be very useful to create your first <a href="../../config/demonstr
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Whether to catch EOF and return 'exit' when ^D is pressed. Set to False when used in human_step_in mode.</p>
+
 
     </div>
 
@@ -6047,218 +6509,422 @@ This can also be very useful to create your first <a href="../../config/demonstr
       pydantic-model
   " href="#sweagent.agent.models.HumanModelConfig">HumanModelConfig</a></code></p>
 
-    
+
       <p>Config:</p>
       <ul>
           <li><code>extra</code>: <code class="highlight language-python"><span class="n">forbid</span></code></li>
       </ul>
 
-        <p>Fields:</p>
-        <ul>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            per_instance_call_limit
+
+
+
+
+
+    <p><span class="doc-section-title">Fields:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            per_instance_call_limit
 
 
   
       pydantic-field
    (sweagent.agent.models.HumanThoughtModelConfig.per_instance_call_limit)" href="#sweagent.agent.models.GenericAPIModelConfig.per_instance_call_limit">per_instance_call_limit</a></code>
-                (<code><span title="int">int</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            temperature
+</td>
+            <td>      <code><span title="int">int</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Per instance call limit.</p>
+    </div>
+</td>
+            <td>      <code>0</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            temperature
 
 
   
       pydantic-field
    (sweagent.agent.models.HumanThoughtModelConfig.temperature)" href="#sweagent.agent.models.GenericAPIModelConfig.temperature">temperature</a></code>
-                (<code><span title="float">float</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            top_p
+</td>
+            <td>      <code><span title="float">float</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Sampling temperature</p>
+    </div>
+</td>
+            <td>      <code>0.0</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            top_p
 
 
   
       pydantic-field
    (sweagent.agent.models.HumanThoughtModelConfig.top_p)" href="#sweagent.agent.models.GenericAPIModelConfig.top_p">top_p</a></code>
-                (<code><span title="float">float</span> | None</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            api_base
+</td>
+            <td>      <code><span title="float">float</span> | None</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Sampling top-p</p>
+    </div>
+</td>
+            <td>      <code>1.0</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            api_base
 
 
   
       pydantic-field
    (sweagent.agent.models.HumanThoughtModelConfig.api_base)" href="#sweagent.agent.models.GenericAPIModelConfig.api_base">api_base</a></code>
-                (<code><span title="str">str</span> | None</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            api_version
+</td>
+            <td>      <code><span title="str">str</span> | None</code>
+</td>
+            <td></td>
+            <td>      <code>None</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            api_version
 
 
   
       pydantic-field
    (sweagent.agent.models.HumanThoughtModelConfig.api_version)" href="#sweagent.agent.models.GenericAPIModelConfig.api_version">api_version</a></code>
-                (<code><span title="str">str</span> | None</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            api_key
+</td>
+            <td>      <code><span title="str">str</span> | None</code>
+</td>
+            <td></td>
+            <td>      <code>None</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            api_key
 
 
   
       pydantic-field
    (sweagent.agent.models.HumanThoughtModelConfig.api_key)" href="#sweagent.agent.models.GenericAPIModelConfig.api_key">api_key</a></code>
-                (<code><span title="pydantic.SecretStr">SecretStr</span> | None</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            stop
+</td>
+            <td>      <code><span title="pydantic.SecretStr">SecretStr</span> | None</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>API key to the model. We recommend using environment variables to set this instead
+or putting your environment variables in a <code>.env</code> file.
+You can concatenate more than one key by separating them with <code>:::</code>, e.g.,
+<code>key1:::key2</code>.
+If field starts with <code>$</code>, it will be interpreted as an environment variable.</p>
+    </div>
+</td>
+            <td>      <code>None</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            stop
 
 
   
       pydantic-field
    (sweagent.agent.models.HumanThoughtModelConfig.stop)" href="#sweagent.agent.models.GenericAPIModelConfig.stop">stop</a></code>
-                (<code><span title="list">list</span>[<span title="str">str</span>]</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            completion_kwargs
+</td>
+            <td>      <code><span title="list">list</span>[<span title="str">str</span>]</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Custom stop sequences</p>
+    </div>
+</td>
+            <td>      <code>[]</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            completion_kwargs
 
 
   
       pydantic-field
    (sweagent.agent.models.HumanThoughtModelConfig.completion_kwargs)" href="#sweagent.agent.models.GenericAPIModelConfig.completion_kwargs">completion_kwargs</a></code>
-                (<code><span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>]</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            convert_system_to_user
+</td>
+            <td>      <code><span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>]</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Additional kwargs to pass to <code>litellm.completion</code></p>
+    </div>
+</td>
+            <td>      <code>{}</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            convert_system_to_user
 
 
   
       pydantic-field
    (sweagent.agent.models.HumanThoughtModelConfig.convert_system_to_user)" href="#sweagent.agent.models.GenericAPIModelConfig.convert_system_to_user">convert_system_to_user</a></code>
-                (<code><span title="bool">bool</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            retry
+</td>
+            <td>      <code><span title="bool">bool</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Whether to convert system messages to user messages. This is useful for
+models that do not support system messages like o1.</p>
+    </div>
+</td>
+            <td>      <code>False</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            retry
 
 
   
       pydantic-field
    (sweagent.agent.models.HumanThoughtModelConfig.retry)" href="#sweagent.agent.models.GenericAPIModelConfig.retry">retry</a></code>
-                (<code><a class="autorefs autorefs-internal" title="            sweagent.agent.models.RetryConfig
+</td>
+            <td>      <code><a class="autorefs autorefs-internal" title="            sweagent.agent.models.RetryConfig
 
 
   
       pydantic-model
-  " href="#sweagent.agent.models.RetryConfig">RetryConfig</a></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            delay
+  " href="#sweagent.agent.models.RetryConfig">RetryConfig</a></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Retry configuration: How often to retry after a failure (e.g., from a rate limit)
+etc.</p>
+    </div>
+</td>
+            <td>    <em>required</em>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            delay
 
 
   
       pydantic-field
    (sweagent.agent.models.HumanThoughtModelConfig.delay)" href="#sweagent.agent.models.GenericAPIModelConfig.delay">delay</a></code>
-                (<code><span title="float">float</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            fallbacks
+</td>
+            <td>      <code><span title="float">float</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Minimum delay before querying (this can help to avoid overusing the API if sharing
+it with other people).</p>
+    </div>
+</td>
+            <td>      <code>0.0</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            fallbacks
 
 
   
       pydantic-field
    (sweagent.agent.models.HumanThoughtModelConfig.fallbacks)" href="#sweagent.agent.models.GenericAPIModelConfig.fallbacks">fallbacks</a></code>
-                (<code><span title="list">list</span>[<span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>]]</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            choose_api_key_by_thread
+</td>
+            <td>      <code><span title="list">list</span>[<span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>]]</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>List of fallbacks to try if the main model fails
+See <a href="https://docs.litellm.ai/docs/completion/reliable_completions#fallbacks-sdk">https://docs.litellm.ai/docs/completion/reliable_completions#fallbacks-sdk</a>
+for more information.</p>
+    </div>
+</td>
+            <td>      <code>[]</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            choose_api_key_by_thread
 
 
   
       pydantic-field
    (sweagent.agent.models.HumanThoughtModelConfig.choose_api_key_by_thread)" href="#sweagent.agent.models.GenericAPIModelConfig.choose_api_key_by_thread">choose_api_key_by_thread</a></code>
-                (<code><span title="bool">bool</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            max_input_tokens
+</td>
+            <td>      <code><span title="bool">bool</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Whether to choose the API key based on the thread name (if multiple are configured).
+This ensures that with
+run-batch, we use the same API key within a single-thread so that prompt caching still works.</p>
+    </div>
+</td>
+            <td>      <code>True</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            max_input_tokens
 
 
   
       pydantic-field
    (sweagent.agent.models.HumanThoughtModelConfig.max_input_tokens)" href="#sweagent.agent.models.GenericAPIModelConfig.max_input_tokens">max_input_tokens</a></code>
-                (<code><span title="int">int</span> | None</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            max_output_tokens
+</td>
+            <td>      <code><span title="int">int</span> | None</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>If set, this will override the max input tokens for the model that we usually look
+up from <code>litellm.model_cost</code>.
+Use this for local models or if you want to set a custom max input token limit.
+If this value is exceeded, a <code>ContextWindowExceededError</code> will be raised.
+Set this to 0 to disable this check.</p>
+    </div>
+</td>
+            <td>      <code>None</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            max_output_tokens
 
 
   
       pydantic-field
    (sweagent.agent.models.HumanThoughtModelConfig.max_output_tokens)" href="#sweagent.agent.models.GenericAPIModelConfig.max_output_tokens">max_output_tokens</a></code>
-                (<code><span title="int">int</span> | None</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            litellm_model_registry
+</td>
+            <td>      <code><span title="int">int</span> | None</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>If set, this will override the max output tokens for the model that we usually look
+up from <code>litellm.model_cost</code>.
+Use this for local models or if you want to set a custom max output token limit.
+If this value is exceeded, a <code>ContextWindowExceededError</code> will be raised.
+Set this to 0 to disable this check.</p>
+    </div>
+</td>
+            <td>      <code>None</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            litellm_model_registry
 
 
   
       pydantic-field
    (sweagent.agent.models.HumanThoughtModelConfig.litellm_model_registry)" href="#sweagent.agent.models.GenericAPIModelConfig.litellm_model_registry">litellm_model_registry</a></code>
-                (<code><span title="str">str</span> | None</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            custom_tokenizer
+</td>
+            <td>      <code><span title="str">str</span> | None</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>If set, this will override the default model registry for litellm.
+Use this for local models or models not (yet) in the default litellm model registry for tracking costs.</p>
+    </div>
+</td>
+            <td>      <code>None</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            custom_tokenizer
 
 
   
       pydantic-field
    (sweagent.agent.models.HumanThoughtModelConfig.custom_tokenizer)" href="#sweagent.agent.models.GenericAPIModelConfig.custom_tokenizer">custom_tokenizer</a></code>
-                (<code><span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>] | None</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            catch_eof
+</td>
+            <td>      <code><span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>] | None</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Override the default tokenizer for the model.
+Use the arguments of <code>litellm.create_pretrained_tokenizer</code>.
+Basic example: <code>{"identifier": "hf-internal-testing/llama-tokenizer"}</code></p>
+    </div>
+</td>
+            <td>      <code>None</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            catch_eof
 
 
   
       pydantic-field
    (sweagent.agent.models.HumanThoughtModelConfig.catch_eof)" href="#sweagent.agent.models.HumanModelConfig.catch_eof">catch_eof</a></code>
-                (<code><span title="bool">bool</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            name
+</td>
+            <td>      <code><span title="bool">bool</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Whether to catch EOF and return 'exit' when ^D is pressed. Set to False when used in human_step_in mode.</p>
+    </div>
+</td>
+            <td>      <code>True</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            name
 
 
   
       pydantic-field
    (sweagent.agent.models.HumanThoughtModelConfig.name)" href="#sweagent.agent.models.HumanThoughtModelConfig.name">name</a></code>
-                (<code><span title="typing.Literal">Literal</span>['human_thought']</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            per_instance_cost_limit
+</td>
+            <td>      <code><span title="typing.Literal">Literal</span>['human_thought']</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Model name.</p>
+    </div>
+</td>
+            <td>      <code>'human_thought'</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            per_instance_cost_limit
 
 
   
       pydantic-field
    (sweagent.agent.models.HumanThoughtModelConfig.per_instance_cost_limit)" href="#sweagent.agent.models.HumanThoughtModelConfig.per_instance_cost_limit">per_instance_cost_limit</a></code>
-                (<code><span title="float">float</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            total_cost_limit
+</td>
+            <td>      <code><span title="float">float</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Cost limit for every instance (task). This is a dummy value here.</p>
+    </div>
+</td>
+            <td>      <code>0.0</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            total_cost_limit
 
 
   
       pydantic-field
    (sweagent.agent.models.HumanThoughtModelConfig.total_cost_limit)" href="#sweagent.agent.models.HumanThoughtModelConfig.total_cost_limit">total_cost_limit</a></code>
-                (<code><span title="float">float</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            cost_per_call
+</td>
+            <td>      <code><span title="float">float</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Cost limit for all instances (tasks). This is a dummy value here.</p>
+    </div>
+</td>
+            <td>      <code>0.0</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            cost_per_call
 
 
   
       pydantic-field
    (sweagent.agent.models.HumanThoughtModelConfig.cost_per_call)" href="#sweagent.agent.models.HumanThoughtModelConfig.cost_per_call">cost_per_call</a></code>
-                (<code><span title="float">float</span></code>)
-            </li>
-        </ul>
+</td>
+            <td>      <code><span title="float">float</span></code>
+</td>
+            <td></td>
+            <td>      <code>0.0</code>
+</td>
+          </tr>
+      </tbody>
+    </table>
 
 
 
@@ -6288,8 +6954,9 @@ This can also be very useful to create your first <a href="../../config/demonstr
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Model name.</p>
+
 
     </div>
 
@@ -6312,8 +6979,9 @@ This can also be very useful to create your first <a href="../../config/demonstr
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Cost limit for every instance (task). This is a dummy value here.</p>
+
 
     </div>
 
@@ -6336,8 +7004,9 @@ This can also be very useful to create your first <a href="../../config/demonstr
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Cost limit for all instances (tasks). This is a dummy value here.</p>
+
 
     </div>
 
@@ -6360,6 +7029,7 @@ This can also be very useful to create your first <a href="../../config/demonstr
 </code></pre></div>
 
     <div class="doc doc-contents ">
+  
 
     </div>
 
@@ -6709,209 +7379,408 @@ and re-issuing them.</p>
       pydantic-model
   " href="#sweagent.agent.models.GenericAPIModelConfig">GenericAPIModelConfig</a></code></p>
 
-    
+
       <p>Config:</p>
       <ul>
           <li><code>extra</code>: <code class="highlight language-python"><span class="n">forbid</span></code></li>
       </ul>
 
-        <p>Fields:</p>
-        <ul>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            per_instance_call_limit
+
+
+
+
+
+    <p><span class="doc-section-title">Fields:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            per_instance_call_limit
 
 
   
       pydantic-field
    (sweagent.agent.models.ReplayModelConfig.per_instance_call_limit)" href="#sweagent.agent.models.GenericAPIModelConfig.per_instance_call_limit">per_instance_call_limit</a></code>
-                (<code><span title="int">int</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            temperature
+</td>
+            <td>      <code><span title="int">int</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Per instance call limit.</p>
+    </div>
+</td>
+            <td>      <code>0</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            temperature
 
 
   
       pydantic-field
    (sweagent.agent.models.ReplayModelConfig.temperature)" href="#sweagent.agent.models.GenericAPIModelConfig.temperature">temperature</a></code>
-                (<code><span title="float">float</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            top_p
+</td>
+            <td>      <code><span title="float">float</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Sampling temperature</p>
+    </div>
+</td>
+            <td>      <code>0.0</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            top_p
 
 
   
       pydantic-field
    (sweagent.agent.models.ReplayModelConfig.top_p)" href="#sweagent.agent.models.GenericAPIModelConfig.top_p">top_p</a></code>
-                (<code><span title="float">float</span> | None</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            api_base
+</td>
+            <td>      <code><span title="float">float</span> | None</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Sampling top-p</p>
+    </div>
+</td>
+            <td>      <code>1.0</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            api_base
 
 
   
       pydantic-field
    (sweagent.agent.models.ReplayModelConfig.api_base)" href="#sweagent.agent.models.GenericAPIModelConfig.api_base">api_base</a></code>
-                (<code><span title="str">str</span> | None</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            api_version
+</td>
+            <td>      <code><span title="str">str</span> | None</code>
+</td>
+            <td></td>
+            <td>      <code>None</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            api_version
 
 
   
       pydantic-field
    (sweagent.agent.models.ReplayModelConfig.api_version)" href="#sweagent.agent.models.GenericAPIModelConfig.api_version">api_version</a></code>
-                (<code><span title="str">str</span> | None</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            api_key
+</td>
+            <td>      <code><span title="str">str</span> | None</code>
+</td>
+            <td></td>
+            <td>      <code>None</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            api_key
 
 
   
       pydantic-field
    (sweagent.agent.models.ReplayModelConfig.api_key)" href="#sweagent.agent.models.GenericAPIModelConfig.api_key">api_key</a></code>
-                (<code><span title="pydantic.SecretStr">SecretStr</span> | None</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            stop
+</td>
+            <td>      <code><span title="pydantic.SecretStr">SecretStr</span> | None</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>API key to the model. We recommend using environment variables to set this instead
+or putting your environment variables in a <code>.env</code> file.
+You can concatenate more than one key by separating them with <code>:::</code>, e.g.,
+<code>key1:::key2</code>.
+If field starts with <code>$</code>, it will be interpreted as an environment variable.</p>
+    </div>
+</td>
+            <td>      <code>None</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            stop
 
 
   
       pydantic-field
    (sweagent.agent.models.ReplayModelConfig.stop)" href="#sweagent.agent.models.GenericAPIModelConfig.stop">stop</a></code>
-                (<code><span title="list">list</span>[<span title="str">str</span>]</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            completion_kwargs
+</td>
+            <td>      <code><span title="list">list</span>[<span title="str">str</span>]</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Custom stop sequences</p>
+    </div>
+</td>
+            <td>      <code>[]</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            completion_kwargs
 
 
   
       pydantic-field
    (sweagent.agent.models.ReplayModelConfig.completion_kwargs)" href="#sweagent.agent.models.GenericAPIModelConfig.completion_kwargs">completion_kwargs</a></code>
-                (<code><span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>]</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            convert_system_to_user
+</td>
+            <td>      <code><span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>]</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Additional kwargs to pass to <code>litellm.completion</code></p>
+    </div>
+</td>
+            <td>      <code>{}</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            convert_system_to_user
 
 
   
       pydantic-field
    (sweagent.agent.models.ReplayModelConfig.convert_system_to_user)" href="#sweagent.agent.models.GenericAPIModelConfig.convert_system_to_user">convert_system_to_user</a></code>
-                (<code><span title="bool">bool</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            retry
+</td>
+            <td>      <code><span title="bool">bool</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Whether to convert system messages to user messages. This is useful for
+models that do not support system messages like o1.</p>
+    </div>
+</td>
+            <td>      <code>False</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            retry
 
 
   
       pydantic-field
    (sweagent.agent.models.ReplayModelConfig.retry)" href="#sweagent.agent.models.GenericAPIModelConfig.retry">retry</a></code>
-                (<code><a class="autorefs autorefs-internal" title="            sweagent.agent.models.RetryConfig
+</td>
+            <td>      <code><a class="autorefs autorefs-internal" title="            sweagent.agent.models.RetryConfig
 
 
   
       pydantic-model
-  " href="#sweagent.agent.models.RetryConfig">RetryConfig</a></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            delay
+  " href="#sweagent.agent.models.RetryConfig">RetryConfig</a></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Retry configuration: How often to retry after a failure (e.g., from a rate limit)
+etc.</p>
+    </div>
+</td>
+            <td>    <em>required</em>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            delay
 
 
   
       pydantic-field
    (sweagent.agent.models.ReplayModelConfig.delay)" href="#sweagent.agent.models.GenericAPIModelConfig.delay">delay</a></code>
-                (<code><span title="float">float</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            fallbacks
+</td>
+            <td>      <code><span title="float">float</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Minimum delay before querying (this can help to avoid overusing the API if sharing
+it with other people).</p>
+    </div>
+</td>
+            <td>      <code>0.0</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            fallbacks
 
 
   
       pydantic-field
    (sweagent.agent.models.ReplayModelConfig.fallbacks)" href="#sweagent.agent.models.GenericAPIModelConfig.fallbacks">fallbacks</a></code>
-                (<code><span title="list">list</span>[<span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>]]</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            choose_api_key_by_thread
+</td>
+            <td>      <code><span title="list">list</span>[<span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>]]</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>List of fallbacks to try if the main model fails
+See <a href="https://docs.litellm.ai/docs/completion/reliable_completions#fallbacks-sdk">https://docs.litellm.ai/docs/completion/reliable_completions#fallbacks-sdk</a>
+for more information.</p>
+    </div>
+</td>
+            <td>      <code>[]</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            choose_api_key_by_thread
 
 
   
       pydantic-field
    (sweagent.agent.models.ReplayModelConfig.choose_api_key_by_thread)" href="#sweagent.agent.models.GenericAPIModelConfig.choose_api_key_by_thread">choose_api_key_by_thread</a></code>
-                (<code><span title="bool">bool</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            max_input_tokens
+</td>
+            <td>      <code><span title="bool">bool</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Whether to choose the API key based on the thread name (if multiple are configured).
+This ensures that with
+run-batch, we use the same API key within a single-thread so that prompt caching still works.</p>
+    </div>
+</td>
+            <td>      <code>True</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            max_input_tokens
 
 
   
       pydantic-field
    (sweagent.agent.models.ReplayModelConfig.max_input_tokens)" href="#sweagent.agent.models.GenericAPIModelConfig.max_input_tokens">max_input_tokens</a></code>
-                (<code><span title="int">int</span> | None</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            max_output_tokens
+</td>
+            <td>      <code><span title="int">int</span> | None</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>If set, this will override the max input tokens for the model that we usually look
+up from <code>litellm.model_cost</code>.
+Use this for local models or if you want to set a custom max input token limit.
+If this value is exceeded, a <code>ContextWindowExceededError</code> will be raised.
+Set this to 0 to disable this check.</p>
+    </div>
+</td>
+            <td>      <code>None</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            max_output_tokens
 
 
   
       pydantic-field
    (sweagent.agent.models.ReplayModelConfig.max_output_tokens)" href="#sweagent.agent.models.GenericAPIModelConfig.max_output_tokens">max_output_tokens</a></code>
-                (<code><span title="int">int</span> | None</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            litellm_model_registry
+</td>
+            <td>      <code><span title="int">int</span> | None</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>If set, this will override the max output tokens for the model that we usually look
+up from <code>litellm.model_cost</code>.
+Use this for local models or if you want to set a custom max output token limit.
+If this value is exceeded, a <code>ContextWindowExceededError</code> will be raised.
+Set this to 0 to disable this check.</p>
+    </div>
+</td>
+            <td>      <code>None</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            litellm_model_registry
 
 
   
       pydantic-field
    (sweagent.agent.models.ReplayModelConfig.litellm_model_registry)" href="#sweagent.agent.models.GenericAPIModelConfig.litellm_model_registry">litellm_model_registry</a></code>
-                (<code><span title="str">str</span> | None</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            custom_tokenizer
+</td>
+            <td>      <code><span title="str">str</span> | None</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>If set, this will override the default model registry for litellm.
+Use this for local models or models not (yet) in the default litellm model registry for tracking costs.</p>
+    </div>
+</td>
+            <td>      <code>None</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            custom_tokenizer
 
 
   
       pydantic-field
    (sweagent.agent.models.ReplayModelConfig.custom_tokenizer)" href="#sweagent.agent.models.GenericAPIModelConfig.custom_tokenizer">custom_tokenizer</a></code>
-                (<code><span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>] | None</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            replay_path
+</td>
+            <td>      <code><span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>] | None</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Override the default tokenizer for the model.
+Use the arguments of <code>litellm.create_pretrained_tokenizer</code>.
+Basic example: <code>{"identifier": "hf-internal-testing/llama-tokenizer"}</code></p>
+    </div>
+</td>
+            <td>      <code>None</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            replay_path
 
 
   
       pydantic-field
    (sweagent.agent.models.ReplayModelConfig.replay_path)" href="#sweagent.agent.models.ReplayModelConfig.replay_path">replay_path</a></code>
-                (<code><span title="pathlib.Path">Path</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            per_instance_cost_limit
+</td>
+            <td>      <code><span title="pathlib.Path">Path</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Path to replay file when using the replay model.</p>
+    </div>
+</td>
+            <td>    <em>required</em>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            per_instance_cost_limit
 
 
   
       pydantic-field
    (sweagent.agent.models.ReplayModelConfig.per_instance_cost_limit)" href="#sweagent.agent.models.ReplayModelConfig.per_instance_cost_limit">per_instance_cost_limit</a></code>
-                (<code><span title="float">float</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            total_cost_limit
+</td>
+            <td>      <code><span title="float">float</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Cost limit for every instance (task). This is a dummy value here.</p>
+    </div>
+</td>
+            <td>      <code>0.0</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            total_cost_limit
 
 
   
       pydantic-field
    (sweagent.agent.models.ReplayModelConfig.total_cost_limit)" href="#sweagent.agent.models.ReplayModelConfig.total_cost_limit">total_cost_limit</a></code>
-                (<code><span title="float">float</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            name
+</td>
+            <td>      <code><span title="float">float</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Cost limit for all instances (tasks). This is a dummy value here.</p>
+    </div>
+</td>
+            <td>      <code>0.0</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            name
 
 
   
       pydantic-field
    (sweagent.agent.models.ReplayModelConfig.name)" href="#sweagent.agent.models.ReplayModelConfig.name">name</a></code>
-                (<code><span title="typing.Literal">Literal</span>['replay']</code>)
-            </li>
-        </ul>
+</td>
+            <td>      <code><span title="typing.Literal">Literal</span>['replay']</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Model name.</p>
+    </div>
+</td>
+            <td>      <code>'replay'</code>
+</td>
+          </tr>
+      </tbody>
+    </table>
 
 
 
@@ -6941,8 +7810,9 @@ and re-issuing them.</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Path to replay file when using the replay model.</p>
+
 
     </div>
 
@@ -6965,8 +7835,9 @@ and re-issuing them.</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Cost limit for every instance (task). This is a dummy value here.</p>
+
 
     </div>
 
@@ -6989,8 +7860,9 @@ and re-issuing them.</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Cost limit for all instances (tasks). This is a dummy value here.</p>
+
 
     </div>
 
@@ -7013,8 +7885,9 @@ and re-issuing them.</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Model name.</p>
+
 
     </div>
 
@@ -7057,200 +7930,390 @@ and re-issuing them.</p>
 
         <p>Model that immediately submits an empty patch</p>
 
-    
+
       <p>Config:</p>
       <ul>
           <li><code>extra</code>: <code class="highlight language-python"><span class="n">forbid</span></code></li>
       </ul>
 
-        <p>Fields:</p>
-        <ul>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            per_instance_call_limit
+
+
+
+
+
+    <p><span class="doc-section-title">Fields:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            per_instance_call_limit
 
 
   
       pydantic-field
    (sweagent.agent.models.InstantEmptySubmitModelConfig.per_instance_call_limit)" href="#sweagent.agent.models.GenericAPIModelConfig.per_instance_call_limit">per_instance_call_limit</a></code>
-                (<code><span title="int">int</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            temperature
+</td>
+            <td>      <code><span title="int">int</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Per instance call limit.</p>
+    </div>
+</td>
+            <td>      <code>0</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            temperature
 
 
   
       pydantic-field
    (sweagent.agent.models.InstantEmptySubmitModelConfig.temperature)" href="#sweagent.agent.models.GenericAPIModelConfig.temperature">temperature</a></code>
-                (<code><span title="float">float</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            top_p
+</td>
+            <td>      <code><span title="float">float</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Sampling temperature</p>
+    </div>
+</td>
+            <td>      <code>0.0</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            top_p
 
 
   
       pydantic-field
    (sweagent.agent.models.InstantEmptySubmitModelConfig.top_p)" href="#sweagent.agent.models.GenericAPIModelConfig.top_p">top_p</a></code>
-                (<code><span title="float">float</span> | None</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            api_base
+</td>
+            <td>      <code><span title="float">float</span> | None</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Sampling top-p</p>
+    </div>
+</td>
+            <td>      <code>1.0</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            api_base
 
 
   
       pydantic-field
    (sweagent.agent.models.InstantEmptySubmitModelConfig.api_base)" href="#sweagent.agent.models.GenericAPIModelConfig.api_base">api_base</a></code>
-                (<code><span title="str">str</span> | None</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            api_version
+</td>
+            <td>      <code><span title="str">str</span> | None</code>
+</td>
+            <td></td>
+            <td>      <code>None</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            api_version
 
 
   
       pydantic-field
    (sweagent.agent.models.InstantEmptySubmitModelConfig.api_version)" href="#sweagent.agent.models.GenericAPIModelConfig.api_version">api_version</a></code>
-                (<code><span title="str">str</span> | None</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            api_key
+</td>
+            <td>      <code><span title="str">str</span> | None</code>
+</td>
+            <td></td>
+            <td>      <code>None</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            api_key
 
 
   
       pydantic-field
    (sweagent.agent.models.InstantEmptySubmitModelConfig.api_key)" href="#sweagent.agent.models.GenericAPIModelConfig.api_key">api_key</a></code>
-                (<code><span title="pydantic.SecretStr">SecretStr</span> | None</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            stop
+</td>
+            <td>      <code><span title="pydantic.SecretStr">SecretStr</span> | None</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>API key to the model. We recommend using environment variables to set this instead
+or putting your environment variables in a <code>.env</code> file.
+You can concatenate more than one key by separating them with <code>:::</code>, e.g.,
+<code>key1:::key2</code>.
+If field starts with <code>$</code>, it will be interpreted as an environment variable.</p>
+    </div>
+</td>
+            <td>      <code>None</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            stop
 
 
   
       pydantic-field
    (sweagent.agent.models.InstantEmptySubmitModelConfig.stop)" href="#sweagent.agent.models.GenericAPIModelConfig.stop">stop</a></code>
-                (<code><span title="list">list</span>[<span title="str">str</span>]</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            completion_kwargs
+</td>
+            <td>      <code><span title="list">list</span>[<span title="str">str</span>]</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Custom stop sequences</p>
+    </div>
+</td>
+            <td>      <code>[]</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            completion_kwargs
 
 
   
       pydantic-field
    (sweagent.agent.models.InstantEmptySubmitModelConfig.completion_kwargs)" href="#sweagent.agent.models.GenericAPIModelConfig.completion_kwargs">completion_kwargs</a></code>
-                (<code><span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>]</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            convert_system_to_user
+</td>
+            <td>      <code><span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>]</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Additional kwargs to pass to <code>litellm.completion</code></p>
+    </div>
+</td>
+            <td>      <code>{}</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            convert_system_to_user
 
 
   
       pydantic-field
    (sweagent.agent.models.InstantEmptySubmitModelConfig.convert_system_to_user)" href="#sweagent.agent.models.GenericAPIModelConfig.convert_system_to_user">convert_system_to_user</a></code>
-                (<code><span title="bool">bool</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            retry
+</td>
+            <td>      <code><span title="bool">bool</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Whether to convert system messages to user messages. This is useful for
+models that do not support system messages like o1.</p>
+    </div>
+</td>
+            <td>      <code>False</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            retry
 
 
   
       pydantic-field
    (sweagent.agent.models.InstantEmptySubmitModelConfig.retry)" href="#sweagent.agent.models.GenericAPIModelConfig.retry">retry</a></code>
-                (<code><a class="autorefs autorefs-internal" title="            sweagent.agent.models.RetryConfig
+</td>
+            <td>      <code><a class="autorefs autorefs-internal" title="            sweagent.agent.models.RetryConfig
 
 
   
       pydantic-model
-  " href="#sweagent.agent.models.RetryConfig">RetryConfig</a></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            fallbacks
+  " href="#sweagent.agent.models.RetryConfig">RetryConfig</a></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Retry configuration: How often to retry after a failure (e.g., from a rate limit)
+etc.</p>
+    </div>
+</td>
+            <td>    <em>required</em>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            fallbacks
 
 
   
       pydantic-field
    (sweagent.agent.models.InstantEmptySubmitModelConfig.fallbacks)" href="#sweagent.agent.models.GenericAPIModelConfig.fallbacks">fallbacks</a></code>
-                (<code><span title="list">list</span>[<span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>]]</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            choose_api_key_by_thread
+</td>
+            <td>      <code><span title="list">list</span>[<span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>]]</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>List of fallbacks to try if the main model fails
+See <a href="https://docs.litellm.ai/docs/completion/reliable_completions#fallbacks-sdk">https://docs.litellm.ai/docs/completion/reliable_completions#fallbacks-sdk</a>
+for more information.</p>
+    </div>
+</td>
+            <td>      <code>[]</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            choose_api_key_by_thread
 
 
   
       pydantic-field
    (sweagent.agent.models.InstantEmptySubmitModelConfig.choose_api_key_by_thread)" href="#sweagent.agent.models.GenericAPIModelConfig.choose_api_key_by_thread">choose_api_key_by_thread</a></code>
-                (<code><span title="bool">bool</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            max_input_tokens
+</td>
+            <td>      <code><span title="bool">bool</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Whether to choose the API key based on the thread name (if multiple are configured).
+This ensures that with
+run-batch, we use the same API key within a single-thread so that prompt caching still works.</p>
+    </div>
+</td>
+            <td>      <code>True</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            max_input_tokens
 
 
   
       pydantic-field
    (sweagent.agent.models.InstantEmptySubmitModelConfig.max_input_tokens)" href="#sweagent.agent.models.GenericAPIModelConfig.max_input_tokens">max_input_tokens</a></code>
-                (<code><span title="int">int</span> | None</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            max_output_tokens
+</td>
+            <td>      <code><span title="int">int</span> | None</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>If set, this will override the max input tokens for the model that we usually look
+up from <code>litellm.model_cost</code>.
+Use this for local models or if you want to set a custom max input token limit.
+If this value is exceeded, a <code>ContextWindowExceededError</code> will be raised.
+Set this to 0 to disable this check.</p>
+    </div>
+</td>
+            <td>      <code>None</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            max_output_tokens
 
 
   
       pydantic-field
    (sweagent.agent.models.InstantEmptySubmitModelConfig.max_output_tokens)" href="#sweagent.agent.models.GenericAPIModelConfig.max_output_tokens">max_output_tokens</a></code>
-                (<code><span title="int">int</span> | None</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            litellm_model_registry
+</td>
+            <td>      <code><span title="int">int</span> | None</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>If set, this will override the max output tokens for the model that we usually look
+up from <code>litellm.model_cost</code>.
+Use this for local models or if you want to set a custom max output token limit.
+If this value is exceeded, a <code>ContextWindowExceededError</code> will be raised.
+Set this to 0 to disable this check.</p>
+    </div>
+</td>
+            <td>      <code>None</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            litellm_model_registry
 
 
   
       pydantic-field
    (sweagent.agent.models.InstantEmptySubmitModelConfig.litellm_model_registry)" href="#sweagent.agent.models.GenericAPIModelConfig.litellm_model_registry">litellm_model_registry</a></code>
-                (<code><span title="str">str</span> | None</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            custom_tokenizer
+</td>
+            <td>      <code><span title="str">str</span> | None</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>If set, this will override the default model registry for litellm.
+Use this for local models or models not (yet) in the default litellm model registry for tracking costs.</p>
+    </div>
+</td>
+            <td>      <code>None</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            custom_tokenizer
 
 
   
       pydantic-field
    (sweagent.agent.models.InstantEmptySubmitModelConfig.custom_tokenizer)" href="#sweagent.agent.models.GenericAPIModelConfig.custom_tokenizer">custom_tokenizer</a></code>
-                (<code><span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>] | None</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            name
+</td>
+            <td>      <code><span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>] | None</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Override the default tokenizer for the model.
+Use the arguments of <code>litellm.create_pretrained_tokenizer</code>.
+Basic example: <code>{"identifier": "hf-internal-testing/llama-tokenizer"}</code></p>
+    </div>
+</td>
+            <td>      <code>None</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            name
 
 
   
       pydantic-field
    (sweagent.agent.models.InstantEmptySubmitModelConfig.name)" href="#sweagent.agent.models.InstantEmptySubmitModelConfig.name">name</a></code>
-                (<code><span title="typing.Literal">Literal</span>['instant_empty_submit']</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            per_instance_cost_limit
+</td>
+            <td>      <code><span title="typing.Literal">Literal</span>['instant_empty_submit']</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Model name.</p>
+    </div>
+</td>
+            <td>      <code>'instant_empty_submit'</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            per_instance_cost_limit
 
 
   
       pydantic-field
    (sweagent.agent.models.InstantEmptySubmitModelConfig.per_instance_cost_limit)" href="#sweagent.agent.models.InstantEmptySubmitModelConfig.per_instance_cost_limit">per_instance_cost_limit</a></code>
-                (<code><span title="float">float</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            total_cost_limit
+</td>
+            <td>      <code><span title="float">float</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Cost limit for every instance (task). This is a dummy value here.</p>
+    </div>
+</td>
+            <td>      <code>0.0</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            total_cost_limit
 
 
   
       pydantic-field
    (sweagent.agent.models.InstantEmptySubmitModelConfig.total_cost_limit)" href="#sweagent.agent.models.InstantEmptySubmitModelConfig.total_cost_limit">total_cost_limit</a></code>
-                (<code><span title="float">float</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            delay
+</td>
+            <td>      <code><span title="float">float</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Cost limit for all instances (tasks). This is a dummy value here.</p>
+    </div>
+</td>
+            <td>      <code>0.0</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            delay
 
 
   
       pydantic-field
    (sweagent.agent.models.InstantEmptySubmitModelConfig.delay)" href="#sweagent.agent.models.InstantEmptySubmitModelConfig.delay">delay</a></code>
-                (<code><span title="float">float</span></code>)
-            </li>
-        </ul>
+</td>
+            <td>      <code><span title="float">float</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Delay before answering</p>
+    </div>
+</td>
+            <td>      <code>0.0</code>
+</td>
+          </tr>
+      </tbody>
+    </table>
 
 
 
@@ -7280,8 +8343,9 @@ and re-issuing them.</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Model name.</p>
+
 
     </div>
 
@@ -7304,8 +8368,9 @@ and re-issuing them.</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Cost limit for every instance (task). This is a dummy value here.</p>
+
 
     </div>
 
@@ -7328,8 +8393,9 @@ and re-issuing them.</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Cost limit for all instances (tasks). This is a dummy value here.</p>
+
 
     </div>
 
@@ -7352,8 +8418,9 @@ and re-issuing them.</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Delay before answering</p>
+
 
     </div>
 
@@ -7567,10 +8634,10 @@ function dismissMaintenancePopup() {
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.indexes", "navigation.top", "content.action.edit", "navigation.footer", "content.code.copy", "content.footnote.tooltips", "header.autohide", "announce.dismiss", "content.code.annotate", "navigation.tabs", "navigation.tabs.sticky"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.indexes", "navigation.top", "content.action.edit", "navigation.footer", "content.code.copy", "content.footnote.tooltips", "header.autohide", "announce.dismiss", "content.code.annotate", "navigation.tabs", "navigation.tabs.sticky"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../assets/js/sh-annotation.js"></script>
       

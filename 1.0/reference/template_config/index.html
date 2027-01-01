@@ -18,7 +18,7 @@
       
       
       <link rel="icon" href="../../assets/favicon.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -26,10 +26,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -68,7 +68,7 @@
     
       <link rel="stylesheet" href="../../assets/bubbles.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
   
@@ -77,7 +77,7 @@
   
   
 
-<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-SG2NC1GDRD"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-SG2NC1GDRD",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-SG2NC1GDRD",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-SG2NC1GDRD"),document.addEventListener("DOMContentLoaded",function(){document.forms.search&&document.forms.search.query.addEventListener("blur",function(){this.value&&e("event","search",{search_term:this.value})});document$.subscribe(function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)}),t.hidden=!1}),location$.subscribe(function(t){e("config","G-SG2NC1GDRD",{page_path:t.pathname})})});var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-SG2NC1GDRD",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
   
     <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
   
@@ -2996,128 +2996,237 @@
         <p>This configuration is used to define almost all message templates that are
 formatted by the agent and sent to the LM.</p>
 
-    
 
-        <p>Fields:</p>
-        <ul>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            system_template
+
+
+
+
+
+
+    <p><span class="doc-section-title">Fields:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            system_template
 
 
   
       pydantic-field
    (sweagent.agent.agents.TemplateConfig.system_template)" href="#sweagent.agent.agents.TemplateConfig.system_template">system_template</a></code>
-                (<code><span title="str">str</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            instance_template
+</td>
+            <td>      <code><span title="str">str</span></code>
+</td>
+            <td></td>
+            <td>      <code>''</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            instance_template
 
 
   
       pydantic-field
    (sweagent.agent.agents.TemplateConfig.instance_template)" href="#sweagent.agent.agents.TemplateConfig.instance_template">instance_template</a></code>
-                (<code><span title="str">str</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            next_step_template
+</td>
+            <td>      <code><span title="str">str</span></code>
+</td>
+            <td></td>
+            <td>      <code>''</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            next_step_template
 
 
   
       pydantic-field
    (sweagent.agent.agents.TemplateConfig.next_step_template)" href="#sweagent.agent.agents.TemplateConfig.next_step_template">next_step_template</a></code>
-                (<code><span title="str">str</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            next_step_truncated_observation_template
+</td>
+            <td>      <code><span title="str">str</span></code>
+</td>
+            <td></td>
+            <td>      <code>'Observation: {{observation}}'</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            next_step_truncated_observation_template
 
 
   
       pydantic-field
    (sweagent.agent.agents.TemplateConfig.next_step_truncated_observation_template)" href="#sweagent.agent.agents.TemplateConfig.next_step_truncated_observation_template">next_step_truncated_observation_template</a></code>
-                (<code><span title="str">str</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            max_observation_length
+</td>
+            <td>      <code><span title="str">str</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Message template for when the agent's observation was truncated.
+Available variables: <code>observation</code>, <code>max_observation_length</code>, <code>elided_chars</code></p>
+    </div>
+</td>
+            <td>      <code>'Observation: {{observation[:max_observation_length]}}&lt;response clipped&gt;&lt;NOTE&gt;Observations should not exceeded {{max_observation_length}} characters. {{elided_chars}} characters were elided. Please try a different command that produces less output or use head/tail/grep/redirect the output to a file. Do not use interactive pagers.&lt;/NOTE&gt;'</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            max_observation_length
 
 
   
       pydantic-field
    (sweagent.agent.agents.TemplateConfig.max_observation_length)" href="#sweagent.agent.agents.TemplateConfig.max_observation_length">max_observation_length</a></code>
-                (<code><span title="int">int</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            next_step_no_output_template
+</td>
+            <td>      <code><span title="int">int</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Truncate observation to this length if it exceeds it.
+This in measured in characters, i.e., as <code>len(observation)</code>.</p>
+    </div>
+</td>
+            <td>      <code>100000</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            next_step_no_output_template
 
 
   
       pydantic-field
    (sweagent.agent.agents.TemplateConfig.next_step_no_output_template)" href="#sweagent.agent.agents.TemplateConfig.next_step_no_output_template">next_step_no_output_template</a></code>
-                (<code><span title="str">str</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            strategy_template
+</td>
+            <td>      <code><span title="str">str</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Template for the next step when the last output was empty. Defaults to next_step_template.</p>
+    </div>
+</td>
+            <td>      <code>None</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            strategy_template
 
 
   
       pydantic-field
    (sweagent.agent.agents.TemplateConfig.strategy_template)" href="#sweagent.agent.agents.TemplateConfig.strategy_template">strategy_template</a></code>
-                (<code><span title="str">str</span> | None</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            demonstration_template
+</td>
+            <td>      <code><span title="str">str</span> | None</code>
+</td>
+            <td></td>
+            <td>      <code>None</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            demonstration_template
 
 
   
       pydantic-field
    (sweagent.agent.agents.TemplateConfig.demonstration_template)" href="#sweagent.agent.agents.TemplateConfig.demonstration_template">demonstration_template</a></code>
-                (<code><span title="str">str</span> | None</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            demonstrations
+</td>
+            <td>      <code><span title="str">str</span> | None</code>
+</td>
+            <td></td>
+            <td>      <code>None</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            demonstrations
 
 
   
       pydantic-field
    (sweagent.agent.agents.TemplateConfig.demonstrations)" href="#sweagent.agent.agents.TemplateConfig.demonstrations">demonstrations</a></code>
-                (<code><span title="list">list</span>[<span title="pathlib.Path">Path</span>]</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            put_demos_in_history
+</td>
+            <td>      <code><span title="list">list</span>[<span title="pathlib.Path">Path</span>]</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Paths to demonstrations. If path is not absolute, it is assumed to be
+relative to the SWE_AGENT_CONFIG_ROOT (if set) or the SWE-agent repository root</p>
+    </div>
+</td>
+            <td>    <em>required</em>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            put_demos_in_history
 
 
   
       pydantic-field
    (sweagent.agent.agents.TemplateConfig.put_demos_in_history)" href="#sweagent.agent.agents.TemplateConfig.put_demos_in_history">put_demos_in_history</a></code>
-                (<code><span title="bool">bool</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            disable_image_processing
+</td>
+            <td>      <code><span title="bool">bool</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>If True, add demonstration to history instead of as a single message</p>
+    </div>
+</td>
+            <td>      <code>False</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            disable_image_processing
 
 
   
       pydantic-field
    (sweagent.agent.agents.TemplateConfig.disable_image_processing)" href="#sweagent.agent.agents.TemplateConfig.disable_image_processing">disable_image_processing</a></code>
-                (<code><span title="bool">bool</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            shell_check_error_template
+</td>
+            <td>      <code><span title="bool">bool</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>If True, disable image processing for multimodal problem statements (i.e. SWEBenchMultimodalProblemStatement).</p>
+    </div>
+</td>
+            <td>      <code>False</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            shell_check_error_template
 
 
   
       pydantic-field
    (sweagent.agent.agents.TemplateConfig.shell_check_error_template)" href="#sweagent.agent.agents.TemplateConfig.shell_check_error_template">shell_check_error_template</a></code>
-                (<code><span title="str">str</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            command_cancelled_timeout_template
+</td>
+            <td>      <code><span title="str">str</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Message template for when the agent's bash command contains syntax errors.
+Available variables: <code>bash_stdout</code>, <code>bash_stderr</code></p>
+    </div>
+</td>
+            <td>      <code>'Your bash command contained syntax errors and was NOT executed. Please fix the syntax errors and try again. This can be the result of not adhering to the syntax for multi-line commands. Here is the output of `bash -n`:\n{{bash_stdout}}\n{{bash_stderr}}'</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            command_cancelled_timeout_template
 
 
   
       pydantic-field
    (sweagent.agent.agents.TemplateConfig.command_cancelled_timeout_template)" href="#sweagent.agent.agents.TemplateConfig.command_cancelled_timeout_template">command_cancelled_timeout_template</a></code>
-                (<code><span title="str">str</span></code>)
-            </li>
-        </ul>
+</td>
+            <td>      <code><span title="str">str</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Message template for when the agent's command was cancelled because it took too long.
+Available variables: <code>timeout</code>, <code>command</code></p>
+    </div>
+</td>
+            <td>      <code>"The command '{{command}}' was cancelled because it took more than {{timeout}} seconds. Please try a different command that completes more quickly. Note: A common source of this error is if the command is interactive or requires user input (it is impossible to receive user input in the current environment, so the command will never complete)."</code>
+</td>
+          </tr>
+      </tbody>
+    </table>
 
         <p>Validators:</p>
         <ul>
@@ -3166,6 +3275,7 @@ formatted by the agent and sent to the LM.</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
+  
 
     </div>
 
@@ -3188,6 +3298,7 @@ formatted by the agent and sent to the LM.</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
+  
 
     </div>
 
@@ -3210,6 +3321,7 @@ formatted by the agent and sent to the LM.</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
+  
 
     </div>
 
@@ -3232,9 +3344,10 @@ formatted by the agent and sent to the LM.</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Message template for when the agent's observation was truncated.
 Available variables: <code>observation</code>, <code>max_observation_length</code>, <code>elided_chars</code></p>
+
 
     </div>
 
@@ -3257,9 +3370,10 @@ Available variables: <code>observation</code>, <code>max_observation_length</cod
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Truncate observation to this length if it exceeds it.
 This in measured in characters, i.e., as <code>len(observation)</code>.</p>
+
 
     </div>
 
@@ -3282,8 +3396,9 @@ This in measured in characters, i.e., as <code>len(observation)</code>.</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Template for the next step when the last output was empty. Defaults to next_step_template.</p>
+
 
     </div>
 
@@ -3306,6 +3421,7 @@ This in measured in characters, i.e., as <code>len(observation)</code>.</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
+  
 
     </div>
 
@@ -3328,6 +3444,7 @@ This in measured in characters, i.e., as <code>len(observation)</code>.</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
+  
 
     </div>
 
@@ -3350,9 +3467,10 @@ This in measured in characters, i.e., as <code>len(observation)</code>.</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Paths to demonstrations. If path is not absolute, it is assumed to be
 relative to the SWE_AGENT_CONFIG_ROOT (if set) or the SWE-agent repository root</p>
+
 
     </div>
 
@@ -3375,8 +3493,9 @@ relative to the SWE_AGENT_CONFIG_ROOT (if set) or the SWE-agent repository root<
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>If True, add demonstration to history instead of as a single message</p>
+
 
     </div>
 
@@ -3399,8 +3518,9 @@ relative to the SWE_AGENT_CONFIG_ROOT (if set) or the SWE-agent repository root<
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>If True, disable image processing for multimodal problem statements (i.e. SWEBenchMultimodalProblemStatement).</p>
+
 
     </div>
 
@@ -3423,9 +3543,10 @@ relative to the SWE_AGENT_CONFIG_ROOT (if set) or the SWE-agent repository root<
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Message template for when the agent's bash command contains syntax errors.
 Available variables: <code>bash_stdout</code>, <code>bash_stderr</code></p>
+
 
     </div>
 
@@ -3448,9 +3569,10 @@ Available variables: <code>bash_stdout</code>, <code>bash_stderr</code></p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Message template for when the agent's command was cancelled because it took too long.
 Available variables: <code>timeout</code>, <code>command</code></p>
+
 
     </div>
 
@@ -3752,10 +3874,10 @@ function dismissMaintenancePopup() {
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.indexes", "navigation.top", "content.action.edit", "navigation.footer", "content.code.copy", "content.footnote.tooltips", "header.autohide", "announce.dismiss", "content.code.annotate", "navigation.tabs", "navigation.tabs.sticky"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.indexes", "navigation.top", "content.action.edit", "navigation.footer", "content.code.copy", "content.footnote.tooltips", "header.autohide", "announce.dismiss", "content.code.annotate", "navigation.tabs", "navigation.tabs.sticky"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../assets/js/sh-annotation.js"></script>
       

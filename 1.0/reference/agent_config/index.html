@@ -18,7 +18,7 @@
       
       
       <link rel="icon" href="../../assets/favicon.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -26,10 +26,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -68,7 +68,7 @@
     
       <link rel="stylesheet" href="../../assets/bubbles.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
   
@@ -77,7 +77,7 @@
   
   
 
-<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-SG2NC1GDRD"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-SG2NC1GDRD",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-SG2NC1GDRD",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-SG2NC1GDRD"),document.addEventListener("DOMContentLoaded",function(){document.forms.search&&document.forms.search.query.addEventListener("blur",function(){this.value&&e("event","search",{search_term:this.value})});document$.subscribe(function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)}),t.hidden=!1}),location$.subscribe(function(t){e("config","G-SG2NC1GDRD",{page_path:t.pathname})})});var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-SG2NC1GDRD",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
   
     <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
   
@@ -3231,56 +3231,91 @@ To learn about the agent class itself, see the <a href="../agent/">agent class r
             <p class="doc doc-class-bases">
               Bases: <code><span title="pydantic.BaseModel">BaseModel</span></code></p>
 
-    
+
       <p>Config:</p>
       <ul>
           <li><code>extra</code>: <code class="highlight language-python"><span class="n">forbid</span></code></li>
       </ul>
 
-        <p>Fields:</p>
-        <ul>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            name
+
+
+
+
+
+    <p><span class="doc-section-title">Fields:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            name
 
 
   
       pydantic-field
    (sweagent.agent.agents.RetryAgentConfig.name)" href="#sweagent.agent.agents.RetryAgentConfig.name">name</a></code>
-                (<code><span title="str">str</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            agent_configs
+</td>
+            <td>      <code><span title="str">str</span></code>
+</td>
+            <td></td>
+            <td>      <code>'retry_main'</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            agent_configs
 
 
   
       pydantic-field
    (sweagent.agent.agents.RetryAgentConfig.agent_configs)" href="#sweagent.agent.agents.RetryAgentConfig.agent_configs">agent_configs</a></code>
-                (<code><span title="list">list</span>[<a class="autorefs autorefs-internal" title="            sweagent.agent.agents.DefaultAgentConfig
+</td>
+            <td>      <code><span title="list">list</span>[<a class="autorefs autorefs-internal" title="            sweagent.agent.agents.DefaultAgentConfig
 
 
   
       pydantic-model
-  " href="#sweagent.agent.agents.DefaultAgentConfig">DefaultAgentConfig</a>]</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            retry_loop
+  " href="#sweagent.agent.agents.DefaultAgentConfig">DefaultAgentConfig</a>]</code>
+</td>
+            <td></td>
+            <td>    <em>required</em>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            retry_loop
 
 
   
       pydantic-field
    (sweagent.agent.agents.RetryAgentConfig.retry_loop)" href="#sweagent.agent.agents.RetryAgentConfig.retry_loop">retry_loop</a></code>
-                (<code><span title="sweagent.agent.reviewer.RetryLoopConfig">RetryLoopConfig</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            type
+</td>
+            <td>      <code><span title="sweagent.agent.reviewer.RetryLoopConfig">RetryLoopConfig</span></code>
+</td>
+            <td></td>
+            <td>    <em>required</em>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            type
 
 
   
       pydantic-field
    (sweagent.agent.agents.RetryAgentConfig.type)" href="#sweagent.agent.agents.RetryAgentConfig.type">type</a></code>
-                (<code><span title="typing.Literal">Literal</span>['retry']</code>)
-            </li>
-        </ul>
+</td>
+            <td>      <code><span title="typing.Literal">Literal</span>['retry']</code>
+</td>
+            <td></td>
+            <td>      <code>'retry'</code>
+</td>
+          </tr>
+      </tbody>
+    </table>
 
 
 
@@ -3310,6 +3345,7 @@ To learn about the agent class itself, see the <a href="../agent/">agent class r
 </code></pre></div>
 
     <div class="doc doc-contents ">
+  
 
     </div>
 
@@ -3337,6 +3373,7 @@ To learn about the agent class itself, see the <a href="../agent/">agent class r
 </code></pre></div>
 
     <div class="doc doc-contents ">
+  
 
     </div>
 
@@ -3359,6 +3396,7 @@ To learn about the agent class itself, see the <a href="../agent/">agent class r
 </code></pre></div>
 
     <div class="doc doc-contents ">
+  
 
     </div>
 
@@ -3381,6 +3419,7 @@ To learn about the agent class itself, see the <a href="../agent/">agent class r
 </code></pre></div>
 
     <div class="doc doc-contents ">
+  
 
     </div>
 
@@ -3418,97 +3457,159 @@ To learn about the agent class itself, see the <a href="../agent/">agent class r
 
         <p>This configuration object specifies the behavior of an agent.</p>
 
-    
+
       <p>Config:</p>
       <ul>
           <li><code>extra</code>: <code class="highlight language-python"><span class="n">forbid</span></code></li>
       </ul>
 
-        <p>Fields:</p>
-        <ul>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            name
+
+
+
+
+
+    <p><span class="doc-section-title">Fields:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            name
 
 
   
       pydantic-field
    (sweagent.agent.agents.DefaultAgentConfig.name)" href="#sweagent.agent.agents.DefaultAgentConfig.name">name</a></code>
-                (<code><span title="str">str</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            templates
+</td>
+            <td>      <code><span title="str">str</span></code>
+</td>
+            <td></td>
+            <td>      <code>'main'</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            templates
 
 
   
       pydantic-field
    (sweagent.agent.agents.DefaultAgentConfig.templates)" href="#sweagent.agent.agents.DefaultAgentConfig.templates">templates</a></code>
-                (<code><a class="autorefs autorefs-internal" title="            sweagent.agent.agents.TemplateConfig
+</td>
+            <td>      <code><a class="autorefs autorefs-internal" title="            sweagent.agent.agents.TemplateConfig
 
 
   
       pydantic-model
-  " href="../template_config/#sweagent.agent.agents.TemplateConfig">TemplateConfig</a></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            tools
+  " href="../template_config/#sweagent.agent.agents.TemplateConfig">TemplateConfig</a></code>
+</td>
+            <td></td>
+            <td>    <em>required</em>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            tools
 
 
   
       pydantic-field
    (sweagent.agent.agents.DefaultAgentConfig.tools)" href="#sweagent.agent.agents.DefaultAgentConfig.tools">tools</a></code>
-                (<code><a class="autorefs autorefs-internal" title="            sweagent.tools.tools.ToolConfig
+</td>
+            <td>      <code><a class="autorefs autorefs-internal" title="            sweagent.tools.tools.ToolConfig
 
 
   
       pydantic-model
-  " href="../tools_config/#sweagent.tools.tools.ToolConfig">ToolConfig</a></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            history_processors
+  " href="../tools_config/#sweagent.tools.tools.ToolConfig">ToolConfig</a></code>
+</td>
+            <td></td>
+            <td>    <em>required</em>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            history_processors
 
 
   
       pydantic-field
    (sweagent.agent.agents.DefaultAgentConfig.history_processors)" href="#sweagent.agent.agents.DefaultAgentConfig.history_processors">history_processors</a></code>
-                (<code><span title="list">list</span>[<span title="sweagent.agent.history_processors.HistoryProcessor">HistoryProcessor</span>]</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            model
+</td>
+            <td>      <code><span title="list">list</span>[<span title="sweagent.agent.history_processors.HistoryProcessor">HistoryProcessor</span>]</code>
+</td>
+            <td></td>
+            <td>    <em>required</em>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            model
 
 
   
       pydantic-field
    (sweagent.agent.agents.DefaultAgentConfig.model)" href="#sweagent.agent.agents.DefaultAgentConfig.model">model</a></code>
-                (<code><span title="sweagent.agent.models.ModelConfig">ModelConfig</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            max_requeries
+</td>
+            <td>      <code><span title="sweagent.agent.models.ModelConfig">ModelConfig</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Model options.</p>
+    </div>
+</td>
+            <td>    <em>required</em>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            max_requeries
 
 
   
       pydantic-field
    (sweagent.agent.agents.DefaultAgentConfig.max_requeries)" href="#sweagent.agent.agents.DefaultAgentConfig.max_requeries">max_requeries</a></code>
-                (<code><span title="int">int</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            action_sampler
+</td>
+            <td>      <code><span title="int">int</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Maximum number of times to requery the model after an error, such as a
+formatting error, a blocked action, or a bash syntax error.</p>
+    </div>
+</td>
+            <td>      <code>3</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            action_sampler
 
 
   
       pydantic-field
    (sweagent.agent.agents.DefaultAgentConfig.action_sampler)" href="#sweagent.agent.agents.DefaultAgentConfig.action_sampler">action_sampler</a></code>
-                (<code><span title="sweagent.agent.action_sampler.ActionSamplerConfig">ActionSamplerConfig</span> | None</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            type
+</td>
+            <td>      <code><span title="sweagent.agent.action_sampler.ActionSamplerConfig">ActionSamplerConfig</span> | None</code>
+</td>
+            <td></td>
+            <td>      <code>None</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            type
 
 
   
       pydantic-field
    (sweagent.agent.agents.DefaultAgentConfig.type)" href="#sweagent.agent.agents.DefaultAgentConfig.type">type</a></code>
-                (<code><span title="typing.Literal">Literal</span>['default']</code>)
-            </li>
-        </ul>
+</td>
+            <td>      <code><span title="typing.Literal">Literal</span>['default']</code>
+</td>
+            <td></td>
+            <td>      <code>'default'</code>
+</td>
+          </tr>
+      </tbody>
+    </table>
 
 
 
@@ -3538,6 +3639,7 @@ To learn about the agent class itself, see the <a href="../agent/">agent class r
 </code></pre></div>
 
     <div class="doc doc-contents ">
+  
 
     </div>
 
@@ -3565,6 +3667,7 @@ To learn about the agent class itself, see the <a href="../agent/">agent class r
 </code></pre></div>
 
     <div class="doc doc-contents ">
+  
 
     </div>
 
@@ -3592,6 +3695,7 @@ To learn about the agent class itself, see the <a href="../agent/">agent class r
 </code></pre></div>
 
     <div class="doc doc-contents ">
+  
 
     </div>
 
@@ -3614,6 +3718,7 @@ To learn about the agent class itself, see the <a href="../agent/">agent class r
 </code></pre></div>
 
     <div class="doc doc-contents ">
+  
 
     </div>
 
@@ -3636,8 +3741,9 @@ To learn about the agent class itself, see the <a href="../agent/">agent class r
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Model options.</p>
+
 
     </div>
 
@@ -3660,9 +3766,10 @@ To learn about the agent class itself, see the <a href="../agent/">agent class r
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Maximum number of times to requery the model after an error, such as a
 formatting error, a blocked action, or a bash syntax error.</p>
+
 
     </div>
 
@@ -3685,6 +3792,7 @@ formatting error, a blocked action, or a bash syntax error.</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
+  
 
     </div>
 
@@ -3707,6 +3815,7 @@ formatting error, a blocked action, or a bash syntax error.</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
+  
 
     </div>
 
@@ -3742,88 +3851,145 @@ formatting error, a blocked action, or a bash syntax error.</p>
             <p class="doc doc-class-bases">
               Bases: <code><span title="pydantic.BaseModel">BaseModel</span></code></p>
 
-    
+
       <p>Config:</p>
       <ul>
           <li><code>extra</code>: <code class="highlight language-python"><span class="n">forbid</span></code></li>
       </ul>
 
-        <p>Fields:</p>
-        <ul>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            name
+
+
+
+
+
+    <p><span class="doc-section-title">Fields:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            name
 
 
   
       pydantic-field
    (sweagent.agent.agents.ShellAgentConfig.name)" href="#sweagent.agent.agents.ShellAgentConfig.name">name</a></code>
-                (<code><span title="str">str</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            templates
+</td>
+            <td>      <code><span title="str">str</span></code>
+</td>
+            <td></td>
+            <td>      <code>'main'</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            templates
 
 
   
       pydantic-field
    (sweagent.agent.agents.ShellAgentConfig.templates)" href="#sweagent.agent.agents.ShellAgentConfig.templates">templates</a></code>
-                (<code><a class="autorefs autorefs-internal" title="            sweagent.agent.agents.TemplateConfig
+</td>
+            <td>      <code><a class="autorefs autorefs-internal" title="            sweagent.agent.agents.TemplateConfig
 
 
   
       pydantic-model
-  " href="../template_config/#sweagent.agent.agents.TemplateConfig">TemplateConfig</a></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            tools
+  " href="../template_config/#sweagent.agent.agents.TemplateConfig">TemplateConfig</a></code>
+</td>
+            <td></td>
+            <td>    <em>required</em>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            tools
 
 
   
       pydantic-field
    (sweagent.agent.agents.ShellAgentConfig.tools)" href="#sweagent.agent.agents.ShellAgentConfig.tools">tools</a></code>
-                (<code><a class="autorefs autorefs-internal" title="            sweagent.tools.tools.ToolConfig
+</td>
+            <td>      <code><a class="autorefs autorefs-internal" title="            sweagent.tools.tools.ToolConfig
 
 
   
       pydantic-model
-  " href="../tools_config/#sweagent.tools.tools.ToolConfig">ToolConfig</a></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            history_processors
+  " href="../tools_config/#sweagent.tools.tools.ToolConfig">ToolConfig</a></code>
+</td>
+            <td></td>
+            <td>    <em>required</em>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            history_processors
 
 
   
       pydantic-field
    (sweagent.agent.agents.ShellAgentConfig.history_processors)" href="#sweagent.agent.agents.ShellAgentConfig.history_processors">history_processors</a></code>
-                (<code><span title="list">list</span>[<span title="sweagent.agent.history_processors.HistoryProcessor">HistoryProcessor</span>]</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            model
+</td>
+            <td>      <code><span title="list">list</span>[<span title="sweagent.agent.history_processors.HistoryProcessor">HistoryProcessor</span>]</code>
+</td>
+            <td></td>
+            <td>    <em>required</em>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            model
 
 
   
       pydantic-field
    (sweagent.agent.agents.ShellAgentConfig.model)" href="#sweagent.agent.agents.ShellAgentConfig.model">model</a></code>
-                (<code><span title="sweagent.agent.models.ModelConfig">ModelConfig</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            max_requeries
+</td>
+            <td>      <code><span title="sweagent.agent.models.ModelConfig">ModelConfig</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Model options.</p>
+    </div>
+</td>
+            <td>    <em>required</em>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            max_requeries
 
 
   
       pydantic-field
    (sweagent.agent.agents.ShellAgentConfig.max_requeries)" href="#sweagent.agent.agents.ShellAgentConfig.max_requeries">max_requeries</a></code>
-                (<code><span title="int">int</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            type
+</td>
+            <td>      <code><span title="int">int</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Maximum number of times to requery the model after an error, such as a
+formatting error, a blocked action, or a bash syntax error.</p>
+    </div>
+</td>
+            <td>      <code>3</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            type
 
 
   
       pydantic-field
    (sweagent.agent.agents.ShellAgentConfig.type)" href="#sweagent.agent.agents.ShellAgentConfig.type">type</a></code>
-                (<code><span title="typing.Literal">Literal</span>['shell']</code>)
-            </li>
-        </ul>
+</td>
+            <td>      <code><span title="typing.Literal">Literal</span>['shell']</code>
+</td>
+            <td></td>
+            <td>      <code>'shell'</code>
+</td>
+          </tr>
+      </tbody>
+    </table>
 
 
 
@@ -3853,6 +4019,7 @@ formatting error, a blocked action, or a bash syntax error.</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
+  
 
     </div>
 
@@ -3880,6 +4047,7 @@ formatting error, a blocked action, or a bash syntax error.</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
+  
 
     </div>
 
@@ -3907,6 +4075,7 @@ formatting error, a blocked action, or a bash syntax error.</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
+  
 
     </div>
 
@@ -3929,6 +4098,7 @@ formatting error, a blocked action, or a bash syntax error.</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
+  
 
     </div>
 
@@ -3951,8 +4121,9 @@ formatting error, a blocked action, or a bash syntax error.</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Model options.</p>
+
 
     </div>
 
@@ -3975,9 +4146,10 @@ formatting error, a blocked action, or a bash syntax error.</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Maximum number of times to requery the model after an error, such as a
 formatting error, a blocked action, or a bash syntax error.</p>
+
 
     </div>
 
@@ -4000,6 +4172,7 @@ formatting error, a blocked action, or a bash syntax error.</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
+  
 
     </div>
 
@@ -4213,10 +4386,10 @@ function dismissMaintenancePopup() {
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.indexes", "navigation.top", "content.action.edit", "navigation.footer", "content.code.copy", "content.footnote.tooltips", "header.autohide", "announce.dismiss", "content.code.annotate", "navigation.tabs", "navigation.tabs.sticky"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.indexes", "navigation.top", "content.action.edit", "navigation.footer", "content.code.copy", "content.footnote.tooltips", "header.autohide", "announce.dismiss", "content.code.annotate", "navigation.tabs", "navigation.tabs.sticky"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../assets/js/sh-annotation.js"></script>
       

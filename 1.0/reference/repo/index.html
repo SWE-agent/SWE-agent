@@ -18,7 +18,7 @@
       
       
       <link rel="icon" href="../../assets/favicon.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -26,10 +26,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -68,7 +68,7 @@
     
       <link rel="stylesheet" href="../../assets/bubbles.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
   
@@ -77,7 +77,7 @@
   
   
 
-<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-SG2NC1GDRD"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-SG2NC1GDRD",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-SG2NC1GDRD",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-SG2NC1GDRD"),document.addEventListener("DOMContentLoaded",function(){document.forms.search&&document.forms.search.query.addEventListener("blur",function(){this.value&&e("event","search",{search_term:this.value})});document$.subscribe(function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)}),t.hidden=!1}),location$.subscribe(function(t){e("config","G-SG2NC1GDRD",{page_path:t.pathname})})});var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-SG2NC1GDRD",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
   
     <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
   
@@ -3211,51 +3211,101 @@ For example:</p>
 This is important because we need to cd to the repo before running the agent.</p>
 <p>Note: The repository must be at the root of the deployment.</p>
 
-    
+
       <p>Config:</p>
       <ul>
           <li><code>extra</code>: <code class="highlight language-python"><span class="n">forbid</span></code></li>
       </ul>
 
-        <p>Fields:</p>
-        <ul>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            repo_name
+
+
+
+
+
+    <p><span class="doc-section-title">Fields:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            repo_name
 
 
   
       pydantic-field
    (sweagent.environment.repo.PreExistingRepoConfig.repo_name)" href="#sweagent.environment.repo.PreExistingRepoConfig.repo_name">repo_name</a></code>
-                (<code><span title="str">str</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            base_commit
+</td>
+            <td>      <code><span title="str">str</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>The repo name (the repository must be located at the root of the deployment).</p>
+    </div>
+</td>
+            <td>    <em>required</em>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            base_commit
 
 
   
       pydantic-field
    (sweagent.environment.repo.PreExistingRepoConfig.base_commit)" href="#sweagent.environment.repo.PreExistingRepoConfig.base_commit">base_commit</a></code>
-                (<code><span title="str">str</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            type
+</td>
+            <td>      <code><span title="str">str</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>The commit to reset the repository to. The default is HEAD,
+i.e., the latest commit. You can also set this to a branch name (e.g., <code>dev</code>),
+a tag (e.g., <code>v0.1.0</code>), or a commit hash (e.g., <code>a4464baca1f</code>).
+SWE-agent will then start from this commit when trying to solve the problem.</p>
+    </div>
+</td>
+            <td>      <code>'HEAD'</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            type
 
 
   
       pydantic-field
    (sweagent.environment.repo.PreExistingRepoConfig.type)" href="#sweagent.environment.repo.PreExistingRepoConfig.type">type</a></code>
-                (<code><span title="typing.Literal">Literal</span>['preexisting']</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            reset
+</td>
+            <td>      <code><span title="typing.Literal">Literal</span>['preexisting']</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Discriminator for (de)serialization/CLI. Do not change.</p>
+    </div>
+</td>
+            <td>      <code>'preexisting'</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            reset
 
 
   
       pydantic-field
    (sweagent.environment.repo.PreExistingRepoConfig.reset)" href="#sweagent.environment.repo.PreExistingRepoConfig.reset">reset</a></code>
-                (<code><span title="bool">bool</span></code>)
-            </li>
-        </ul>
+</td>
+            <td>      <code><span title="bool">bool</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>If True, reset the repository to the base commit after the copy operation.</p>
+    </div>
+</td>
+            <td>      <code>True</code>
+</td>
+          </tr>
+      </tbody>
+    </table>
 
 
 
@@ -3285,8 +3335,9 @@ This is important because we need to cd to the repo before running the agent.</p
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>The repo name (the repository must be located at the root of the deployment).</p>
+
 
     </div>
 
@@ -3309,11 +3360,12 @@ This is important because we need to cd to the repo before running the agent.</p
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>The commit to reset the repository to. The default is HEAD,
 i.e., the latest commit. You can also set this to a branch name (e.g., <code>dev</code>),
 a tag (e.g., <code>v0.1.0</code>), or a commit hash (e.g., <code>a4464baca1f</code>).
 SWE-agent will then start from this commit when trying to solve the problem.</p>
+
 
     </div>
 
@@ -3336,8 +3388,9 @@ SWE-agent will then start from this commit when trying to solve the problem.</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Discriminator for (de)serialization/CLI. Do not change.</p>
+
 
     </div>
 
@@ -3360,8 +3413,9 @@ SWE-agent will then start from this commit when trying to solve the problem.</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>If True, reset the repository to the base commit after the copy operation.</p>
+
 
     </div>
 
@@ -3457,42 +3511,81 @@ SWE-agent will then start from this commit when trying to solve the problem.</p>
 
     <div class="doc doc-contents first">
 
-    
+
       <p>Config:</p>
       <ul>
           <li><code>extra</code>: <code class="highlight language-python"><span class="n">forbid</span></code></li>
       </ul>
 
-        <p>Fields:</p>
-        <ul>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            path
+
+
+
+
+
+    <p><span class="doc-section-title">Fields:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            path
 
 
   
       pydantic-field
    (sweagent.environment.repo.LocalRepoConfig.path)" href="#sweagent.environment.repo.LocalRepoConfig.path">path</a></code>
-                (<code><span title="pathlib.Path">Path</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            base_commit
+</td>
+            <td>      <code><span title="pathlib.Path">Path</span></code>
+</td>
+            <td></td>
+            <td>    <em>required</em>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            base_commit
 
 
   
       pydantic-field
    (sweagent.environment.repo.LocalRepoConfig.base_commit)" href="#sweagent.environment.repo.LocalRepoConfig.base_commit">base_commit</a></code>
-                (<code><span title="str">str</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            type
+</td>
+            <td>      <code><span title="str">str</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>The commit to reset the repository to. The default is HEAD,
+i.e., the latest commit. You can also set this to a branch name (e.g., <code>dev</code>),
+a tag (e.g., <code>v0.1.0</code>), or a commit hash (e.g., <code>a4464baca1f</code>).
+SWE-agent will then start from this commit when trying to solve the problem.</p>
+    </div>
+</td>
+            <td>      <code>'HEAD'</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            type
 
 
   
       pydantic-field
    (sweagent.environment.repo.LocalRepoConfig.type)" href="#sweagent.environment.repo.LocalRepoConfig.type">type</a></code>
-                (<code><span title="typing.Literal">Literal</span>['local']</code>)
-            </li>
-        </ul>
+</td>
+            <td>      <code><span title="typing.Literal">Literal</span>['local']</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Discriminator for (de)serialization/CLI. Do not change.</p>
+    </div>
+</td>
+            <td>      <code>'local'</code>
+</td>
+          </tr>
+      </tbody>
+    </table>
 
 
 
@@ -3522,6 +3615,7 @@ SWE-agent will then start from this commit when trying to solve the problem.</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
+  
 
     </div>
 
@@ -3544,11 +3638,12 @@ SWE-agent will then start from this commit when trying to solve the problem.</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>The commit to reset the repository to. The default is HEAD,
 i.e., the latest commit. You can also set this to a branch name (e.g., <code>dev</code>),
 a tag (e.g., <code>v0.1.0</code>), or a commit hash (e.g., <code>a4464baca1f</code>).
 SWE-agent will then start from this commit when trying to solve the problem.</p>
+
 
     </div>
 
@@ -3571,8 +3666,9 @@ SWE-agent will then start from this commit when trying to solve the problem.</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Discriminator for (de)serialization/CLI. Do not change.</p>
+
 
     </div>
 
@@ -3743,51 +3839,98 @@ SWE-agent will then start from this commit when trying to solve the problem.</p>
 
     <div class="doc doc-contents first">
 
-    
+
       <p>Config:</p>
       <ul>
           <li><code>extra</code>: <code class="highlight language-python"><span class="n">forbid</span></code></li>
       </ul>
 
-        <p>Fields:</p>
-        <ul>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            github_url
+
+
+
+
+
+    <p><span class="doc-section-title">Fields:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            github_url
 
 
   
       pydantic-field
    (sweagent.environment.repo.GithubRepoConfig.github_url)" href="#sweagent.environment.repo.GithubRepoConfig.github_url">github_url</a></code>
-                (<code><span title="str">str</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            base_commit
+</td>
+            <td>      <code><span title="str">str</span></code>
+</td>
+            <td></td>
+            <td>    <em>required</em>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            base_commit
 
 
   
       pydantic-field
    (sweagent.environment.repo.GithubRepoConfig.base_commit)" href="#sweagent.environment.repo.GithubRepoConfig.base_commit">base_commit</a></code>
-                (<code><span title="str">str</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            clone_timeout
+</td>
+            <td>      <code><span title="str">str</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>The commit to reset the repository to. The default is HEAD,
+i.e., the latest commit. You can also set this to a branch name (e.g., <code>dev</code>),
+a tag (e.g., <code>v0.1.0</code>), or a commit hash (e.g., <code>a4464baca1f</code>).
+SWE-agent will then start from this commit when trying to solve the problem.</p>
+    </div>
+</td>
+            <td>      <code>'HEAD'</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            clone_timeout
 
 
   
       pydantic-field
    (sweagent.environment.repo.GithubRepoConfig.clone_timeout)" href="#sweagent.environment.repo.GithubRepoConfig.clone_timeout">clone_timeout</a></code>
-                (<code><span title="float">float</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            type
+</td>
+            <td>      <code><span title="float">float</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Timeout for git clone operation.</p>
+    </div>
+</td>
+            <td>      <code>500</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            type
 
 
   
       pydantic-field
    (sweagent.environment.repo.GithubRepoConfig.type)" href="#sweagent.environment.repo.GithubRepoConfig.type">type</a></code>
-                (<code><span title="typing.Literal">Literal</span>['github']</code>)
-            </li>
-        </ul>
+</td>
+            <td>      <code><span title="typing.Literal">Literal</span>['github']</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Discriminator for (de)serialization/CLI. Do not change.</p>
+    </div>
+</td>
+            <td>      <code>'github'</code>
+</td>
+          </tr>
+      </tbody>
+    </table>
 
 
 
@@ -3817,6 +3960,7 @@ SWE-agent will then start from this commit when trying to solve the problem.</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
+  
 
     </div>
 
@@ -3839,11 +3983,12 @@ SWE-agent will then start from this commit when trying to solve the problem.</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>The commit to reset the repository to. The default is HEAD,
 i.e., the latest commit. You can also set this to a branch name (e.g., <code>dev</code>),
 a tag (e.g., <code>v0.1.0</code>), or a commit hash (e.g., <code>a4464baca1f</code>).
 SWE-agent will then start from this commit when trying to solve the problem.</p>
+
 
     </div>
 
@@ -3866,8 +4011,9 @@ SWE-agent will then start from this commit when trying to solve the problem.</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Timeout for git clone operation.</p>
+
 
     </div>
 
@@ -3890,8 +4036,9 @@ SWE-agent will then start from this commit when trying to solve the problem.</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Discriminator for (de)serialization/CLI. Do not change.</p>
+
 
     </div>
 
@@ -4346,10 +4493,10 @@ function dismissMaintenancePopup() {
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.indexes", "navigation.top", "content.action.edit", "navigation.footer", "content.code.copy", "content.footnote.tooltips", "header.autohide", "announce.dismiss", "content.code.annotate", "navigation.tabs", "navigation.tabs.sticky"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.indexes", "navigation.top", "content.action.edit", "navigation.footer", "content.code.copy", "content.footnote.tooltips", "header.autohide", "announce.dismiss", "content.code.annotate", "navigation.tabs", "navigation.tabs.sticky"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../assets/js/sh-annotation.js"></script>
       

@@ -18,7 +18,7 @@
       
       
       <link rel="icon" href="../../assets/favicon.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -26,10 +26,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -68,7 +68,7 @@
     
       <link rel="stylesheet" href="../../assets/bubbles.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
   
@@ -77,7 +77,7 @@
   
   
 
-<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-SG2NC1GDRD"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-SG2NC1GDRD",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-SG2NC1GDRD",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-SG2NC1GDRD"),document.addEventListener("DOMContentLoaded",function(){document.forms.search&&document.forms.search.query.addEventListener("blur",function(){this.value&&e("event","search",{search_term:this.value})});document$.subscribe(function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)}),t.hidden=!1}),location$.subscribe(function(t){e("config","G-SG2NC1GDRD",{page_path:t.pathname})})});var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-SG2NC1GDRD",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
   
     <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
   
@@ -3419,179 +3419,337 @@ For the latter, see <a href="../bundle_config/">tool bundles</a>.</p>
 
         <p>Configuration for the tools that are made available to the agent.</p>
 
-    
 
-        <p>Fields:</p>
-        <ul>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            filter
+
+
+
+
+
+
+    <p><span class="doc-section-title">Fields:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            filter
 
 
   
       pydantic-field
    (sweagent.tools.tools.ToolConfig.filter)" href="#sweagent.tools.tools.ToolConfig.filter">filter</a></code>
-                (<code><a class="autorefs autorefs-internal" title="            sweagent.tools.tools.ToolFilterConfig
+</td>
+            <td>      <code><a class="autorefs autorefs-internal" title="            sweagent.tools.tools.ToolFilterConfig
 
 
   
       pydantic-model
-  " href="#sweagent.tools.tools.ToolFilterConfig">ToolFilterConfig</a></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            bundles
+  " href="#sweagent.tools.tools.ToolFilterConfig">ToolFilterConfig</a></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Filter out commands that are blocked by the environment
+(for example interactive commands like <code>vim</code>).</p>
+    </div>
+</td>
+            <td>    <em>required</em>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            bundles
 
 
   
       pydantic-field
    (sweagent.tools.tools.ToolConfig.bundles)" href="#sweagent.tools.tools.ToolConfig.bundles">bundles</a></code>
-                (<code><span title="list">list</span>[<a class="autorefs autorefs-internal" title="            sweagent.tools.bundle.Bundle
+</td>
+            <td>      <code><span title="list">list</span>[<a class="autorefs autorefs-internal" title="            sweagent.tools.bundle.Bundle
 
 
   
       pydantic-model
-  " href="#sweagent.tools.bundle.Bundle">Bundle</a>]</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            propagate_env_variables
+  " href="#sweagent.tools.bundle.Bundle">Bundle</a>]</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>The tool bundles to load.</p>
+    </div>
+</td>
+            <td>    <em>required</em>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            propagate_env_variables
 
 
   
       pydantic-field
    (sweagent.tools.tools.ToolConfig.propagate_env_variables)" href="#sweagent.tools.tools.ToolConfig.propagate_env_variables">propagate_env_variables</a></code>
-                (<code><span title="list">list</span>[<span title="str">str</span>]</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            env_variables
+</td>
+            <td>      <code><span title="list">list</span>[<span title="str">str</span>]</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Environment variables to propagate to the environment.
+This is useful if you want to propagate API keys or similar from your own environment to the
+environment in which the tools run.
+IMPORTANT NOTE: The value of the environment variables can be read in debug log files,
+so be careful with your API keys!</p>
+    </div>
+</td>
+            <td>      <code>[]</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            env_variables
 
 
   
       pydantic-field
    (sweagent.tools.tools.ToolConfig.env_variables)" href="#sweagent.tools.tools.ToolConfig.env_variables">env_variables</a></code>
-                (<code><span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>]</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            registry_variables
+</td>
+            <td>      <code><span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>]</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Shorthand to set environment variables for the tools, effectively
+equivalent to adding <code>export VARNAME=value</code> to the <code>reset_commands</code>.</p>
+    </div>
+</td>
+            <td>      <code>{'PAGER': 'cat', 'MANPAGER': 'cat', 'LESS': '-R', 'PIP_PROGRESS_BAR': 'off', 'TQDM_DISABLE': '1', 'GIT_PAGER': 'cat'}</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            registry_variables
 
 
   
       pydantic-field
    (sweagent.tools.tools.ToolConfig.registry_variables)" href="#sweagent.tools.tools.ToolConfig.registry_variables">registry_variables</a></code>
-                (<code><span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>]</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            submit_command
+</td>
+            <td>      <code><span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>]</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Populate the registry with these variables. Will be written out as json in the registry file.</p>
+    </div>
+</td>
+            <td>      <code>{}</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            submit_command
 
 
   
       pydantic-field
    (sweagent.tools.tools.ToolConfig.submit_command)" href="#sweagent.tools.tools.ToolConfig.submit_command">submit_command</a></code>
-                (<code><span title="str">str</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            parse_function
+</td>
+            <td>      <code><span title="str">str</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>The command/tool to use to submit the solution.</p>
+    </div>
+</td>
+            <td>      <code>'submit'</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            parse_function
 
 
   
       pydantic-field
    (sweagent.tools.tools.ToolConfig.parse_function)" href="#sweagent.tools.tools.ToolConfig.parse_function">parse_function</a></code>
-                (<code><a class="autorefs autorefs-internal" title="            ParseFunction
+</td>
+            <td>      <code><a class="autorefs autorefs-internal" title="            ParseFunction
 
 
   
       module-attribute
-   (sweagent.tools.parsing.ParseFunction)" href="../parsers/#sweagent.tools.parsing.ParseFunction">ParseFunction</a></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            enable_bash_tool
+   (sweagent.tools.parsing.ParseFunction)" href="../parsers/#sweagent.tools.parsing.ParseFunction">ParseFunction</a></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>The action parser that is responsible for parsing the model output into a thought and action.</p>
+    </div>
+</td>
+            <td>    <em>required</em>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            enable_bash_tool
 
 
   
       pydantic-field
    (sweagent.tools.tools.ToolConfig.enable_bash_tool)" href="#sweagent.tools.tools.ToolConfig.enable_bash_tool">enable_bash_tool</a></code>
-                (<code><span title="bool">bool</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            format_error_template
+</td>
+            <td>      <code><span title="bool">bool</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Whether to enable the bash tool in addition to the other tools specified in bundles.</p>
+    </div>
+</td>
+            <td>      <code>True</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            format_error_template
 
 
   
       pydantic-field
    (sweagent.tools.tools.ToolConfig.format_error_template)" href="#sweagent.tools.tools.ToolConfig.format_error_template">format_error_template</a></code>
-                (<code><span title="str">str</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            command_docs
+</td>
+            <td>      <code><span title="str">str</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Defaults to format_error_template in ParseFunction</p>
+    </div>
+</td>
+            <td>      <code>None</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            command_docs
 
 
   
       pydantic-field
    (sweagent.tools.tools.ToolConfig.command_docs)" href="#sweagent.tools.tools.ToolConfig.command_docs">command_docs</a></code>
-                (<code><span title="str">str</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            multi_line_command_endings
+</td>
+            <td>      <code><span title="str">str</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Automatically generated documentation generated based on
+the loaded tool bundles.</p>
+    </div>
+</td>
+            <td>      <code>None</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            multi_line_command_endings
 
 
   
       pydantic-field
    (sweagent.tools.tools.ToolConfig.multi_line_command_endings)" href="#sweagent.tools.tools.ToolConfig.multi_line_command_endings">multi_line_command_endings</a></code>
-                (<code><span title="dict">dict</span>[<span title="str">str</span>, <span title="str">str</span>]</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            submit_command_end_name
+</td>
+            <td>      <code><span title="dict">dict</span>[<span title="str">str</span>, <span title="str">str</span>]</code>
+</td>
+            <td></td>
+            <td>      <code>{}</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            submit_command_end_name
 
 
   
       pydantic-field
    (sweagent.tools.tools.ToolConfig.submit_command_end_name)" href="#sweagent.tools.tools.ToolConfig.submit_command_end_name">submit_command_end_name</a></code>
-                (<code><span title="str">str</span> | None</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            reset_commands
+</td>
+            <td>      <code><span title="str">str</span> | None</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Commands to install dependencies and tools.
+These commands are executed in a subprocess and are not part of the environment state.</p>
+    </div>
+</td>
+            <td>      <code>None</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            reset_commands
 
 
   
       pydantic-field
    (sweagent.tools.tools.ToolConfig.reset_commands)" href="#sweagent.tools.tools.ToolConfig.reset_commands">reset_commands</a></code>
-                (<code><span title="list">list</span>[<span title="str">str</span> | <span title="list">list</span>[<span title="str">str</span>]]</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            execution_timeout
+</td>
+            <td>      <code><span title="list">list</span>[<span title="str">str</span> | <span title="list">list</span>[<span title="str">str</span>]]</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Commands to reset the environment. They will also be called when we start the environment.
+Unlike <code>install_commands</code>, these commands are part of the environment state.</p>
+    </div>
+</td>
+            <td>      <code>[]</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            execution_timeout
 
 
   
       pydantic-field
    (sweagent.tools.tools.ToolConfig.execution_timeout)" href="#sweagent.tools.tools.ToolConfig.execution_timeout">execution_timeout</a></code>
-                (<code><span title="int">int</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            install_timeout
+</td>
+            <td>      <code><span title="int">int</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Timeout for executing commands in the environment</p>
+    </div>
+</td>
+            <td>      <code>30</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            install_timeout
 
 
   
       pydantic-field
    (sweagent.tools.tools.ToolConfig.install_timeout)" href="#sweagent.tools.tools.ToolConfig.install_timeout">install_timeout</a></code>
-                (<code><span title="int">int</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            total_execution_timeout
+</td>
+            <td>      <code><span title="int">int</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Timeout used for each of the installation commands</p>
+    </div>
+</td>
+            <td>      <code>300</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            total_execution_timeout
 
 
   
       pydantic-field
    (sweagent.tools.tools.ToolConfig.total_execution_timeout)" href="#sweagent.tools.tools.ToolConfig.total_execution_timeout">total_execution_timeout</a></code>
-                (<code><span title="int">int</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            max_consecutive_execution_timeouts
+</td>
+            <td>      <code><span title="int">int</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Timeout for executing all commands in the environment.
+Note: Does not interrupt running commands, but will stop the agent for the next step.</p>
+    </div>
+</td>
+            <td>      <code>1800</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            max_consecutive_execution_timeouts
 
 
   
       pydantic-field
    (sweagent.tools.tools.ToolConfig.max_consecutive_execution_timeouts)" href="#sweagent.tools.tools.ToolConfig.max_consecutive_execution_timeouts">max_consecutive_execution_timeouts</a></code>
-                (<code><span title="int">int</span></code>)
-            </li>
-        </ul>
+</td>
+            <td>      <code><span title="int">int</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Maximum number of consecutive execution timeouts before the agent exits.</p>
+    </div>
+</td>
+            <td>      <code>3</code>
+</td>
+          </tr>
+      </tbody>
+    </table>
 
 
 
@@ -3626,9 +3784,10 @@ For the latter, see <a href="../bundle_config/">tool bundles</a>.</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Filter out commands that are blocked by the environment
 (for example interactive commands like <code>vim</code>).</p>
+
 
     </div>
 
@@ -3656,8 +3815,9 @@ For the latter, see <a href="../bundle_config/">tool bundles</a>.</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>The tool bundles to load.</p>
+
 
     </div>
 
@@ -3680,12 +3840,13 @@ For the latter, see <a href="../bundle_config/">tool bundles</a>.</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Environment variables to propagate to the environment.
 This is useful if you want to propagate API keys or similar from your own environment to the
 environment in which the tools run.
 IMPORTANT NOTE: The value of the environment variables can be read in debug log files,
 so be careful with your API keys!</p>
+
 
     </div>
 
@@ -3708,9 +3869,10 @@ so be careful with your API keys!</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Shorthand to set environment variables for the tools, effectively
 equivalent to adding <code>export VARNAME=value</code> to the <code>reset_commands</code>.</p>
+
 
     </div>
 
@@ -3733,8 +3895,9 @@ equivalent to adding <code>export VARNAME=value</code> to the <code>reset_comman
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Populate the registry with these variables. Will be written out as json in the registry file.</p>
+
 
     </div>
 
@@ -3757,8 +3920,9 @@ equivalent to adding <code>export VARNAME=value</code> to the <code>reset_comman
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>The command/tool to use to submit the solution.</p>
+
 
     </div>
 
@@ -3786,8 +3950,9 @@ equivalent to adding <code>export VARNAME=value</code> to the <code>reset_comman
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>The action parser that is responsible for parsing the model output into a thought and action.</p>
+
 
     </div>
 
@@ -3810,8 +3975,9 @@ equivalent to adding <code>export VARNAME=value</code> to the <code>reset_comman
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Whether to enable the bash tool in addition to the other tools specified in bundles.</p>
+
 
     </div>
 
@@ -3834,8 +4000,9 @@ equivalent to adding <code>export VARNAME=value</code> to the <code>reset_comman
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Defaults to format_error_template in ParseFunction</p>
+
 
     </div>
 
@@ -3858,9 +4025,10 @@ equivalent to adding <code>export VARNAME=value</code> to the <code>reset_comman
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Automatically generated documentation generated based on
 the loaded tool bundles.</p>
+
 
     </div>
 
@@ -3883,6 +4051,7 @@ the loaded tool bundles.</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
+  
 
     </div>
 
@@ -3905,9 +4074,10 @@ the loaded tool bundles.</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Commands to install dependencies and tools.
 These commands are executed in a subprocess and are not part of the environment state.</p>
+
 
     </div>
 
@@ -3930,9 +4100,10 @@ These commands are executed in a subprocess and are not part of the environment 
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Commands to reset the environment. They will also be called when we start the environment.
 Unlike <code>install_commands</code>, these commands are part of the environment state.</p>
+
 
     </div>
 
@@ -3955,8 +4126,9 @@ Unlike <code>install_commands</code>, these commands are part of the environment
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Timeout for executing commands in the environment</p>
+
 
     </div>
 
@@ -3979,8 +4151,9 @@ Unlike <code>install_commands</code>, these commands are part of the environment
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Timeout used for each of the installation commands</p>
+
 
     </div>
 
@@ -4003,9 +4176,10 @@ Unlike <code>install_commands</code>, these commands are part of the environment
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Timeout for executing all commands in the environment.
 Note: Does not interrupt running commands, but will stop the agent for the next step.</p>
+
 
     </div>
 
@@ -4028,8 +4202,9 @@ Note: Does not interrupt running commands, but will stop the agent for the next 
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Maximum number of consecutive execution timeouts before the agent exits.</p>
+
 
     </div>
 
@@ -4171,47 +4346,94 @@ State commands are commands that are used to get the state of the environment
         <p>Filter out commands that are blocked by the environment
 (for example interactive commands like <code>vim</code>).</p>
 
-    
 
-        <p>Fields:</p>
-        <ul>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            blocklist_error_template
+
+
+
+
+
+
+    <p><span class="doc-section-title">Fields:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            blocklist_error_template
 
 
   
       pydantic-field
    (sweagent.tools.tools.ToolFilterConfig.blocklist_error_template)" href="#sweagent.tools.tools.ToolFilterConfig.blocklist_error_template">blocklist_error_template</a></code>
-                (<code><span title="str">str</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            blocklist
+</td>
+            <td>      <code><span title="str">str</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>The error template to use when a command is blocked.</p>
+    </div>
+</td>
+            <td>      <code>"Operation '{{action}}' is not supported by this environment."</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            blocklist
 
 
   
       pydantic-field
    (sweagent.tools.tools.ToolFilterConfig.blocklist)" href="#sweagent.tools.tools.ToolFilterConfig.blocklist">blocklist</a></code>
-                (<code><span title="list">list</span>[<span title="str">str</span>]</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            blocklist_standalone
+</td>
+            <td>      <code><span title="list">list</span>[<span title="str">str</span>]</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Block any command that starts with one of these</p>
+    </div>
+</td>
+            <td>      <code>['vim', 'vi', 'emacs', 'nano', 'nohup', 'gdb', 'less', 'tail -f', 'python -m venv', 'make']</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            blocklist_standalone
 
 
   
       pydantic-field
    (sweagent.tools.tools.ToolFilterConfig.blocklist_standalone)" href="#sweagent.tools.tools.ToolFilterConfig.blocklist_standalone">blocklist_standalone</a></code>
-                (<code><span title="list">list</span>[<span title="str">str</span>]</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            block_unless_regex
+</td>
+            <td>      <code><span title="list">list</span>[<span title="str">str</span>]</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Block any command that matches one of these exactly</p>
+    </div>
+</td>
+            <td>      <code>['python', 'python3', 'ipython', 'bash', 'sh', '/bin/bash', '/bin/sh', 'nohup', 'vi', 'vim', 'emacs', 'nano', 'su']</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            block_unless_regex
 
 
   
       pydantic-field
    (sweagent.tools.tools.ToolFilterConfig.block_unless_regex)" href="#sweagent.tools.tools.ToolFilterConfig.block_unless_regex">block_unless_regex</a></code>
-                (<code><span title="dict">dict</span>[<span title="str">str</span>, <span title="str">str</span>]</code>)
-            </li>
-        </ul>
+</td>
+            <td>      <code><span title="dict">dict</span>[<span title="str">str</span>, <span title="str">str</span>]</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Block any command that matches one of these names unless it also matches the regex</p>
+    </div>
+</td>
+            <td>      <code>{'radare2': '\\b(?:radare2)\\b.*\\s+-c\\s+.*', 'r2': '\\b(?:radare2)\\b.*\\s+-c\\s+.*'}</code>
+</td>
+          </tr>
+      </tbody>
+    </table>
 
 
 
@@ -4241,8 +4463,9 @@ State commands are commands that are used to get the state of the environment
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>The error template to use when a command is blocked.</p>
+
 
     </div>
 
@@ -4265,8 +4488,9 @@ State commands are commands that are used to get the state of the environment
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Block any command that starts with one of these</p>
+
 
     </div>
 
@@ -4289,8 +4513,9 @@ State commands are commands that are used to get the state of the environment
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Block any command that matches one of these exactly</p>
+
 
     </div>
 
@@ -4313,8 +4538,9 @@ State commands are commands that are used to get the state of the environment
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Block any command that matches one of these names unless it also matches the regex</p>
+
 
     </div>
 
@@ -4350,29 +4576,54 @@ State commands are commands that are used to get the state of the environment
             <p class="doc doc-class-bases">
               Bases: <code><span title="pydantic.BaseModel">BaseModel</span></code></p>
 
-    
 
-        <p>Fields:</p>
-        <ul>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            path
+
+
+
+
+
+
+    <p><span class="doc-section-title">Fields:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            path
 
 
   
       pydantic-field
    (sweagent.tools.bundle.Bundle.path)" href="#sweagent.tools.bundle.Bundle.path">path</a></code>
-                (<code><span title="pathlib.Path">Path</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            hidden_tools
+</td>
+            <td>      <code><span title="pathlib.Path">Path</span></code>
+</td>
+            <td></td>
+            <td>    <em>required</em>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            hidden_tools
 
 
   
       pydantic-field
    (sweagent.tools.bundle.Bundle.hidden_tools)" href="#sweagent.tools.bundle.Bundle.hidden_tools">hidden_tools</a></code>
-                (<code><span title="list">list</span>[<span title="str">str</span>]</code>)
-            </li>
-        </ul>
+</td>
+            <td>      <code><span title="list">list</span>[<span title="str">str</span>]</code>
+</td>
+            <td></td>
+            <td>    <em>required</em>
+</td>
+          </tr>
+      </tbody>
+    </table>
 
         <p>Validators:</p>
         <ul>
@@ -4413,6 +4664,7 @@ State commands are commands that are used to get the state of the environment
 </code></pre></div>
 
     <div class="doc doc-contents ">
+  
 
     </div>
 
@@ -4435,6 +4687,7 @@ State commands are commands that are used to get the state of the environment
 </code></pre></div>
 
     <div class="doc doc-contents ">
+  
 
     </div>
 
@@ -4789,10 +5042,10 @@ function dismissMaintenancePopup() {
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.indexes", "navigation.top", "content.action.edit", "navigation.footer", "content.code.copy", "content.footnote.tooltips", "header.autohide", "announce.dismiss", "content.code.annotate", "navigation.tabs", "navigation.tabs.sticky"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.indexes", "navigation.top", "content.action.edit", "navigation.footer", "content.code.copy", "content.footnote.tooltips", "header.autohide", "announce.dismiss", "content.code.annotate", "navigation.tabs", "navigation.tabs.sticky"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../assets/js/sh-annotation.js"></script>
       

@@ -18,7 +18,7 @@
       
       
       <link rel="icon" href="../../assets/favicon.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -26,10 +26,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -68,7 +68,7 @@
     
       <link rel="stylesheet" href="../../assets/bubbles.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
   
@@ -77,7 +77,7 @@
   
   
 
-<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-SG2NC1GDRD"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-SG2NC1GDRD",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-SG2NC1GDRD",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-SG2NC1GDRD"),document.addEventListener("DOMContentLoaded",function(){document.forms.search&&document.forms.search.query.addEventListener("blur",function(){this.value&&e("event","search",{search_term:this.value})});document$.subscribe(function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)}),t.hidden=!1}),location$.subscribe(function(t){e("config","G-SG2NC1GDRD",{page_path:t.pathname})})});var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-SG2NC1GDRD",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
   
     <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
   
@@ -4349,34 +4349,59 @@
         <p>A single instance in a batch of instances.
 This specifies both the environment configuration and the problem statement.</p>
 
-    
 
-        <p>Fields:</p>
-        <ul>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            env
+
+
+
+
+
+
+    <p><span class="doc-section-title">Fields:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            env
 
 
   
       pydantic-field
    (sweagent.run.batch_instances.BatchInstance.env)" href="#sweagent.run.batch_instances.BatchInstance.env">env</a></code>
-                (<code><a class="autorefs autorefs-internal" title="            sweagent.environment.swe_env.EnvironmentConfig
+</td>
+            <td>      <code><a class="autorefs autorefs-internal" title="            sweagent.environment.swe_env.EnvironmentConfig
 
 
   
       pydantic-model
-  " href="../env_config/#sweagent.environment.swe_env.EnvironmentConfig">EnvironmentConfig</a></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            problem_statement
+  " href="../env_config/#sweagent.environment.swe_env.EnvironmentConfig">EnvironmentConfig</a></code>
+</td>
+            <td></td>
+            <td>    <em>required</em>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            problem_statement
 
 
   
       pydantic-field
    (sweagent.run.batch_instances.BatchInstance.problem_statement)" href="#sweagent.run.batch_instances.BatchInstance.problem_statement">problem_statement</a></code>
-                (<code><span title="sweagent.agent.problem_statement.ProblemStatementConfig">ProblemStatementConfig</span></code>)
-            </li>
-        </ul>
+</td>
+            <td>      <code><span title="sweagent.agent.problem_statement.ProblemStatementConfig">ProblemStatementConfig</span></code>
+</td>
+            <td></td>
+            <td>    <em>required</em>
+</td>
+          </tr>
+      </tbody>
+    </table>
 
 
 
@@ -4411,6 +4436,7 @@ This specifies both the environment configuration and the problem statement.</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
+  
 
     </div>
 
@@ -4433,6 +4459,7 @@ This specifies both the environment configuration and the problem statement.</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
+  
 
     </div>
 
@@ -4473,69 +4500,127 @@ use similar deployment configurations.</p>
 <p>Predominantly used for benchmarking purposes. Assumes that the repository is already
 present in the docker container.</p>
 
-    
+
       <p>Config:</p>
       <ul>
           <li><code>extra</code>: <code class="highlight language-python"><span class="n">ignore</span></code></li>
       </ul>
 
-        <p>Fields:</p>
-        <ul>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            image_name
+
+
+
+
+
+    <p><span class="doc-section-title">Fields:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            image_name
 
 
   
       pydantic-field
    (sweagent.run.batch_instances.SimpleBatchInstance.image_name)" href="#sweagent.run.batch_instances.SimpleBatchInstance.image_name">image_name</a></code>
-                (<code><span title="str">str</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            problem_statement
+</td>
+            <td>      <code><span title="str">str</span></code>
+</td>
+            <td></td>
+            <td>    <em>required</em>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            problem_statement
 
 
   
       pydantic-field
    (sweagent.run.batch_instances.SimpleBatchInstance.problem_statement)" href="#sweagent.run.batch_instances.SimpleBatchInstance.problem_statement">problem_statement</a></code>
-                (<code><span title="str">str</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            instance_id
+</td>
+            <td>      <code><span title="str">str</span></code>
+</td>
+            <td></td>
+            <td>    <em>required</em>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            instance_id
 
 
   
       pydantic-field
    (sweagent.run.batch_instances.SimpleBatchInstance.instance_id)" href="#sweagent.run.batch_instances.SimpleBatchInstance.instance_id">instance_id</a></code>
-                (<code><span title="str">str</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            repo_name
+</td>
+            <td>      <code><span title="str">str</span></code>
+</td>
+            <td></td>
+            <td>    <em>required</em>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            repo_name
 
 
   
       pydantic-field
    (sweagent.run.batch_instances.SimpleBatchInstance.repo_name)" href="#sweagent.run.batch_instances.SimpleBatchInstance.repo_name">repo_name</a></code>
-                (<code><span title="str">str</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            base_commit
+</td>
+            <td>      <code><span title="str">str</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Specifies the repository to use. If empty, no repository is used.
+If the string does not contain a slash, it is interpreted as an already existing repository at the root
+of the docker container. If it is a GitHub URL, it is interpreted as a github repository.
+Else, it is interpreted as a local repository.</p>
+    </div>
+</td>
+            <td>      <code>''</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            base_commit
 
 
   
       pydantic-field
    (sweagent.run.batch_instances.SimpleBatchInstance.base_commit)" href="#sweagent.run.batch_instances.SimpleBatchInstance.base_commit">base_commit</a></code>
-                (<code><span title="str">str</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            extra_fields
+</td>
+            <td>      <code><span title="str">str</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Used to reset repo.</p>
+    </div>
+</td>
+            <td>      <code>'HEAD'</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            extra_fields
 
 
   
       pydantic-field
    (sweagent.run.batch_instances.SimpleBatchInstance.extra_fields)" href="#sweagent.run.batch_instances.SimpleBatchInstance.extra_fields">extra_fields</a></code>
-                (<code><span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>]</code>)
-            </li>
-        </ul>
+</td>
+            <td>      <code><span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>]</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Any additional data to be added to the instance.
+This data will be available when formatting prompt templates.</p>
+    </div>
+</td>
+            <td>    <em>required</em>
+</td>
+          </tr>
+      </tbody>
+    </table>
 
         <p>Validators:</p>
         <ul>
@@ -4576,6 +4661,7 @@ present in the docker container.</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
+  
 
     </div>
 
@@ -4598,6 +4684,7 @@ present in the docker container.</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
+  
 
     </div>
 
@@ -4620,6 +4707,7 @@ present in the docker container.</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
+  
 
     </div>
 
@@ -4642,11 +4730,12 @@ present in the docker container.</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Specifies the repository to use. If empty, no repository is used.
 If the string does not contain a slash, it is interpreted as an already existing repository at the root
 of the docker container. If it is a GitHub URL, it is interpreted as a github repository.
 Else, it is interpreted as a local repository.</p>
+
 
     </div>
 
@@ -4669,8 +4758,9 @@ Else, it is interpreted as a local repository.</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Used to reset repo.</p>
+
 
     </div>
 
@@ -4693,9 +4783,10 @@ Else, it is interpreted as a local repository.</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Any additional data to be added to the instance.
 This data will be available when formatting prompt templates.</p>
+
 
     </div>
 
@@ -4804,74 +4895,144 @@ This data will be available when formatting prompt templates.</p>
 
         <p>Load instances from a file.</p>
 
-    
 
-        <p>Fields:</p>
-        <ul>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            path
+
+
+
+
+
+
+    <p><span class="doc-section-title">Fields:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            path
 
 
   
       pydantic-field
    (sweagent.run.batch_instances.InstancesFromFile.path)" href="#sweagent.run.batch_instances.InstancesFromFile.path">path</a></code>
-                (<code><span title="pathlib.Path">Path</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            filter
+</td>
+            <td>      <code><span title="pathlib.Path">Path</span></code>
+</td>
+            <td></td>
+            <td>    <em>required</em>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            filter
 
 
   
       pydantic-field
    (sweagent.run.batch_instances.InstancesFromFile.filter)" href="#sweagent.run.batch_instances.InstancesFromFile.filter">filter</a></code>
-                (<code><span title="str">str</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            slice
+</td>
+            <td>      <code><span title="str">str</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Regular expression to filter the instances by instance id.</p>
+    </div>
+</td>
+            <td>      <code>'.*'</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            slice
 
 
   
       pydantic-field
    (sweagent.run.batch_instances.InstancesFromFile.slice)" href="#sweagent.run.batch_instances.InstancesFromFile.slice">slice</a></code>
-                (<code><span title="str">str</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            shuffle
+</td>
+            <td>      <code><span title="str">str</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Select only a slice of the instances (after filtering by <code>filter</code>).
+Possible values are stop or start:stop or start:stop:step
+(i.e., it behaves exactly like python's list slicing <code>list[slice]</code>).</p>
+    </div>
+</td>
+            <td>      <code>''</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            shuffle
 
 
   
       pydantic-field
    (sweagent.run.batch_instances.InstancesFromFile.shuffle)" href="#sweagent.run.batch_instances.InstancesFromFile.shuffle">shuffle</a></code>
-                (<code><span title="bool">bool</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            deployment
+</td>
+            <td>      <code><span title="bool">bool</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Shuffle the instances (before filtering and slicing).</p>
+    </div>
+</td>
+            <td>      <code>False</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            deployment
 
 
   
       pydantic-field
    (sweagent.run.batch_instances.InstancesFromFile.deployment)" href="#sweagent.run.batch_instances.InstancesFromFile.deployment">deployment</a></code>
-                (<code><span title="swerex.deployment.config.DeploymentConfig">DeploymentConfig</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            simple
+</td>
+            <td>      <code><span title="swerex.deployment.config.DeploymentConfig">DeploymentConfig</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Note that the image_name option is overwritten by the images specified in the task instances.</p>
+    </div>
+</td>
+            <td>    <em>required</em>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            simple
 
 
   
       pydantic-field
    (sweagent.run.batch_instances.InstancesFromFile.simple)" href="#sweagent.run.batch_instances.InstancesFromFile.simple">simple</a></code>
-                (<code><span title="typing.Literal">Literal</span>[True]</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            type
+</td>
+            <td>      <code><span title="typing.Literal">Literal</span>[True]</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Convenience discriminator for (de)serialization/CLI. Do not change.</p>
+    </div>
+</td>
+            <td>      <code>True</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            type
 
 
   
       pydantic-field
    (sweagent.run.batch_instances.InstancesFromFile.type)" href="#sweagent.run.batch_instances.InstancesFromFile.type">type</a></code>
-                (<code><span title="typing.Literal">Literal</span>['file']</code>)
-            </li>
-        </ul>
+</td>
+            <td>      <code><span title="typing.Literal">Literal</span>['file']</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Discriminator for (de)serialization/CLI. Do not change.</p>
+    </div>
+</td>
+            <td>      <code>'file'</code>
+</td>
+          </tr>
+      </tbody>
+    </table>
 
 
 
@@ -4901,6 +5062,7 @@ This data will be available when formatting prompt templates.</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
+  
 
     </div>
 
@@ -4923,8 +5085,9 @@ This data will be available when formatting prompt templates.</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Regular expression to filter the instances by instance id.</p>
+
 
     </div>
 
@@ -4947,10 +5110,11 @@ This data will be available when formatting prompt templates.</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Select only a slice of the instances (after filtering by <code>filter</code>).
 Possible values are stop or start:stop or start:stop:step
 (i.e., it behaves exactly like python's list slicing <code>list[slice]</code>).</p>
+
 
     </div>
 
@@ -4973,8 +5137,9 @@ Possible values are stop or start:stop or start:stop:step
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Shuffle the instances (before filtering and slicing).</p>
+
 
     </div>
 
@@ -4997,8 +5162,9 @@ Possible values are stop or start:stop or start:stop:step
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Note that the image_name option is overwritten by the images specified in the task instances.</p>
+
 
     </div>
 
@@ -5021,8 +5187,9 @@ Possible values are stop or start:stop or start:stop:step
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Convenience discriminator for (de)serialization/CLI. Do not change.</p>
+
 
     </div>
 
@@ -5045,8 +5212,9 @@ Possible values are stop or start:stop or start:stop:step
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Discriminator for (de)serialization/CLI. Do not change.</p>
+
 
     </div>
 
@@ -5129,74 +5297,144 @@ Possible values are stop or start:stop or start:stop:step
 
         <p>Load instances from HuggingFace.</p>
 
-    
 
-        <p>Fields:</p>
-        <ul>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            dataset_name
+
+
+
+
+
+
+    <p><span class="doc-section-title">Fields:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            dataset_name
 
 
   
       pydantic-field
    (sweagent.run.batch_instances.InstancesFromHuggingFace.dataset_name)" href="#sweagent.run.batch_instances.InstancesFromHuggingFace.dataset_name">dataset_name</a></code>
-                (<code><span title="str">str</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            split
+</td>
+            <td>      <code><span title="str">str</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Name of the HuggingFace dataset. Same as when using <code>datasets.load_dataset</code>.</p>
+    </div>
+</td>
+            <td>    <em>required</em>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            split
 
 
   
       pydantic-field
    (sweagent.run.batch_instances.InstancesFromHuggingFace.split)" href="#sweagent.run.batch_instances.InstancesFromHuggingFace.split">split</a></code>
-                (<code><span title="str">str</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            filter
+</td>
+            <td>      <code><span title="str">str</span></code>
+</td>
+            <td></td>
+            <td>      <code>'dev'</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            filter
 
 
   
       pydantic-field
    (sweagent.run.batch_instances.InstancesFromHuggingFace.filter)" href="#sweagent.run.batch_instances.InstancesFromHuggingFace.filter">filter</a></code>
-                (<code><span title="str">str</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            slice
+</td>
+            <td>      <code><span title="str">str</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Regular expression to filter the instances by instance id.</p>
+    </div>
+</td>
+            <td>      <code>'.*'</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            slice
 
 
   
       pydantic-field
    (sweagent.run.batch_instances.InstancesFromHuggingFace.slice)" href="#sweagent.run.batch_instances.InstancesFromHuggingFace.slice">slice</a></code>
-                (<code><span title="str">str</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            shuffle
+</td>
+            <td>      <code><span title="str">str</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Select only a slice of the instances (after filtering by <code>filter</code>).
+Possible values are stop or start:stop or start:stop:step.
+(i.e., it behaves exactly like python's list slicing <code>list[slice]</code>).</p>
+    </div>
+</td>
+            <td>      <code>''</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            shuffle
 
 
   
       pydantic-field
    (sweagent.run.batch_instances.InstancesFromHuggingFace.shuffle)" href="#sweagent.run.batch_instances.InstancesFromHuggingFace.shuffle">shuffle</a></code>
-                (<code><span title="bool">bool</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            deployment
+</td>
+            <td>      <code><span title="bool">bool</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Shuffle the instances (before filtering and slicing).</p>
+    </div>
+</td>
+            <td>      <code>False</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            deployment
 
 
   
       pydantic-field
    (sweagent.run.batch_instances.InstancesFromHuggingFace.deployment)" href="#sweagent.run.batch_instances.InstancesFromHuggingFace.deployment">deployment</a></code>
-                (<code><span title="swerex.deployment.config.DeploymentConfig">DeploymentConfig</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            type
+</td>
+            <td>      <code><span title="swerex.deployment.config.DeploymentConfig">DeploymentConfig</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Deployment configuration. Note that the <code>image_name</code> option is overwritten by the images specified in the task instances.</p>
+    </div>
+</td>
+            <td>    <em>required</em>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            type
 
 
   
       pydantic-field
    (sweagent.run.batch_instances.InstancesFromHuggingFace.type)" href="#sweagent.run.batch_instances.InstancesFromHuggingFace.type">type</a></code>
-                (<code><span title="typing.Literal">Literal</span>['huggingface']</code>)
-            </li>
-        </ul>
+</td>
+            <td>      <code><span title="typing.Literal">Literal</span>['huggingface']</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Discriminator for (de)serialization/CLI. Do not change.</p>
+    </div>
+</td>
+            <td>      <code>'huggingface'</code>
+</td>
+          </tr>
+      </tbody>
+    </table>
 
 
 
@@ -5226,8 +5464,9 @@ Possible values are stop or start:stop or start:stop:step
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Name of the HuggingFace dataset. Same as when using <code>datasets.load_dataset</code>.</p>
+
 
     </div>
 
@@ -5250,6 +5489,7 @@ Possible values are stop or start:stop or start:stop:step
 </code></pre></div>
 
     <div class="doc doc-contents ">
+  
 
     </div>
 
@@ -5272,8 +5512,9 @@ Possible values are stop or start:stop or start:stop:step
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Regular expression to filter the instances by instance id.</p>
+
 
     </div>
 
@@ -5296,10 +5537,11 @@ Possible values are stop or start:stop or start:stop:step
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Select only a slice of the instances (after filtering by <code>filter</code>).
 Possible values are stop or start:stop or start:stop:step.
 (i.e., it behaves exactly like python's list slicing <code>list[slice]</code>).</p>
+
 
     </div>
 
@@ -5322,8 +5564,9 @@ Possible values are stop or start:stop or start:stop:step.
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Shuffle the instances (before filtering and slicing).</p>
+
 
     </div>
 
@@ -5346,8 +5589,9 @@ Possible values are stop or start:stop or start:stop:step.
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Deployment configuration. Note that the <code>image_name</code> option is overwritten by the images specified in the task instances.</p>
+
 
     </div>
 
@@ -5370,8 +5614,9 @@ Possible values are stop or start:stop or start:stop:step.
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Discriminator for (de)serialization/CLI. Do not change.</p>
+
 
     </div>
 
@@ -5454,92 +5699,179 @@ Possible values are stop or start:stop or start:stop:step.
 
         <p>Load instances from SWE-bench.</p>
 
-    
 
-        <p>Fields:</p>
-        <ul>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            subset
+
+
+
+
+
+
+    <p><span class="doc-section-title">Fields:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            subset
 
 
   
       pydantic-field
    (sweagent.run.batch_instances.SWEBenchInstances.subset)" href="#sweagent.run.batch_instances.SWEBenchInstances.subset">subset</a></code>
-                (<code><span title="typing.Literal">Literal</span>['lite', 'verified', 'full', 'multimodal', 'multilingual']</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            path_override
+</td>
+            <td>      <code><span title="typing.Literal">Literal</span>['lite', 'verified', 'full', 'multimodal', 'multilingual']</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Subset of swe-bench to use</p>
+    </div>
+</td>
+            <td>      <code>'lite'</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            path_override
 
 
   
       pydantic-field
    (sweagent.run.batch_instances.SWEBenchInstances.path_override)" href="#sweagent.run.batch_instances.SWEBenchInstances.path_override">path_override</a></code>
-                (<code><span title="str">str</span> | <span title="pathlib.Path">Path</span> | None</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            split
+</td>
+            <td>      <code><span title="str">str</span> | <span title="pathlib.Path">Path</span> | None</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Allow to specify a different huggingface dataset name or path to a huggingface
+dataset. This will override the automatic path set by <code>subset</code>.</p>
+    </div>
+</td>
+            <td>      <code>None</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            split
 
 
   
       pydantic-field
    (sweagent.run.batch_instances.SWEBenchInstances.split)" href="#sweagent.run.batch_instances.SWEBenchInstances.split">split</a></code>
-                (<code><span title="typing.Literal">Literal</span>['dev', 'test']</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            deployment
+</td>
+            <td>      <code><span title="typing.Literal">Literal</span>['dev', 'test']</code>
+</td>
+            <td></td>
+            <td>      <code>'dev'</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            deployment
 
 
   
       pydantic-field
    (sweagent.run.batch_instances.SWEBenchInstances.deployment)" href="#sweagent.run.batch_instances.SWEBenchInstances.deployment">deployment</a></code>
-                (<code><span title="swerex.deployment.config.DeploymentConfig">DeploymentConfig</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            type
+</td>
+            <td>      <code><span title="swerex.deployment.config.DeploymentConfig">DeploymentConfig</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Deployment configuration. Note that the image_name option is overwritten by the images specified in the task instances.</p>
+    </div>
+</td>
+            <td>    <em>required</em>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            type
 
 
   
       pydantic-field
    (sweagent.run.batch_instances.SWEBenchInstances.type)" href="#sweagent.run.batch_instances.SWEBenchInstances.type">type</a></code>
-                (<code><span title="typing.Literal">Literal</span>['swe_bench']</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            filter
+</td>
+            <td>      <code><span title="typing.Literal">Literal</span>['swe_bench']</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Discriminator for (de)serialization/CLI. Do not change.</p>
+    </div>
+</td>
+            <td>      <code>'swe_bench'</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            filter
 
 
   
       pydantic-field
    (sweagent.run.batch_instances.SWEBenchInstances.filter)" href="#sweagent.run.batch_instances.SWEBenchInstances.filter">filter</a></code>
-                (<code><span title="str">str</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            slice
+</td>
+            <td>      <code><span title="str">str</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Regular expression to filter the instances by instance id.</p>
+    </div>
+</td>
+            <td>      <code>'.*'</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            slice
 
 
   
       pydantic-field
    (sweagent.run.batch_instances.SWEBenchInstances.slice)" href="#sweagent.run.batch_instances.SWEBenchInstances.slice">slice</a></code>
-                (<code><span title="str">str</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            shuffle
+</td>
+            <td>      <code><span title="str">str</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Select only a slice of the instances (after filtering by <code>filter</code>).
+Possible values are stop or start:stop or start:stop:step.
+(i.e., it behaves exactly like python's list slicing <code>list[slice]</code>).</p>
+    </div>
+</td>
+            <td>      <code>''</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            shuffle
 
 
   
       pydantic-field
    (sweagent.run.batch_instances.SWEBenchInstances.shuffle)" href="#sweagent.run.batch_instances.SWEBenchInstances.shuffle">shuffle</a></code>
-                (<code><span title="bool">bool</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            evaluate
+</td>
+            <td>      <code><span title="bool">bool</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Shuffle the instances (before filtering and slicing).</p>
+    </div>
+</td>
+            <td>      <code>False</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            evaluate
 
 
   
       pydantic-field
    (sweagent.run.batch_instances.SWEBenchInstances.evaluate)" href="#sweagent.run.batch_instances.SWEBenchInstances.evaluate">evaluate</a></code>
-                (<code><span title="bool">bool</span></code>)
-            </li>
-        </ul>
+</td>
+            <td>      <code><span title="bool">bool</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Run sb-cli to evaluate</p>
+    </div>
+</td>
+            <td>      <code>False</code>
+</td>
+          </tr>
+      </tbody>
+    </table>
 
 
 
@@ -5569,8 +5901,9 @@ Possible values are stop or start:stop or start:stop:step.
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Subset of swe-bench to use</p>
+
 
     </div>
 
@@ -5593,9 +5926,10 @@ Possible values are stop or start:stop or start:stop:step.
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Allow to specify a different huggingface dataset name or path to a huggingface
 dataset. This will override the automatic path set by <code>subset</code>.</p>
+
 
     </div>
 
@@ -5618,6 +5952,7 @@ dataset. This will override the automatic path set by <code>subset</code>.</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
+  
 
     </div>
 
@@ -5640,8 +5975,9 @@ dataset. This will override the automatic path set by <code>subset</code>.</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Deployment configuration. Note that the image_name option is overwritten by the images specified in the task instances.</p>
+
 
     </div>
 
@@ -5664,8 +6000,9 @@ dataset. This will override the automatic path set by <code>subset</code>.</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Discriminator for (de)serialization/CLI. Do not change.</p>
+
 
     </div>
 
@@ -5688,8 +6025,9 @@ dataset. This will override the automatic path set by <code>subset</code>.</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Regular expression to filter the instances by instance id.</p>
+
 
     </div>
 
@@ -5712,10 +6050,11 @@ dataset. This will override the automatic path set by <code>subset</code>.</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Select only a slice of the instances (after filtering by <code>filter</code>).
 Possible values are stop or start:stop or start:stop:step.
 (i.e., it behaves exactly like python's list slicing <code>list[slice]</code>).</p>
+
 
     </div>
 
@@ -5738,8 +6077,9 @@ Possible values are stop or start:stop or start:stop:step.
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Shuffle the instances (before filtering and slicing).</p>
+
 
     </div>
 
@@ -5762,8 +6102,9 @@ Possible values are stop or start:stop or start:stop:step.
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Run sb-cli to evaluate</p>
+
 
     </div>
 
@@ -5847,56 +6188,110 @@ Possible values are stop or start:stop or start:stop:step.
         <p>Load instances from a file. The difference to <code>InstancesFromFile</code> is that the instances are configured as full
 <code>EnvironmentInstanceConfig</code> objects, i.e., we could specify separate deployment configurations etc.</p>
 
-    
 
-        <p>Fields:</p>
-        <ul>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            path
+
+
+
+
+
+
+    <p><span class="doc-section-title">Fields:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            path
 
 
   
       pydantic-field
    (sweagent.run.batch_instances.ExpertInstancesFromFile.path)" href="#sweagent.run.batch_instances.ExpertInstancesFromFile.path">path</a></code>
-                (<code><span title="pathlib.Path">Path</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            filter
+</td>
+            <td>      <code><span title="pathlib.Path">Path</span></code>
+</td>
+            <td></td>
+            <td>    <em>required</em>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            filter
 
 
   
       pydantic-field
    (sweagent.run.batch_instances.ExpertInstancesFromFile.filter)" href="#sweagent.run.batch_instances.ExpertInstancesFromFile.filter">filter</a></code>
-                (<code><span title="str">str</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            slice
+</td>
+            <td>      <code><span title="str">str</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Regular expression to filter the instances by instance id.</p>
+    </div>
+</td>
+            <td>      <code>'.*'</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            slice
 
 
   
       pydantic-field
    (sweagent.run.batch_instances.ExpertInstancesFromFile.slice)" href="#sweagent.run.batch_instances.ExpertInstancesFromFile.slice">slice</a></code>
-                (<code><span title="str">str</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            shuffle
+</td>
+            <td>      <code><span title="str">str</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Select only a slice of the instances (after filtering by <code>filter</code>).
+Possible values are stop or start:stop or start:stop:step.
+(i.e., it behaves exactly like python's list slicing <code>list[slice]</code>).</p>
+    </div>
+</td>
+            <td>      <code>''</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            shuffle
 
 
   
       pydantic-field
    (sweagent.run.batch_instances.ExpertInstancesFromFile.shuffle)" href="#sweagent.run.batch_instances.ExpertInstancesFromFile.shuffle">shuffle</a></code>
-                (<code><span title="bool">bool</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            type
+</td>
+            <td>      <code><span title="bool">bool</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Shuffle the instances (before filtering and slicing).</p>
+    </div>
+</td>
+            <td>      <code>False</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            type
 
 
   
       pydantic-field
    (sweagent.run.batch_instances.ExpertInstancesFromFile.type)" href="#sweagent.run.batch_instances.ExpertInstancesFromFile.type">type</a></code>
-                (<code><span title="typing.Literal">Literal</span>['expert_file']</code>)
-            </li>
-        </ul>
+</td>
+            <td>      <code><span title="typing.Literal">Literal</span>['expert_file']</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Discriminator for (de)serialization/CLI. Do not change.</p>
+    </div>
+</td>
+            <td>      <code>'expert_file'</code>
+</td>
+          </tr>
+      </tbody>
+    </table>
 
 
 
@@ -5926,6 +6321,7 @@ Possible values are stop or start:stop or start:stop:step.
 </code></pre></div>
 
     <div class="doc doc-contents ">
+  
 
     </div>
 
@@ -5948,8 +6344,9 @@ Possible values are stop or start:stop or start:stop:step.
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Regular expression to filter the instances by instance id.</p>
+
 
     </div>
 
@@ -5972,10 +6369,11 @@ Possible values are stop or start:stop or start:stop:step.
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Select only a slice of the instances (after filtering by <code>filter</code>).
 Possible values are stop or start:stop or start:stop:step.
 (i.e., it behaves exactly like python's list slicing <code>list[slice]</code>).</p>
+
 
     </div>
 
@@ -5998,8 +6396,9 @@ Possible values are stop or start:stop or start:stop:step.
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Shuffle the instances (before filtering and slicing).</p>
+
 
     </div>
 
@@ -6022,8 +6421,9 @@ Possible values are stop or start:stop or start:stop:step.
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Discriminator for (de)serialization/CLI. Do not change.</p>
+
 
     </div>
 
@@ -6106,65 +6506,127 @@ Possible values are stop or start:stop or start:stop:step.
 
         <p>Load instances from SWE-smith.</p>
 
-    
 
-        <p>Fields:</p>
-        <ul>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            path
+
+
+
+
+
+
+    <p><span class="doc-section-title">Fields:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            path
 
 
   
       pydantic-field
    (sweagent.run.batch_instances.SWESmithInstances.path)" href="#sweagent.run.batch_instances.SWESmithInstances.path">path</a></code>
-                (<code><span title="pathlib.Path">Path</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            deployment
+</td>
+            <td>      <code><span title="pathlib.Path">Path</span></code>
+</td>
+            <td></td>
+            <td>    <em>required</em>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            deployment
 
 
   
       pydantic-field
    (sweagent.run.batch_instances.SWESmithInstances.deployment)" href="#sweagent.run.batch_instances.SWESmithInstances.deployment">deployment</a></code>
-                (<code><span title="swerex.deployment.config.DeploymentConfig">DeploymentConfig</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            filter
+</td>
+            <td>      <code><span title="swerex.deployment.config.DeploymentConfig">DeploymentConfig</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Deployment configuration. Note that the image_name option is overwritten by the images specified in the task instances.</p>
+    </div>
+</td>
+            <td>    <em>required</em>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            filter
 
 
   
       pydantic-field
    (sweagent.run.batch_instances.SWESmithInstances.filter)" href="#sweagent.run.batch_instances.SWESmithInstances.filter">filter</a></code>
-                (<code><span title="str">str</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            slice
+</td>
+            <td>      <code><span title="str">str</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Regular expression to filter the instances by instance id.</p>
+    </div>
+</td>
+            <td>      <code>'.*'</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            slice
 
 
   
       pydantic-field
    (sweagent.run.batch_instances.SWESmithInstances.slice)" href="#sweagent.run.batch_instances.SWESmithInstances.slice">slice</a></code>
-                (<code><span title="str">str</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            shuffle
+</td>
+            <td>      <code><span title="str">str</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Select only a slice of the instances (after filtering by <code>filter</code>).
+Possible values are stop or start:stop or start:stop:step.
+(i.e., it behaves exactly like python's list slicing <code>list[slice]</code>).</p>
+    </div>
+</td>
+            <td>      <code>''</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            shuffle
 
 
   
       pydantic-field
    (sweagent.run.batch_instances.SWESmithInstances.shuffle)" href="#sweagent.run.batch_instances.SWESmithInstances.shuffle">shuffle</a></code>
-                (<code><span title="bool">bool</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            type
+</td>
+            <td>      <code><span title="bool">bool</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Shuffle the instances (before filtering and slicing).</p>
+    </div>
+</td>
+            <td>      <code>False</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            type
 
 
   
       pydantic-field
    (sweagent.run.batch_instances.SWESmithInstances.type)" href="#sweagent.run.batch_instances.SWESmithInstances.type">type</a></code>
-                (<code><span title="typing.Literal">Literal</span>['swesmith']</code>)
-            </li>
-        </ul>
+</td>
+            <td>      <code><span title="typing.Literal">Literal</span>['swesmith']</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Discriminator for (de)serialization/CLI. Do not change.</p>
+    </div>
+</td>
+            <td>      <code>'swesmith'</code>
+</td>
+          </tr>
+      </tbody>
+    </table>
 
 
 
@@ -6194,6 +6656,7 @@ Possible values are stop or start:stop or start:stop:step.
 </code></pre></div>
 
     <div class="doc doc-contents ">
+  
 
     </div>
 
@@ -6216,8 +6679,9 @@ Possible values are stop or start:stop or start:stop:step.
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Deployment configuration. Note that the image_name option is overwritten by the images specified in the task instances.</p>
+
 
     </div>
 
@@ -6240,8 +6704,9 @@ Possible values are stop or start:stop or start:stop:step.
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Regular expression to filter the instances by instance id.</p>
+
 
     </div>
 
@@ -6264,10 +6729,11 @@ Possible values are stop or start:stop or start:stop:step.
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Select only a slice of the instances (after filtering by <code>filter</code>).
 Possible values are stop or start:stop or start:stop:step.
 (i.e., it behaves exactly like python's list slicing <code>list[slice]</code>).</p>
+
 
     </div>
 
@@ -6290,8 +6756,9 @@ Possible values are stop or start:stop or start:stop:step.
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Shuffle the instances (before filtering and slicing).</p>
+
 
     </div>
 
@@ -6314,8 +6781,9 @@ Possible values are stop or start:stop or start:stop:step.
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Discriminator for (de)serialization/CLI. Do not change.</p>
+
 
     </div>
 
@@ -6583,10 +7051,10 @@ function dismissMaintenancePopup() {
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.indexes", "navigation.top", "content.action.edit", "navigation.footer", "content.code.copy", "content.footnote.tooltips", "header.autohide", "announce.dismiss", "content.code.annotate", "navigation.tabs", "navigation.tabs.sticky"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.indexes", "navigation.top", "content.action.edit", "navigation.footer", "content.code.copy", "content.footnote.tooltips", "header.autohide", "announce.dismiss", "content.code.annotate", "navigation.tabs", "navigation.tabs.sticky"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../assets/js/sh-annotation.js"></script>
       

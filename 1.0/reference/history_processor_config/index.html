@@ -18,7 +18,7 @@
       
       
       <link rel="icon" href="../../assets/favicon.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -26,10 +26,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -68,7 +68,7 @@
     
       <link rel="stylesheet" href="../../assets/bubbles.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
   
@@ -77,7 +77,7 @@
   
   
 
-<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-SG2NC1GDRD"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-SG2NC1GDRD",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-SG2NC1GDRD",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-SG2NC1GDRD"),document.addEventListener("DOMContentLoaded",function(){document.forms.search&&document.forms.search.query.addEventListener("blur",function(){this.value&&e("event","search",{search_term:this.value})});document$.subscribe(function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)}),t.hidden=!1}),location$.subscribe(function(t){e("config","G-SG2NC1GDRD",{page_path:t.pathname})})});var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-SG2NC1GDRD",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
   
     <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
   
@@ -3179,24 +3179,47 @@ For example, a very simple history processor would be one that strips away old o
             <p class="doc doc-class-bases">
               Bases: <code><span title="pydantic.BaseModel">BaseModel</span></code></p>
 
-    
+
       <p>Config:</p>
       <ul>
           <li><code>extra</code>: <code class="highlight language-python"><span class="n">forbid</span></code></li>
       </ul>
 
-        <p>Fields:</p>
-        <ul>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            type
+
+
+
+
+
+    <p><span class="doc-section-title">Fields:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            type
 
 
   
       pydantic-field
    (sweagent.agent.history_processors.DefaultHistoryProcessor.type)" href="#sweagent.agent.history_processors.DefaultHistoryProcessor.type">type</a></code>
-                (<code><span title="typing.Literal">Literal</span>['default']</code>)
-            </li>
-        </ul>
+</td>
+            <td>      <code><span title="typing.Literal">Literal</span>['default']</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Do not change. Used for (de)serialization.</p>
+    </div>
+</td>
+            <td>      <code>'default'</code>
+</td>
+          </tr>
+      </tbody>
+    </table>
 
 
 
@@ -3226,8 +3249,9 @@ For example, a very simple history processor would be one that strips away old o
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Do not change. Used for (de)serialization.</p>
+
 
     </div>
 
@@ -3282,60 +3306,120 @@ There are some workarounds possible with the <code>polling</code> parameter.</p>
 <p>However, most SotA models can now fit a lot of context, so generally this
 history processor is not always needed anymore.</p>
 
-    
+
       <p>Config:</p>
       <ul>
           <li><code>extra</code>: <code class="highlight language-python"><span class="n">forbid</span></code></li>
       </ul>
 
-        <p>Fields:</p>
-        <ul>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            n
+
+
+
+
+
+    <p><span class="doc-section-title">Fields:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            n
 
 
   
       pydantic-field
    (sweagent.agent.history_processors.LastNObservations.n)" href="#sweagent.agent.history_processors.LastNObservations.n">n</a></code>
-                (<code><span title="int">int</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            polling
+</td>
+            <td>      <code><span title="int">int</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Number of observations to keep.</p>
+    </div>
+</td>
+            <td>    <em>required</em>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            polling
 
 
   
       pydantic-field
    (sweagent.agent.history_processors.LastNObservations.polling)" href="#sweagent.agent.history_processors.LastNObservations.polling">polling</a></code>
-                (<code><span title="int">int</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            always_remove_output_for_tags
+</td>
+            <td>      <code><span title="int">int</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>How many steps to keep between updating the number of observations to keep.
+This is useful for caching, as we want to remove more and more messages, but every
+time we change the history, we need to cache everything again.
+Effectively, we will now keep between <code>n</code> and <code>n+polling</code> observations.</p>
+    </div>
+</td>
+            <td>      <code>1</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            always_remove_output_for_tags
 
 
   
       pydantic-field
    (sweagent.agent.history_processors.LastNObservations.always_remove_output_for_tags)" href="#sweagent.agent.history_processors.LastNObservations.always_remove_output_for_tags">always_remove_output_for_tags</a></code>
-                (<code><span title="set">set</span>[<span title="str">str</span>]</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            always_keep_output_for_tags
+</td>
+            <td>      <code><span title="set">set</span>[<span title="str">str</span>]</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Any observation with a <code>tags</code> field containing one of these strings will be elided,
+even if it is one of the last n observations.</p>
+    </div>
+</td>
+            <td>      <code>{'remove_output'}</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            always_keep_output_for_tags
 
 
   
       pydantic-field
    (sweagent.agent.history_processors.LastNObservations.always_keep_output_for_tags)" href="#sweagent.agent.history_processors.LastNObservations.always_keep_output_for_tags">always_keep_output_for_tags</a></code>
-                (<code><span title="set">set</span>[<span title="str">str</span>]</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            type
+</td>
+            <td>      <code><span title="set">set</span>[<span title="str">str</span>]</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Any observation with a <code>tags</code> field containing one of these strings will be kept,
+even if it is not one of the last n observations.</p>
+    </div>
+</td>
+            <td>      <code>{'keep_output'}</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            type
 
 
   
       pydantic-field
    (sweagent.agent.history_processors.LastNObservations.type)" href="#sweagent.agent.history_processors.LastNObservations.type">type</a></code>
-                (<code><span title="typing.Literal">Literal</span>['last_n_observations']</code>)
-            </li>
-        </ul>
+</td>
+            <td>      <code><span title="typing.Literal">Literal</span>['last_n_observations']</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Do not change. Used for (de)serialization.</p>
+    </div>
+</td>
+            <td>      <code>'last_n_observations'</code>
+</td>
+          </tr>
+      </tbody>
+    </table>
 
         <p>Validators:</p>
         <ul>
@@ -3382,8 +3466,9 @@ history processor is not always needed anymore.</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Number of observations to keep.</p>
+
 
     </div>
 
@@ -3406,11 +3491,12 @@ history processor is not always needed anymore.</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>How many steps to keep between updating the number of observations to keep.
 This is useful for caching, as we want to remove more and more messages, but every
 time we change the history, we need to cache everything again.
 Effectively, we will now keep between <code>n</code> and <code>n+polling</code> observations.</p>
+
 
     </div>
 
@@ -3433,9 +3519,10 @@ Effectively, we will now keep between <code>n</code> and <code>n+polling</code> 
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Any observation with a <code>tags</code> field containing one of these strings will be elided,
 even if it is one of the last n observations.</p>
+
 
     </div>
 
@@ -3458,9 +3545,10 @@ even if it is one of the last n observations.</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Any observation with a <code>tags</code> field containing one of these strings will be kept,
 even if it is not one of the last n observations.</p>
+
 
     </div>
 
@@ -3483,8 +3571,9 @@ even if it is not one of the last n observations.</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Do not change. Used for (de)serialization.</p>
+
 
     </div>
 
@@ -3559,42 +3648,81 @@ even if it is not one of the last n observations.</p>
 
         <p>Adds tags to history items for specific tool calls.</p>
 
-    
+
       <p>Config:</p>
       <ul>
           <li><code>extra</code>: <code class="highlight language-python"><span class="n">forbid</span></code></li>
       </ul>
 
-        <p>Fields:</p>
-        <ul>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            type
+
+
+
+
+
+    <p><span class="doc-section-title">Fields:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            type
 
 
   
       pydantic-field
    (sweagent.agent.history_processors.TagToolCallObservations.type)" href="#sweagent.agent.history_processors.TagToolCallObservations.type">type</a></code>
-                (<code><span title="typing.Literal">Literal</span>['tag_tool_call_observations']</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            tags
+</td>
+            <td>      <code><span title="typing.Literal">Literal</span>['tag_tool_call_observations']</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Do not change. Used for (de)serialization.</p>
+    </div>
+</td>
+            <td>      <code>'tag_tool_call_observations'</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            tags
 
 
   
       pydantic-field
    (sweagent.agent.history_processors.TagToolCallObservations.tags)" href="#sweagent.agent.history_processors.TagToolCallObservations.tags">tags</a></code>
-                (<code><span title="set">set</span>[<span title="str">str</span>]</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            function_names
+</td>
+            <td>      <code><span title="set">set</span>[<span title="str">str</span>]</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Add the following tag to all observations matching the search criteria.</p>
+    </div>
+</td>
+            <td>      <code>{'keep_output'}</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            function_names
 
 
   
       pydantic-field
    (sweagent.agent.history_processors.TagToolCallObservations.function_names)" href="#sweagent.agent.history_processors.TagToolCallObservations.function_names">function_names</a></code>
-                (<code><span title="set">set</span>[<span title="str">str</span>]</code>)
-            </li>
-        </ul>
+</td>
+            <td>      <code><span title="set">set</span>[<span title="str">str</span>]</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Only consider observations made by tools with these names.</p>
+    </div>
+</td>
+            <td>    <em>required</em>
+</td>
+          </tr>
+      </tbody>
+    </table>
 
 
 
@@ -3624,8 +3752,9 @@ even if it is not one of the last n observations.</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Do not change. Used for (de)serialization.</p>
+
 
     </div>
 
@@ -3648,8 +3777,9 @@ even if it is not one of the last n observations.</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Add the following tag to all observations matching the search criteria.</p>
+
 
     </div>
 
@@ -3672,8 +3802,9 @@ even if it is not one of the last n observations.</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Only consider observations made by tools with these names.</p>
+
 
     </div>
 
@@ -3712,51 +3843,103 @@ even if it is not one of the last n observations.</p>
         <p>This history processor adds manual cache control marks to the history.
 Use this when running with anthropic claude.</p>
 
-    
+
       <p>Config:</p>
       <ul>
           <li><code>extra</code>: <code class="highlight language-python"><span class="n">forbid</span></code></li>
       </ul>
 
-        <p>Fields:</p>
-        <ul>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            type
+
+
+
+
+
+    <p><span class="doc-section-title">Fields:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            type
 
 
   
       pydantic-field
    (sweagent.agent.history_processors.CacheControlHistoryProcessor.type)" href="#sweagent.agent.history_processors.CacheControlHistoryProcessor.type">type</a></code>
-                (<code><span title="typing.Literal">Literal</span>['cache_control']</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            last_n_messages
+</td>
+            <td>      <code><span title="typing.Literal">Literal</span>['cache_control']</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Do not change. Used for (de)serialization.</p>
+    </div>
+</td>
+            <td>      <code>'cache_control'</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            last_n_messages
 
 
   
       pydantic-field
    (sweagent.agent.history_processors.CacheControlHistoryProcessor.last_n_messages)" href="#sweagent.agent.history_processors.CacheControlHistoryProcessor.last_n_messages">last_n_messages</a></code>
-                (<code><span title="int">int</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            last_n_messages_offset
+</td>
+            <td>      <code><span title="int">int</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Add cache control to the last n user messages (and clear it for anything else).
+In most cases this should be set to 2 (caching for multi-turn conversations).
+When resampling and running concurrent instances, you want to set it to 1.
+If set to &lt;= 0, any set cache control will be removed from all messages.</p>
+    </div>
+</td>
+            <td>      <code>2</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            last_n_messages_offset
 
 
   
       pydantic-field
    (sweagent.agent.history_processors.CacheControlHistoryProcessor.last_n_messages_offset)" href="#sweagent.agent.history_processors.CacheControlHistoryProcessor.last_n_messages_offset">last_n_messages_offset</a></code>
-                (<code><span title="int">int</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            tagged_roles
+</td>
+            <td>      <code><span title="int">int</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>E.g., set to 1 to start cache control after the second to last user message.
+This can be useful in rare cases, when you want to modify the last message after
+we've got the completion and you want to avoid cache mismatch.</p>
+    </div>
+</td>
+            <td>      <code>0</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            tagged_roles
 
 
   
       pydantic-field
    (sweagent.agent.history_processors.CacheControlHistoryProcessor.tagged_roles)" href="#sweagent.agent.history_processors.CacheControlHistoryProcessor.tagged_roles">tagged_roles</a></code>
-                (<code><span title="list">list</span>[<span title="str">str</span>]</code>)
-            </li>
-        </ul>
+</td>
+            <td>      <code><span title="list">list</span>[<span title="str">str</span>]</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Only add cache control to messages with these roles.</p>
+    </div>
+</td>
+            <td>      <code>['user', 'tool']</code>
+</td>
+          </tr>
+      </tbody>
+    </table>
 
 
 
@@ -3786,8 +3969,9 @@ Use this when running with anthropic claude.</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Do not change. Used for (de)serialization.</p>
+
 
     </div>
 
@@ -3810,11 +3994,12 @@ Use this when running with anthropic claude.</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Add cache control to the last n user messages (and clear it for anything else).
 In most cases this should be set to 2 (caching for multi-turn conversations).
 When resampling and running concurrent instances, you want to set it to 1.
 If set to &lt;= 0, any set cache control will be removed from all messages.</p>
+
 
     </div>
 
@@ -3837,10 +4022,11 @@ If set to &lt;= 0, any set cache control will be removed from all messages.</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>E.g., set to 1 to start cache control after the second to last user message.
 This can be useful in rare cases, when you want to modify the last message after
 we've got the completion and you want to avoid cache mismatch.</p>
+
 
     </div>
 
@@ -3863,8 +4049,9 @@ we've got the completion and you want to avoid cache mismatch.</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Only add cache control to messages with these roles.</p>
+
 
     </div>
 
@@ -3902,42 +4089,81 @@ we've got the completion and you want to avoid cache mismatch.</p>
 
         <p>This history processor can remove arbitrary content from history items</p>
 
-    
+
       <p>Config:</p>
       <ul>
           <li><code>extra</code>: <code class="highlight language-python"><span class="n">forbid</span></code></li>
       </ul>
 
-        <p>Fields:</p>
-        <ul>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            remove
+
+
+
+
+
+    <p><span class="doc-section-title">Fields:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            remove
 
 
   
       pydantic-field
    (sweagent.agent.history_processors.RemoveRegex.remove)" href="#sweagent.agent.history_processors.RemoveRegex.remove">remove</a></code>
-                (<code><span title="list">list</span>[<span title="str">str</span>]</code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            keep_last
+</td>
+            <td>      <code><span title="list">list</span>[<span title="str">str</span>]</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Regex patterns to remove from history items</p>
+    </div>
+</td>
+            <td>      <code>['&lt;diff&gt;.*&lt;/diff&gt;']</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            keep_last
 
 
   
       pydantic-field
    (sweagent.agent.history_processors.RemoveRegex.keep_last)" href="#sweagent.agent.history_processors.RemoveRegex.keep_last">keep_last</a></code>
-                (<code><span title="int">int</span></code>)
-            </li>
-            <li>
-              <code><a class="autorefs autorefs-internal" title="            type
+</td>
+            <td>      <code><span title="int">int</span></code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Keep the last n history items unchanged</p>
+    </div>
+</td>
+            <td>      <code>0</code>
+</td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>  <code><a class="autorefs autorefs-internal" title="            type
 
 
   
       pydantic-field
    (sweagent.agent.history_processors.RemoveRegex.type)" href="#sweagent.agent.history_processors.RemoveRegex.type">type</a></code>
-                (<code><span title="typing.Literal">Literal</span>['remove_regex']</code>)
-            </li>
-        </ul>
+</td>
+            <td>      <code><span title="typing.Literal">Literal</span>['remove_regex']</code>
+</td>
+            <td>    <div class="doc-md-description">
+      <p>Do not change. Used for (de)serialization.</p>
+    </div>
+</td>
+            <td>      <code>'remove_regex'</code>
+</td>
+          </tr>
+      </tbody>
+    </table>
 
 
 
@@ -3967,8 +4193,9 @@ we've got the completion and you want to avoid cache mismatch.</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Regex patterns to remove from history items</p>
+
 
     </div>
 
@@ -3991,8 +4218,9 @@ we've got the completion and you want to avoid cache mismatch.</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Keep the last n history items unchanged</p>
+
 
     </div>
 
@@ -4015,8 +4243,9 @@ we've got the completion and you want to avoid cache mismatch.</p>
 </code></pre></div>
 
     <div class="doc doc-contents ">
-
+  
         <p>Do not change. Used for (de)serialization.</p>
+
 
     </div>
 
@@ -4230,10 +4459,10 @@ function dismissMaintenancePopup() {
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.indexes", "navigation.top", "content.action.edit", "navigation.footer", "content.code.copy", "content.footnote.tooltips", "header.autohide", "announce.dismiss", "content.code.annotate", "navigation.tabs", "navigation.tabs.sticky"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.indexes", "navigation.top", "content.action.edit", "navigation.footer", "content.code.copy", "content.footnote.tooltips", "header.autohide", "announce.dismiss", "content.code.annotate", "navigation.tabs", "navigation.tabs.sticky"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../assets/js/sh-annotation.js"></script>
       
