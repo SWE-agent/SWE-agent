@@ -287,10 +287,6 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             self.send_response(204)  # Send no content response if no update
         self.end_headers()
 
-    def end_headers(self):
-        self.send_header("Access-Control-Allow-Origin", "*")
-        super().end_headers()
-
 
 def main(data_path, directory, port):
     data = []
@@ -319,7 +315,7 @@ def main(data_path, directory, port):
         test_patches=test_patches,
     )
     try:
-        with socketserver.TCPServer(("", port), handler_with_directory) as httpd:
+        with socketserver.TCPServer(("127.0.0.1", port), handler_with_directory) as httpd:
             print(f"Serving at http://localhost:{port}")
             httpd.serve_forever()
     except OSError as e:
