@@ -45,6 +45,7 @@ class ProblemStatement(Protocol):
 
 class _BuiltinProblemStatementBase(BaseModel):
     """A base class for the builtin problem statements to avoid typing much"""
+
     @field_validator("id", check_fields=False)
     @classmethod
     def _validate_id(cls, v: str | None) -> str | None:
