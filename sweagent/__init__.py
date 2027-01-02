@@ -17,6 +17,13 @@ PYTHON_MINIMUM_VERSION = (3, 11)
 SWEREX_MINIMUM_VERSION = "1.2.0"
 SWEREX_RECOMMENDED_VERSION = "1.2.1"
 
+# Consoles with a legacy encoding (e.g. cp1252 on Windows) cannot encode the emoji
+# used in our log output. Replace unencodable characters instead of crashing.
+# See https://github.com/SWE-agent/SWE-agent/issues/1516
+for _stream in (sys.stdout, sys.stderr):
+    if hasattr(_stream, "reconfigure"):
+        _stream.reconfigure(errors="replace")
+
 # Monkey patch the logger to use our implementation
 log_swerex.get_logger = partial(get_logger, emoji="🦖")
 
