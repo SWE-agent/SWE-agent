@@ -1,13 +1,14 @@
 import base64
 import hashlib
 import os
+import re
 import uuid
 from pathlib import Path
 from typing import Any, Literal, Protocol
 from urllib.parse import urlparse
 
 import requests
-from pydantic import BaseModel, ConfigDict, Field, PrivateAttr
+from pydantic import BaseModel, ConfigDict, Field, PrivateAttr, field_validator
 
 from sweagent.utils.github import _get_problem_statement_from_github_issue, _parse_gh_issue_url
 from sweagent.utils.log import get_logger
@@ -44,6 +45,12 @@ class ProblemStatement(Protocol):
 
 class _BuiltinProblemStatementBase(BaseModel):
     """A base class for the builtin problem statements to avoid typing much"""
+    @field_validator("id", check_fields=False)
+    @classmethod
+    def _validate_id(cls, v: str | None) -> str | None:
+        if v is not None and not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", v):
+            raise ValueError(f"Invalid problem statement id: {v!r}")
+        return v
 
     def get_problem_statement(self) -> str: ...
 
