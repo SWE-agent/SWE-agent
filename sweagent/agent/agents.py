@@ -57,6 +57,21 @@ from sweagent.utils.log import get_logger
 from sweagent.utils.patch_formatter import PatchFormatter
 
 
+def _select_next_step_template(templates, observation: str, exit_code: int | None) -> str:
+    """Pick the observation template for a step.
+
+    An empty observation from a command that exited non-zero must not use the
+    no-output template, whose text typically claims the command succeeded.
+    """
+    if observation.strip() == "":
+        if exit_code:
+            return templates.next_step_no_output_error_template
+        return templates.next_step_no_output_template
+    if len(observation) > templates.max_observation_length:
+        return templates.next_step_truncated_observation_template
+    return templates.next_step_template
+
+
 class TemplateConfig(BaseModel):
     """This configuration is used to define almost all message templates that are
     formatted by the agent and sent to the LM.
@@ -83,6 +98,13 @@ class TemplateConfig(BaseModel):
 
     next_step_no_output_template: str = None  # type: ignore
     """Template for the next step when the last output was empty. Defaults to next_step_template."""
+
+    next_step_no_output_error_template: str = (
+        "Your command did not produce any output and exited with code {{exit_code}}."
+    )
+    """Template for the next step when the last output was empty and the command
+    exited with a non-zero exit code. Available variables: `exit_code`
+    """
 
     strategy_template: str | None = None
     demonstration_template: str | None = None
@@ -727,18 +749,13 @@ class DefaultAgent(AbstractAgent):
         )
 
         elided_chars = 0
-        if step.observation.strip() == "":
-            # Show no output template if observation content was empty
-            templates = [self.templates.next_step_no_output_template]
-        elif len(step.observation) > self.templates.max_observation_length:
-            templates = [self.templates.next_step_truncated_observation_template]
+        if len(step.observation) > self.templates.max_observation_length:
             elided_chars = len(step.observation) - self.templates.max_observation_length
-        else:
-            # Show standard output template if there is observation content
-            templates = [self.templates.next_step_template]
+        templates = [_select_next_step_template(self.templates, step.observation, step.exit_code)]
         self._add_templated_messages_to_history(
             templates,
             observation=step.observation,
+            exit_code=step.exit_code,
             elided_chars=elided_chars,
             max_observation_length=self.templates.max_observation_length,
             tool_call_ids=step.tool_call_ids,
@@ -963,8 +980,10 @@ class DefaultAgent(AbstractAgent):
             step.observation = self._env.communicate(
                 input=run_action,
                 timeout=self.tools.config.execution_timeout,
-                check="raise" if self._always_require_zero_exit_code else "ignore",
+                check="raise" if self._always_require_zero_exit_code else "silent",
             )
+            # Capture before get_state() runs its own command in the environment
+            step.exit_code = self._env.last_exit_code
         except CommandTimeoutError:
             self._n_consecutive_timeouts += 1
             if self._n_consecutive_timeouts >= self.tools.config.max_consecutive_execution_timeouts:

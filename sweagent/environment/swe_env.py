@@ -77,6 +77,7 @@ class SWEEnv:
         self.logger = get_logger("swea-env", emoji="🪴")
         self.name = name
         self.clean_multi_line_functions = lambda x: x
+        self._last_exit_code: int | None = None
         self._chook = CombinedEnvHooks()
         for hook in hooks or []:
             self.add_hook(hook)
@@ -193,13 +194,17 @@ class SWEEnv:
         self.logger.info("Interrupting session")
         asyncio.run(self.deployment.runtime.run_in_session(BashInterruptAction()))
 
-    # todo: return exit code?
+    @property
+    def last_exit_code(self) -> int | None:
+        """Exit code of the most recent `communicate` call, if it could be determined."""
+        return self._last_exit_code
+
     def communicate(
         self,
         input: str,
         timeout: int | float = 25,
         *,
-        check: Literal["warn", "ignore", "raise"] = "ignore",
+        check: Literal["warn", "ignore", "raise", "silent"] = "ignore",
         error_msg: str = "Command failed",
     ) -> str:
         """Executes a command in the running shell. The details of this are handled by
@@ -208,7 +213,8 @@ class SWEEnv:
         Args:
             input: input to send to container
             timeout_duration: duration to wait for output
-            check: `ignore`: do not extract exit code (more stable), `warn`: extract exit code and log error if
+            check: `ignore`: do not extract exit code (more stable), `silent`: extract exit code (available via
+                `last_exit_code`) without logging or raising, `warn`: extract exit code and log error if
                 exit code is non-zero, `raise`: raise error if exit code is non-zero
             error_msg: error message to raise if the command fails
 
@@ -216,13 +222,14 @@ class SWEEnv:
             output: output from container
         """
         self.logger.log(logging.TRACE, "Input:\n%s", input)  # type: ignore
-        rex_check = "silent" if check else "ignore"
+        rex_check = "ignore" if check == "ignore" else "silent"
         r = asyncio.run(
             self.deployment.runtime.run_in_session(BashAction(command=input, timeout=timeout, check=rex_check))
         )
         output = r.output
+        self._last_exit_code = r.exit_code
         self.logger.log(logging.TRACE, "Output:\n%s", output)  # type: ignore
-        if check != "ignore" and r.exit_code != 0:
+        if check in ("warn", "raise") and r.exit_code != 0:
             self.logger.error(f"{error_msg}:\n{output}")
             msg = f"Command {input!r} failed ({r.exit_code=}): {error_msg}"
             self.logger.error(msg)
